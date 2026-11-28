@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipping · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}ol,ul{padding-left:20px}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #12 Clipping · odevzdávka týdne 00 (25. 11. 2026)</p>
+<h1>5 kampaní, pravidla výběru a 3 zkušební klipy</h1>
+<p>Hotové: výběr 5 kampaní z veřejného žebříčku nejlépe placených kampaní (stav k 20. 11. 2026), pravidla pro výběr dalších, rozdělení na tři účty podle tématu a tři zkušební klipy jako hotové zadání pro střih (háček, stavba, titulky, popisek). Konkrétní časy střihu se doplní z přepisu videa, který kampaň zpřístupní po připojení, protože zdrojová videa leží za přihlášením.</p>
+
+<h2>1. Vybraných 5 kampaní</h2>
+<div class="scroll"><table><thead><tr><th>Kampaň</th><th>Co se stříhá</th><th class="n">Sazba / 1 000</th><th class="n">Zbývá rozpočtu</th><th>Účet</th></tr></thead><tbody>
+<tr><td>Perplexity × Ecomm Cowboy</td><td>úsek podcastu o aplikaci Perplexity</td><td class="n">2,00 USD</td><td class="n">asi 15 800 USD</td><td>AI a byznys</td></tr>
+<tr><td>Jo Koy: Comedy Special</td><td>stand-up speciál na Netflixu (schválené podklady)</td><td class="n">3,00 USD (jen Instagram)</td><td class="n">asi 13 300 USD</td><td>Humor</td></tr>
+<tr><td>Mumford &amp; Sons / Chris Stapleton</td><td>živé vystoupení ze schválené složky</td><td class="n">2,00 USD</td><td class="n">asi 12 300 USD</td><td>Živá hudba</td></tr>
+<tr><td>Josh Fear</td><td>dlouhá videa z YouTube převést na shorts</td><td class="n">2,00 USD (jen Instagram)</td><td class="n">10 000 USD</td><td>AI a byznys</td></tr>
+<tr><td>Tim Chao</td><td>přednášky o AI, byznysu a myšlení</td><td class="n">2,00 USD</td><td class="n">asi 4 900 USD</td><td>AI a byznys</td></tr>
+</tbody></table></div>
+<p class="src">Zdroj: <a href="https://contentrewards.com/articles/highest-paying-clipping-campaigns">Content Rewards: nejlépe placené kampaně, stav 20. 11. 2026</a>. Sazby a rozpočty se mění několikrát týdně, před prvním klipem se ověří v katalogu <a href="https://contentrewards.com/c/discover">Content Rewards Discover</a>.</p>
+
+<h2>2. Proč takhle</h2>
+<div class="box">
+<ul>
+<li>Medián všech 707 kampaní je 1,09 USD za 1 000 zhlédnutí, čtvrtina kampaní platí 2 USD a víc. Vybrané kampaně jsou všechny v horní čtvrtině.</li>
+<li>Podle oborů platí nejvíc technologie a zdraví (medián 2,00 USD), finance a sport 1,50 USD; hudba a zábava jen 1,00 USD. Proto má účet AI a byznys tři kampaně.</li>
+<li>Kampaně, které skutečně utratily aspoň 50 000 zhlédnutí, platily typicky 1,08 USD za 1 000. Sazba v katalogu je strop, ne jistota; model proto počítá s 30 Kč, ne s 2 USD.</li>
+</ul>
+<p class="src">Zdroj: <a href="https://contentrewards.com/articles/clipping-cpm-rates-november-2026">Content Rewards: sazby v listopadu 2026, 707 kampaní</a></p>
+</div>
+
+<h2>3. Pravidla výběru dalších kampaní</h2>
+<ol>
+<li>Sazba aspoň 1,50 USD na platformě, kam účet nahrává.</li>
+<li>Zbývající rozpočet aspoň 5 000 USD, aby nedošel dřív, než klip naběhne (klipy nabírají zhlédnutí 3–7 dní).</li>
+<li>Téma sedí k jednomu ze tří účtů; účet nemíchá témata.</li>
+<li>Podklady jsou dodané kampaní (schválená složka, podcast, stream); nic se nestahuje z cizích kanálů bez povolení.</li>
+<li>Pravidla kampaně přečíst celá: povinný tag, odkaz, délka, zákaz určitých záběrů. Většina zamítnutí vzniká na detailech.</li>
+<li>Minimální výplata do 5 USD, aby se peníze nezasekly.</li>
+<li>Každý čtvrtek nová kontrola žebříčku; kampaň pod 1 000 USD zbývajícího rozpočtu se opouští.</li>
+</ol>
+
+<h2>4. Tři zkušební klipy (zadání pro střih)</h2>
+<div class="box"><h3>Klip A · Perplexity × Ecomm Cowboy · účet AI a byznys</h3>
+<p><b>Háček (0–1,5 s, text na obrazovce):</b> „Tohle nahradilo Google v mé práci“ nebo nejsilnější věta mluvčího o úspoře času.</p>
+<p><b>Stavba (25–40 s):</b> věta s konkrétním výsledkem → ukázka, co aplikace udělala → pointa. Vystřihnout pauzy delší než 0,3 s.</p>
+<p><b>Titulky:</b> 2–4 slova na řádek, klíčové slovo zvýraznit, uprostřed spodní třetiny.</p>
+<p><b>Popisek:</b> povinné tagy a odkaz podle pravidel kampaně + „Jak to používáš ty?“</p></div>
+<div class="box"><h3>Klip B · Jo Koy: Comedy Special · Instagram Reels</h3>
+<p><b>Háček:</b> začít přímo uprostřed vtipu, bez úvodu; první titulek je otázka nebo situace, kterou zná každý (rodiče, rodina).</p>
+<p><b>Stavba (20–35 s):</b> situace → eskalace → pointa a reakce publika. Konec střihnout hned po smíchu, aby se video přehrálo znovu.</p>
+<p><b>Titulky:</b> přesný přepis, žádné přidané vtipy. <b>Popisek:</b> povinné tagy a název speciálu.</p></div>
+<div class="box"><h3>Klip C · Tim Chao · účet AI a byznys</h3>
+<p><b>Háček:</b> nejostřejší tvrzení z přednášky jako první věta (např. číslo nebo nečekaná rada).</p>
+<p><b>Stavba (30–45 s):</b> tvrzení → jeden konkrétní příklad → jedna věta, co s tím divák udělá dnes.</p>
+<p><b>Titulky a popisek:</b> jako u klipu A, plus otázka do komentářů.</p></div>
+<p class="src">Postup s časy: kampaň zpřístupní video → Claude z přepisu vybere 5 nejsilnějších úseků s časy začátku a konce → uživatel je sestříhá v CapCutu podle zadání výše a nahraje.</p>
+</div></body></html>

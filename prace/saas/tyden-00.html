@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hlídač paušálu · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1;--ok:#1b7a46;--warn:#a25a00;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0;--ok:#4cc38a;--warn:#e3a646;--bad:#f08a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+label{display:block;font-weight:600;margin:10px 0 4px}input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);width:100%;max-width:320px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px}
+.res{font-size:18px;font-weight:600}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}pre{background:var(--s);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #6 Hlídač paušálu · odevzdávka týdne 00 (25. 11. 2026)</p>
+<h1>Specifikace a výpočetní jádro pro rok 2027</h1>
+<p>Hotové: pravidla pásem paušální daně pro rok 2027 jako kód, funkční kalkulačka pásma s hlídáním rezervy do limitu a specifikace verze Pro. Kalkulačka níže běží na stejném jádru, které použije aplikace.</p>
+
+<h2>1. Kalkulačka pásma 2027</h2>
+<div class="box">
+  <div class="row">
+    <div><label for="inc">Očekávané příjmy za rok 2027 (Kč)</label><input id="inc" type="number" min="0" step="10000" value="900000"></div>
+    <div><label for="p80">Z toho činnosti s výdajovým paušálem 80 % (%)</label><input id="p80" type="number" min="0" max="100" value="0"></div>
+    <div><label for="p60">Z toho činnosti s paušálem 60 % (%)</label><input id="p60" type="number" min="0" max="100" value="100"></div>
+    <div><label for="eet">Evidence tržeb</label><select id="eet"><option value="0">Bez přirážky</option><option value="1">EET OFF (přirážka 1 400 Kč, jen 1. pásmo do 1 mil.)</option></select></div>
+  </div>
+  <p class="mu small">Zbytek do 100 % jsou činnosti s paušálem 40 % (svobodná povolání, autorská činnost).</p>
+  <div id="out" style="margin-top:12px"></div>
+</div>
+
+<h2>2. Hlídání rezervy během roku (jádro verze Pro)</h2>
+<div class="box">
+  <div class="row">
+    <div><label for="sofar">Příjmy od 1. 1. do dneška (Kč)</label><input id="sofar" type="number" min="0" step="5000" value="420000"></div>
+    <div><label for="month">Poslední ukončený měsíc</label><select id="month"></select></div>
+  </div>
+  <div id="out2" style="margin-top:12px"></div>
+</div>
+
+<h2>3. Pravidla v jádru</h2>
+<table>
+<thead><tr><th>Pásmo</th><th class="n">Měsíčně 2027</th><th class="n">Ročně</th><th>Kdo smí (roční příjmy)</th></tr></thead>
+<tbody>
+<tr><td>1. pásmo</td><td class="n">9 662 Kč</td><td class="n">115 944 Kč</td><td>do 1 000 000 Kč; nebo do 1 500 000 Kč, když aspoň 75 % příjmů je z činností s paušálem 80 % nebo 60 %; nebo do 2 000 000 Kč, když aspoň 75 % je z činností s paušálem 80 %</td></tr>
+<tr><td>2. pásmo</td><td class="n">16 745 Kč</td><td class="n">200 940 Kč</td><td>do 1 500 000 Kč; nebo do 2 000 000 Kč, když aspoň 75 % je z činností s paušálem 80 % nebo 60 %</td></tr>
+<tr><td>3. pásmo</td><td class="n">27 139 Kč</td><td class="n">325 668 Kč</td><td>do 2 000 000 Kč</td></tr>
+</tbody></table>
+<p class="src">1. pásmo 2027: daň 100 Kč, sociální 6 074 Kč, zdravotní 3 488 Kč. Přihlášení, odhlášení a změna pásma do pondělí 11. 1. 2027. Přirážka EET OFF 1 400 Kč měsíčně jen v 1. pásmu do 1 mil. Kč. Zdroje: <a href="https://www.banky.cz/clanky/pausalni-dan-2027-prvni-pasmo-9-662-kc-druhe-a-treti-beze-zmeny/">Banky.cz: paušální daň 2027</a>, <a href="https://www.e15.cz/pausalni-dan-2027">E15: paušální daň 2027</a>, <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan/obecne-informace">Finanční správa: obecné informace</a>.</p>
+<p class="src">Kalkulačka neřeší ostatní podmínky režimu (neplátce DPH, žádné příjmy ze závislé činnosti nad zákonné výjimky, ostatní příjmy do 50 000 Kč). Ty jsou v aplikaci jako kontrolní otázky. Nejde o daňové poradenství.</p>
+
+<h2>4. Jádro jako kód</h2>
+<pre id="code"></pre>
+
+<h2>5. Specifikace verze Pro (890 Kč ročně)</h2>
+<table><thead><tr><th>Funkce</th><th>Zdarma</th><th>Pro</th></tr></thead><tbody>
+<tr><td>Kalkulačka pásma a ročního odvodu</td><td>ano</td><td>ano</td></tr>
+<tr><td>Měsíční zápis příjmů a rezerva do limitu pásma</td><td>jen odhad</td><td>ano, s historií</td></tr>
+<tr><td>Upozornění na 80 %, 90 % a 100 % limitu e-mailem</td><td>–</td><td>ano</td></tr>
+<tr><td>Faktury s QR platbou (formát SPAYD)</td><td>3 měsíčně</td><td>bez omezení</td></tr>
+<tr><td>Export příjmů pro účetní (CSV, Excel)</td><td>–</td><td>ano</td></tr>
+<tr><td>Připomínka termínu 11. 1. a plateb do 20. dne měsíce</td><td>ano</td><td>ano</td></tr>
+</tbody></table>
+<p>Proč 890 Kč: nejlevnější placený tarif Fakturoidu stojí 182–199 Kč měsíčně, tedy přes 2 100 Kč ročně (<a href="https://fakturoid.cz/cenik">Fakturoid ceník</a>). Úzký nástroj pro paušalisty za 890 Kč ročně je pořád pod polovinou.</p>
+<p><b>Harmonogram:</b> týden 1 verze Pro (zápis po měsících, uložení v prohlížeči, export), týden 2 faktury s QR, týden 3 stránka a návody, týden 4 testy a spuštění kalkulačky do 28. 12. 2026, dva týdny před termínem 11. 1. 2027.</p>
+</div>
+<script>
+/* ===== JÁDRO: paušální daň 2027 ===== */
+const PD2027 = {
+  year: 2027, deadline: "2027-01-11",
+  bands: [
+    { n: 1, monthly: 9662, tax: 100, social: 6074, health: 3488 },
+    { n: 2, monthly: 16745 },
+    { n: 3, monthly: 27139 }
+  ],
+  eetSurcharge: { band: 1, monthly: 1400, maxIncome: 1000000 }
+};
+// share80, share60 v rozsahu 0–1; zbytek je 40 %
+function allowedBand(income, share80, share60){
+  const s8060 = share80 + share60;
+  if (income <= 1000000 || (income <= 1500000 && s8060 >= 0.75) || (income <= 2000000 && share80 >= 0.75)) return 1;
+  if (income <= 1500000 || (income <= 2000000 && s8060 >= 0.75)) return 2;
+  if (income <= 2000000) return 3;
+  return null; // nad 2 mil. Kč paušální režim nelze
+}
+function bandLimit(band, share80, share60){
+  const s8060 = share80 + share60;
+  if (band === 1) return share80 >= 0.75 ? 2000000 : s8060 >= 0.75 ? 1500000 : 1000000;
+  if (band === 2) return s8060 >= 0.75 ? 2000000 : 1500000;
+  return 2000000;
+}
+function yearlyCost(band, eetOff, income){
+  const b = PD2027.bands[band - 1];
+  const sur = eetOff && band === 1 && income <= PD2027.eetSurcharge.maxIncome ? PD2027.eetSurcharge.monthly : 0;
+  return { monthly: b.monthly + sur, yearly: (b.monthly + sur) * 12 };
+}
+function projectYear(incomeSoFar, monthsDone){ return monthsDone > 0 ? incomeSoFar / monthsDone * 12 : 0; }
+/* ===== KONEC JÁDRA ===== */
+
+const kc = v => Math.round(v).toLocaleString("cs-CZ") + " Kč";
+const $ = id => document.getElementById(id);
+const mnames = ["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+$("month").innerHTML = mnames.map((m,i)=>`<option value="${i+1}" ${i===5?"selected":""}>${m}</option>`).join("");
+function shares(){ let a = Math.min(100, Math.max(0, +$("p80").value||0)), b = Math.min(100-a, Math.max(0, +$("p60").value||0)); return [a/100, b/100]; }
+function calc(){
+  const inc = +$("inc").value || 0, [s8, s6] = shares(), eet = $("eet").value === "1";
+  const band = allowedBand(inc, s8, s6);
+  if (!band){ $("out").innerHTML = `<p class="res bad">Nad 2 000 000 Kč ročně paušální režim nelze použít.</p>`; }
+  else {
+    const c = yearlyCost(band, eet, inc), lim = bandLimit(band, s8, s6);
+    $("out").innerHTML = `<p class="res ok">${band}. pásmo: ${kc(c.monthly)} měsíčně, ${kc(c.yearly)} za rok</p>
+      <p>Limit tohoto pásma pro tvůj mix činností: <b>${kc(lim)}</b>. Rezerva: <b>${kc(lim - inc)}</b>. Přihlásit se do ${band}. pásma je nutné do 11. 1. 2027.</p>`;
+  }
+  const so = +$("sofar").value || 0, m = +$("month").value, proj = projectYear(so, m);
+  const pb = allowedBand(proj, s8, s6);
+  const lim1 = band ? bandLimit(band, s8, s6) : 2000000, used = so / lim1;
+  const cls = used >= 1 ? "bad" : used >= 0.8 ? "warn" : "ok";
+  $("out2").innerHTML = `<p class="res ${cls}">Vyčerpáno ${Math.round(used*100)} % limitu ${band||"–"}. pásma (${kc(so)} z ${kc(lim1)})</p>
+    <p>Při stejném tempu skončí rok na <b>${kc(proj)}</b>${pb ? `, to odpovídá ${pb}. pásmu` : `, to je nad limitem paušálního režimu`}. ${pb && band && pb > band ? `<b class="warn">Hrozí přechod do vyššího pásma, verze Pro by teď poslala upozornění.</b>` : ""}</p>`;
+}
+["inc","p80","p60","eet","sofar","month"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+$("code").textContent = [allowedBand, bandLimit, yearlyCost, projectYear].map(f => f.toString()).join("\n\n") + "\n\nconst PD2027 = " + JSON.stringify(PD2027, null, 2) + ";";
+</script>
+</body></html>

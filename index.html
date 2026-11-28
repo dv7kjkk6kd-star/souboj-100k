@@ -1,0 +1,1911 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souboj o 100 000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: závodní časomíra. Nahoře tmavá tabule s lídrem a odpočtem, pod ní věž pořadí (timing tower),
+   graf kumulativního výdělku k cílové čáře 100 000 Kč, karty jezdců, pravidla, metodika a deník. */
+:root{
+  --bg:#eceef0; --surface:#ffffff; --ink:#101317; --muted:#59626c; --line:#d2d7dd;
+  --accent:#c8231a; --sel:#2a78d6; --trace:#bcc3ca;
+  --good:#1b7a46; --warn:#9a5c00;
+  --board:#121519; --board-ink:#f1f3f5; --board-dim:#9aa4ae; --led:#ffb81c;
+  --f-display:"Saira Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1013; --surface:#161a1f; --ink:#e8ebee; --muted:#9aa4ae; --line:#2a3139;
+    --accent:#ff5d52; --sel:#3987e5; --trace:#3a434c;
+    --good:#4cc38a; --warn:#e3a646;
+    --board:#06080a; --board-ink:#f1f3f5; --board-dim:#8f99a3; --led:#ffb81c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1013; --surface:#161a1f; --ink:#e8ebee; --muted:#9aa4ae; --line:#2a3139;
+  --accent:#ff5d52; --sel:#3987e5; --trace:#3a434c;
+  --good:#4cc38a; --warn:#e3a646;
+  --board:#06080a; --board-ink:#f1f3f5; --board-dim:#8f99a3; --led:#ffb81c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:var(--sel)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:1.45}
+:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+
+/* hlavička a tabule */
+header{padding:26px 0 0}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(48px,10vw,120px);font-weight:800;letter-spacing:-.01em;margin:4px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+.board{background:var(--board);color:var(--board-ink);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:0;border:1px solid var(--line)}
+.board > div{padding:4px 18px;border-left:1px solid #252b31;display:flex;flex-direction:column;gap:4px;min-width:0}
+.board > div:first-child{border-left:0;padding-left:0}
+.board .k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--board-dim)}
+.board .v{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3.4vw,38px);line-height:1;text-transform:uppercase}
+.board .v.led{font-family:var(--f-mono);font-weight:600;color:var(--led);font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
+.board .s{font-size:13px;color:var(--board-dim)}
+.lights{display:flex;gap:6px;margin-bottom:4px}
+.lights i{width:12px;height:12px;border-radius:50%;background:#2a2f35;display:block}
+.lights i.on{background:var(--accent)}
+.lede{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.lede p.big{font-size:20px;line-height:1.45;max-width:38em}
+.truth{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface);border-radius:8px;padding:14px 16px;display:grid;gap:6px}
+.truth b{font-family:var(--f-display);text-transform:uppercase;font-size:19px;letter-spacing:.02em}
+.truth .real{font-family:var(--f-mono);font-size:26px;font-weight:600}
+
+/* lepkavá lišta */
+nav.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-top:26px}
+nav.bar .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav.bar .links{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto}
+nav.bar .links a{flex:none;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px}
+nav.bar .links a:hover{color:var(--ink);background:var(--surface)}
+.scen{display:flex;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden;flex:none}
+.scen button{border:0;background:transparent;color:var(--ink);padding:6px 11px;font-weight:600;font-size:14px}
+.scen button + button{border-left:1.5px solid var(--ink)}
+.scen button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+section{padding:52px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:end;margin-bottom:20px}
+.head p{color:var(--muted);max-width:40em}
+
+/* věž pořadí */
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb,var(--sel) 6%,transparent)}
+tbody tr.is-sel td{background:color-mix(in srgb,var(--sel) 12%,transparent)}
+.pos{font-family:var(--f-display);font-weight:800;font-size:24px;width:44px}
+tr.p1 .pos{color:var(--accent)}
+.who{display:flex;gap:10px;align-items:center;min-width:200px}
+.bib{font-family:var(--f-mono);font-size:12px;font-weight:600;border:1.5px solid currentColor;border-radius:4px;padding:1px 5px;color:var(--muted);flex:none;min-width:36px;text-align:center}
+.who b{font-weight:600;display:block;line-height:1.2}
+.who span{font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.pill{display:inline-flex;gap:5px;align-items:center;font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.build{color:var(--warn)} .pill.wait{color:var(--muted)} .pill.sell{color:var(--good)} .pill.real{color:var(--accent)}
+.finish{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.finish.ok{color:var(--good)} .finish.no{color:var(--muted);font-weight:500}
+.lane{position:relative;height:12px;min-width:120px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px;overflow:hidden}
+.lane .fill{position:absolute;left:0;top:0;bottom:0;background:var(--trace);border-radius:3px}
+tr.p1 .lane .fill,tr.is-sel .lane .fill{background:var(--sel)}
+.lane .flag{position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(0deg,var(--ink) 0 3px,var(--surface) 3px 6px);opacity:.55}
+
+/* graf */
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;position:relative}
+.chartbox .top{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#chart{width:100%;height:auto;display:block}
+#chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+#chart .lbl{font-family:var(--f-body);font-weight:600;font-size:13px;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--board);color:var(--board-ink);border-radius:8px;padding:10px 12px;font-size:13px;min-width:220px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none;z-index:3}
+.tip .d{font-family:var(--f-mono);font-size:11.5px;color:var(--board-dim);margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px}
+.tip .r.s{color:#7fb6ff;font-weight:600}
+.sel-hint{font-size:13.5px;color:var(--muted)}
+
+/* karty jezdců */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;align-content:start}
+.card.is-sel{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}
+.card .t{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.card h3{font-size:24px}
+.card .tag{color:var(--muted);font-size:15px}
+.card .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card .mini div{padding:8px 8px 8px 0}
+.card .mini span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.card .mini b{font-family:var(--f-mono);font-size:15px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lab{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+ul.tight{margin:0;padding-left:17px;display:grid;gap:3px;font-size:14.5px}
+.bar{height:8px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--warn)}
+.bar.done i{background:var(--good)}
+.work{border-left:3px solid var(--sel);padding:2px 0 2px 10px;font-size:14.5px}
+.plan{display:grid;grid-template-columns:1fr;gap:2px;margin:0;font-size:14.5px;line-height:1.45;padding:10px 12px;background:color-mix(in srgb,var(--line) 25%,transparent);border-radius:8px}
+.plan dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+.plan dt:first-child{padding-top:0}
+.plan dd{margin:0}
+.levers li::marker{content:"↑ ";color:var(--good)}
+
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+summary::marker{color:var(--muted)}
+.params{width:100%;font-size:13.5px;margin-top:8px}
+.params td{padding:5px 0;border-bottom:1px dashed var(--line)}
+.params td:last-child{text-align:right;font-family:var(--f-mono)}
+.whatif{display:grid;gap:10px;margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:8px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;font-size:14px}
+.ctl output{font-family:var(--f-mono);font-size:13px;font-weight:600}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--sel)}
+.whatif .res{font-family:var(--f-mono);font-size:14px;font-weight:600}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--muted)}
+
+/* pravidla, metodika, deník */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.rules div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.rules b{font-family:var(--f-display);text-transform:uppercase;font-size:19px;font-weight:700}
+.rules .no{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.prose{max-width:70ch;display:grid;gap:12px}
+.formula{font-family:var(--f-mono);font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre}
+.log{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.log div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.log div:last-child{border-bottom:0}
+.log time{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 48px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:grid;gap:6px}
+
+@media (max-width:820px){
+  .board{grid-template-columns:1fr 1fr}
+  .board > div:nth-child(3){border-left:0;padding-left:0}
+  .board > div:nth-child(n+3){margin-top:12px}
+  .lede,.head{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .two{grid-template-columns:1fr}
+  .log div{grid-template-columns:1fr;gap:2px}
+  .cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<script>
+/* ===== DATA SOUBOJE: týdenní běhy Clauda přepisují jen tento objekt (viz AGENT.md) ===== */
+const DATA = {
+  "meta": {
+    "start": "2026-11-23",
+    "deadline": "2027-06-30",
+    "target": 100000,
+    "maxContestants": 15,
+    "week": 0,
+    "updated": "25. 11. 2026",
+    "nextA": "neděle 29. 11. 2026 večer",
+    "nextB": "středa 2. 12. 2026 večer",
+    "status": "Běh B odevzdal práci za všech 7 jezdců skupiny B a přidal #14 UGC videa do skupiny A. V realistickém scénáři vede Webová dílna s 100 000 Kč 9. 6. 2027, ze skupiny B je nejvýš TikTok pro komunitu na 6. místě."
+  },
+  "scenarios": {
+    "pes": {
+      "name": "Opatrný",
+      "mult": 0.5,
+      "delay": 2
+    },
+    "real": {
+      "name": "Realistický",
+      "mult": 1,
+      "delay": 0
+    },
+    "opt": {
+      "name": "Optimistický",
+      "mult": 1.6,
+      "delay": 0
+    }
+  },
+  "contestants": [
+    {
+      "id": "weby",
+      "short": "Weby pro malé firmy",
+      "bib": 1,
+      "group": "A",
+      "name": "Webová dílna",
+      "tag": "Weby pro malé firmy. Ukázkový web na míru dřív, než firmu vůbec oslovíš.",
+      "plan": {
+        "zakaznik": "Živnostníci a malé provozovny bez webu nebo se zastaralým webem: autoservisy, řemeslníci, kadeřnictví, kosmetika.",
+        "nabidka": "Jednostránkový web s online rezervací a mapou za 11 900 Kč. Správa a hosting 390 Kč měsíčně. Ukázka na míru zdarma předem.",
+        "kanal": "Osobní e-mail s odkazem na hotovou ukázku webu té konkrétní firmy, 40 týdně, jeden obor v jednom městě.",
+        "prvni": "Ukázky pro 20 firem v jednom městě, připomenutí po 4 dnech. První zakázka do 3 týdnů od spuštění.",
+        "ekonomika": "11 900 Kč za zakázku bez přímých nákladů. Správa 390 Kč měsíčně je opakovaný příjem; hosting a doména se platí z ní."
+      },
+      "levers": [
+        "Vyšší balíček: web, profil firmy na mapách a rezervace za 16 900 Kč",
+        "Jeden obor a jedno město: ukázky jdou použít znovu a doporučení se šíří",
+        "Sleva na správu za každého doporučeného klienta"
+      ],
+      "claude": [
+        "Najde firmy bez webu nebo se zastaralým webem",
+        "Postaví každé ukázku na míru (jako Autoservis U Lípy)",
+        "Napíše osobní e-mail a nabídku",
+        "Po objednávce web dodělá a spravuje"
+      ],
+      "you": [
+        "Jednou: živnost, fakturace, e-mail",
+        "Týdně: odeslat připravené e-maily, krátký hovor se zájemci"
+      ],
+      "youOnce": 3,
+      "youWeek": 2,
+      "autonomy": 70,
+      "build": {
+        "weeks": 2,
+        "progress": 30
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "zakázka",
+        "price": 11900,
+        "fee": 0,
+        "fix": 0,
+        "peak": 0.35,
+        "ramp": 6
+      },
+      "rec": {
+        "price": 390,
+        "attach": 0.8,
+        "churn": 0.03,
+        "label": "správa a hosting / měs."
+      },
+      "costWeek": 80,
+      "why": "Na Firmy.cz se jednoduché weby nabízejí od 4 000 Kč a firemní weby na míru od 10 000 Kč, takže 11 900 Kč je střed trhu. Model počítá se 40 e-maily týdně a 4 % odpovědí (průměr trhu je 3,4 %, cílené kampaně 5–10 %). Každá pátá odpověď objedná, což dává 0,35 zakázky týdně po náběhu.",
+      "risks": [
+        "Bez hovoru s člověkem se web neprodá, tvůj čas je tu nejvyšší",
+        "Studené e-maily musí být osobní, jinak padají do spamu",
+        "Soustavný příjem 100 000 Kč znamená živnostenský list"
+      ],
+      "next": "Najít 20 firem bez webu ve vybraném městě, postavit 2 ukázky na míru (řemeslník, kadeřnictví), napsat ceník a první sadu e-mailů.",
+      "sources": [
+        {
+          "t": "Firmy.cz: ceny tvorby webů",
+          "u": "https://www.firmy.cz/sluzby/Prakticke-sluzby/Tvorba-a-sprava-webovych-stranek/kraj-pardubicky"
+        },
+        {
+          "t": "Instantly: průměrná míra odpovědí 3,43 %",
+          "u": "https://instantly.ai/report-page"
+        },
+        {
+          "t": "Woodpecker: benchmarky studených e-mailů 2026",
+          "u": "https://woodpecker.co/blog/cold-email-statistics/"
+        },
+        {
+          "t": "Tvoje ukázka: Autoservis U Lípy",
+          "u": "https://claude.ai/artifact/GTyp7vkfr8XCSLirkKSCfu"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Výchozí stav: hotová ukázka Autoservis U Lípy s rezervací, SMS a chatem a návod Weby pro malé podniky. Chybí ceník, další ukázky a šablona oslovení."
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "cv",
+      "short": "CV a příprava na pohovor",
+      "bib": 2,
+      "group": "A",
+      "name": "CV na klíč",
+      "tag": "Přepis CV, motivační dopis a příprava na pohovor (HireVue) v češtině, angličtině a němčině.",
+      "plan": {
+        "zakaznik": "Studenti a absolventi, kteří se hlásí do velkých firem a bank v Česku a Německu, a lidé, kteří mění obor.",
+        "nabidka": "Tři balíčky: CV na konkrétní inzerát 990 Kč, CV a motivační dopis 1 490 Kč, k tomu příprava na pohovor 2 490 Kč.",
+        "kanal": "Vlastní stránka s ukázkou CV před a po, profil na Fiverru, studentské skupiny.",
+        "prvni": "Prvních 5 zakázek se slevou výměnou za hodnocení. Hodnocení pak táhne další objednávky.",
+        "ekonomika": "Průměrná objednávka 1 490 Kč. Poplatky 0–20 % podle kanálu, v průměru 8 %."
+      },
+      "levers": [
+        "Balíček s přípravou na pohovor zvedá průměrnou objednávku",
+        "Sezóna: nábory na stáže v bankách na podzim, nástupy v lednu",
+        "CV v němčině je vzácnější a dá se prodat dráž"
+      ],
+      "claude": [
+        "Přepíše CV na konkrétní inzerát",
+        "Napíše motivační dopis",
+        "Připraví otázky a modelové odpovědi na pohovor",
+        "Napíše vstupní stránku a ceník"
+      ],
+      "you": [
+        "Jednou: profil na Fiverru, platby",
+        "Týdně: převzít zadání a předat hotovou práci"
+      ],
+      "youOnce": 2,
+      "youWeek": 1.5,
+      "autonomy": 55,
+      "build": {
+        "weeks": 1,
+        "progress": 20
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "objednávka",
+        "price": 1490,
+        "fee": 0.08,
+        "fix": 0,
+        "peak": 2,
+        "ramp": 10
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Kariérní poradci si účtují zhruba 1 000–3 000 Kč za hodinu a CV od odborníka vyjde na jednotky tisíc. 1 490 Kč je pod trhem. Model počítá se dvěma objednávkami týdně po náběhu 10 týdnů, protože nový profil bez hodnocení se prosazuje pomalu.",
+      "risks": [
+        "Nový profil bez hodnocení se obtížně prosazuje",
+        "Každou objednávku musí někdo převzít a předat",
+        "Kvalitu rozhoduje znalost oboru klienta"
+      ],
+      "next": "Ceník ve 3 balíčcích, vstupní dotazník a ukázka CV před a po.",
+      "sources": [
+        {
+          "t": "Welcome to the Jungle: kolik stojí CV od odborníka",
+          "u": "https://www.welcometothejungle.com/cs/articles/zivotopis-zdarma-nebo-s-odbornikem"
+        },
+        {
+          "t": "Tvoje podklady: Příprava na HireVue",
+          "u": "https://claude.ai/artifact/FznasARYUDGZCi9oS6vUQU"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Výchozí stav: hotové podklady k HireVue pro J.P. Morgan a BlackRock, postup přípravy CV. Chybí ceník a vstupní formulář."
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "preklady",
+      "short": "Lokalizace e-shopů do DE",
+      "bib": 3,
+      "group": "A",
+      "name": "E-shopy do Německa",
+      "tag": "Lokalizace českých e-shopů do němčiny, slovenštiny a angličtiny: popisky, kategorie, SEO.",
+      "plan": {
+        "zakaznik": "Malé a střední české e-shopy, které prodávají nebo chtějí prodávat do Německa, Rakouska a na Slovensko.",
+        "nabidka": "Lokalizace 100 produktů (popisky, kategorie, SEO klíčová slova) za 6 900 Kč, korektura rodilým mluvčím v ceně.",
+        "kanal": "Příchozí poptávky: poptávkové portály a freelance tržiště. Nepoužívá studené e-maily, aby se nepřekrýval s Webovou dílnou.",
+        "prvni": "Profil s ukázkovou lokalizací 10 produktů a garancí opravy zdarma.",
+        "ekonomika": "6 900 Kč, z toho asi 15 % na korekturu, zbývá asi 5 900 Kč."
+      },
+      "levers": [
+        "Měsíční paušál za lokalizaci nových produktů",
+        "Přidat slovenštinu a polštinu",
+        "Spolupráce s agenturami, které e-shopy staví"
+      ],
+      "claude": [
+        "Najde poptávky po lokalizaci",
+        "Udělá ukázkovou lokalizaci 10 produktů",
+        "Přeloží a upraví celý katalog",
+        "Připraví SEO klíčová slova pro trh DE"
+      ],
+      "you": [
+        "Jednou: živnost, fakturace, profily na portálech",
+        "Týdně: odpovědět na poptávky, předat zakázku"
+      ],
+      "youOnce": 2,
+      "youWeek": 1.5,
+      "autonomy": 65,
+      "build": {
+        "weeks": 1,
+        "progress": 0
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "balíček",
+        "price": 6900,
+        "fee": 0.15,
+        "fix": 0,
+        "peak": 0.5,
+        "ramp": 8
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Běžné překlady mezi slovenštinou a němčinou stojí 20–30 eur za normostranu. 100 popisků je asi 30 normostran, tedy přes 10 000 Kč, takže 6 900 Kč je pod trhem. V Česku je kolem 50 000 e-shopů a objednávek z Německa a Rakouska přibývá. Model počítá s půl zakázky týdně po náběhu.",
+      "risks": [
+        "Za chybu v překladu ručí dodavatel",
+        "E-shopy často chtějí rodilého mluvčího",
+        "Příchozí poptávky jsou zpočátku řídké"
+      ],
+      "next": "Ukázková lokalizace 10 produktů jednoho veřejného e-shopu, popis služby a ceník.",
+      "sources": [
+        {
+          "t": "TASR: ceny překladů za normostranu",
+          "u": "https://www.teraz.sk/magazin/kolko-stoji-uradny-preklad-co-ovpl/933751-clanok.html"
+        },
+        {
+          "t": "Forbes: počet e-shopů v Česku",
+          "u": "https://forbes.cz/trzby-shoptetu-mezirocne-vzrostly-o-40-procent-spolecnost-zaznamenava-narust-klientu/"
+        },
+        {
+          "t": "BusinessInfo: export e-shopů do DE a AT",
+          "u": "https://www.businessinfo.cz/clanky/export-ceskych-e-shopu-roste-rekordne-pribyva-objednavek-z-nemecka-a-rakouska/"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Start od nuly."
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "kurz",
+      "short": "Online kurz",
+      "bib": 4,
+      "group": "A",
+      "name": "Kurz Excel + AI",
+      "tag": "Online kurz pro OSVČ a malé firmy: Excel a AI na faktury, evidenci a nabídky. 8 lekcí s cvičnými soubory.",
+      "plan": {
+        "zakaznik": "OSVČ a malé firmy, které chtějí Excel a AI používat na faktury, evidenci příjmů a nabídky.",
+        "nabidka": "Kurz 8 lekcí s cvičnými soubory za 790 Kč. Úlohy z účetnictví malé firmy, ne obecný Excel.",
+        "kanal": "Prodejní stránka, LinkedIn a skupiny podnikatelů. První lekce zdarma za e-mail.",
+        "prvni": "Bezplatná lekce 1 sbírá e-maily, prvních 50 dostane zaváděcí cenu.",
+        "ekonomika": "790 Kč minus poplatky Gumroadu, zbývá asi 670 Kč."
+      },
+      "levers": [
+        "Firemní licence pro celý tým",
+        "Balíček se Šablonami pro OSVČ",
+        "Prodej přes slevové portály ve velkém objemu"
+      ],
+      "claude": [
+        "Napíše osnovu a 8 lekcí",
+        "Připraví cvičné soubory a řešení",
+        "Napíše prodejní stránku",
+        "Odpovídá na dotazy v FAQ"
+      ],
+      "you": [
+        "Jednou: účet na Gumroadu, výplaty",
+        "Týdně: sdílet ukázku na LinkedIn"
+      ],
+      "youOnce": 2,
+      "youWeek": 0.5,
+      "autonomy": 85,
+      "build": {
+        "weeks": 4,
+        "progress": 0
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "prodej",
+        "price": 790,
+        "fee": 0.129,
+        "fix": 19,
+        "peak": 3,
+        "ramp": 12
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Obecné online kurzy Excelu se v Česku prodávají levně, například videokurz za 499 Kč nebo akce na Slevomatu. Prezenční kurzy stojí až 9 900 Kč. Úzký kurz pro OSVČ za 790 Kč je mezi nimi. Gumroad si bere 10 % + 0,50 USD, platba kartou dalších 2,9 % + 0,30 USD. Model počítá se 3 prodeji týdně po náběhu.",
+      "risks": [
+        "Nemáš publikum, prodej stojí na sdílení a vyhledávání",
+        "Levných kurzů Excelu je hodně",
+        "Delší výroba než u ostatních produktů"
+      ],
+      "next": "Osnova 8 lekcí a lekce 1 s cvičným souborem (evidence příjmů OSVČ).",
+      "sources": [
+        {
+          "t": "Jenprace.cz: videokurz za 499 Kč",
+          "u": "https://www.jenprace.cz/videokurzy/lepsi-prace-rychleji/22"
+        },
+        {
+          "t": "Gopas: prezenční kurz Excel",
+          "u": "https://www.gopas.cz/get-course-pdf-detail/11613822"
+        },
+        {
+          "t": "Gumroad poplatky 2026",
+          "u": "https://swell.is/content/gumroad-pricing"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Start od nuly."
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "pruzkumy",
+      "short": "Rešerše pro firmy",
+      "bib": 5,
+      "group": "A",
+      "name": "Průzkumy trhu",
+      "tag": "Průzkumy trhu a konkurence na zakázku pro malé firmy a startupy, česky i anglicky.",
+      "plan": {
+        "zakaznik": "Malé firmy, startupy a studenti podnikání, kteří potřebují rychlý přehled trhu, konkurence nebo cen.",
+        "nabidka": "Report na 10–15 stran se zdroji: velikost trhu, 10 konkurentů, ceny a doporučení. 2 900 Kč, dodání do 3 dnů.",
+        "kanal": "Fiverr a Upwork (globální poptávka), české poptávkové portály.",
+        "prvni": "Dvě ukázkové analýzy ve veřejném portfoliu a nižší cena pro první 3 klienty.",
+        "ekonomika": "2 900 Kč minus 20 % provize tržiště, zbývá asi 2 320 Kč."
+      },
+      "levers": [
+        "Měsíční monitoring konkurence jako předplatné",
+        "Specializace na jeden obor (e-commerce, gastro)",
+        "Hotové reporty o českých trzích jako produkt"
+      ],
+      "claude": [
+        "Najde data o trhu, konkurenci a cenách",
+        "Sestaví report se zdroji a doporučením",
+        "Připraví profil a ukázkové reporty",
+        "Odpovídá na poptávky na tržištích"
+      ],
+      "you": [
+        "Jednou: profily na Fiverru a Upworku",
+        "Týdně: převzít zadání a odeslat hotový report"
+      ],
+      "youOnce": 2,
+      "youWeek": 1,
+      "autonomy": 75,
+      "build": {
+        "weeks": 1,
+        "progress": 0
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "report",
+        "price": 2900,
+        "fee": 0.2,
+        "fix": 0,
+        "peak": 1.5,
+        "ramp": 12
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Průměrná zakázka v kategorii obchodního poradenství na Fiverru je kolem 87 USD a nejlepší prodejci začínají na 75–250 USD. Fiverr si od prodejce bere 20 %. Model počítá s 1,5 reportu týdně po třech měsících náběhu.",
+      "risks": [
+        "Nový profil na tržišti zpočátku nedostává zakázky",
+        "Chyba v datech poškodí hodnocení",
+        "Tržiště berou vysokou provizi"
+      ],
+      "next": "Dvě ukázkové analýzy (český trh autoservisů a e-shopů s kosmetikou), popis služby a ceník.",
+      "sources": [
+        {
+          "t": "GrabOn: průměrné ceny zakázek na Fiverru",
+          "u": "https://grabon.com/blog/fiverr-statistics/"
+        },
+        {
+          "t": "Unil.ink: ceny zakázek na Fiverru 2026",
+          "u": "https://unil.ink/ua/blog/best-fiverr-gigs-2026"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Nový jezdec místo Playbooku do bank, který se překrýval s CV na klíč. Start od nuly."
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "saas",
+      "short": "Aplikace pro OSVČ",
+      "bib": 6,
+      "group": "B",
+      "name": "Hlídač paušálu",
+      "tag": "Webová aplikace pro OSVČ: hlídá limit příjmů pro paušální daň, faktury s QR platbou.",
+      "plan": {
+        "zakaznik": "OSVČ v paušálním režimu a ti, kdo o něm uvažují (limity pásem 1 / 1,5 / 2 mil. Kč).",
+        "nabidka": "Kalkulačka pásma zdarma. Verze Pro za 890 Kč ročně: měsíční zápis příjmů a hlídání limitu pásma, upozornění na 80/90/100 %, faktury s QR platbou, export pro účetní.",
+        "kanal": "Vyhledávání (paušální daň 2027, limity pásem), bezplatná kalkulačka jako vstup.",
+        "prvni": "Kalkulačku spustit do 28. 12. 2026, dva týdny před termínem přihlášek 11. 1. 2027, kdy lidé pásma řeší.",
+        "ekonomika": "890 Kč minus 6 % a 12 Kč, zbývá asi 825 Kč. Hosting a doména 60 Kč týdně."
+      },
+      "levers": [
+        "Termín 11. 1. 2027: kalkulačka musí být venku do 28. 12.",
+        "Cena 890 Kč ročně je pod polovinou nejlevnějšího Fakturoidu",
+        "Licence pro účetní kanceláře a provize za doporučení"
+      ],
+      "claude": [
+        "Napíše aplikaci a výpočetní jádro",
+        "Ohlídá limity a pásma pro rok 2027",
+        "Napíše návody a stránku",
+        "Opravuje chyby"
+      ],
+      "you": [
+        "Jednou: platební brána, doména",
+        "Týdně: nic, kromě hlášených chyb"
+      ],
+      "youOnce": 3,
+      "youWeek": 0.5,
+      "autonomy": 80,
+      "build": {
+        "weeks": 5,
+        "progress": 20
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "roční licence",
+        "price": 890,
+        "fee": 0.06,
+        "fix": 12,
+        "peak": 3,
+        "ramp": 16
+      },
+      "rec": null,
+      "costWeek": 60,
+      "why": "Paušální daň 2027 je 9 662 / 16 745 / 27 139 Kč měsíčně podle pásma, přihlásit se nebo změnit pásmo je nutné do 11. 1. 2027. Nejlevnější placený Fakturoid stojí 182–199 Kč měsíčně, úzký nástroj pro paušalisty za 890 Kč ročně je pod polovinou. Model počítá se 3 licencemi týdně po čtyřech měsících náběhu.",
+      "risks": [
+        "Silná konkurence fakturačních aplikací",
+        "Chyba ve výpočtu daně poškodí důvěru",
+        "Nejdelší výroba ze všech"
+      ],
+      "next": "Verze Pro, část 1: měsíční zápis příjmů, uložení v prohlížeči, upozornění na 80/90/100 % limitu a export CSV. Kalkulačka jako samostatná veřejná stránka.",
+      "sources": [
+        {
+          "t": "E15: paušální daň 2027",
+          "u": "https://www.e15.cz/pausalni-dan-2027"
+        },
+        {
+          "t": "Norman: změny pro OSVČ 2027",
+          "u": "https://norman.finance/cz/blog/zmeny-2027-osvc"
+        },
+        {
+          "t": "Banky.cz: paušální daň 2027, pásma",
+          "u": "https://www.banky.cz/clanky/pausalni-dan-2027-prvni-pasmo-9-662-kc-druhe-a-treti-beze-zmeny/"
+        },
+        {
+          "t": "Fakturoid ceník",
+          "u": "https://fakturoid.cz/cenik"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Hotové výpočetní jádro paušální daně 2027 (pásma 9 662 / 16 745 / 27 139 Kč, limity 1 / 1,5 / 2 mil. Kč, přirážka EET OFF), funkční kalkulačka pásma s hlídáním rezervy a specifikace verze Pro.",
+          "file": "prace/saas/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "sablony",
+      "short": "Digitální šablony",
+      "bib": 7,
+      "group": "B",
+      "name": "Šablony pro OSVČ",
+      "tag": "Tabulky a šablony: evidence příjmů, rozpočet, faktury, plánovač. Česky na Gumroadu, anglicky na Etsy.",
+      "plan": {
+        "zakaznik": "Čeští OSVČ (evidence příjmů, paušál) a zahraniční kupci na Etsy (rozpočet, plánovač).",
+        "nabidka": "Nejdřív 6 šablon pro Google Sheets a Excel, pak 30 a víc. Česky za 249 Kč na Gumroadu, anglicky za 10 USD na Etsy.",
+        "kanal": "Vyhledávání na Etsy (anglicky), Gumroad a odkaz z Hlídače paušálu (česky).",
+        "prvni": "Leden: rozpočtové šablony mají nejvyšší poptávku na začátku roku.",
+        "ekonomika": "249 Kč minus asi 13 % a 19 Kč, zbývá asi 198 Kč."
+      },
+      "levers": [
+        "Nahrát rozpočtové šablony do poloviny prosince, 6–8 týdnů před lednovou sezónou",
+        "Balíček OSVČ za 490 Kč zvyšuje průměrnou objednávku",
+        "Česká verze nemá konkurenci anglických šablon"
+      ],
+      "claude": [
+        "Udělá 6–30 šablon",
+        "Napíše popisky a klíčová slova",
+        "Připraví náhledové obrázky",
+        "Přidává nové podle toho, co se prodává"
+      ],
+      "you": [
+        "Jednou: účty na Gumroadu a Etsy, výplaty",
+        "Týdně: nic"
+      ],
+      "youOnce": 1.5,
+      "youWeek": 0,
+      "autonomy": 90,
+      "build": {
+        "weeks": 3,
+        "progress": 34
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "prodej",
+        "price": 249,
+        "fee": 0.13,
+        "fix": 19,
+        "peak": 8,
+        "ramp": 12
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Nejlepší prodejci rozpočtových šablon na Etsy prodají 300–1 500 kusů měsíčně, průměrný prodejce ale za rok 2024 utržil jen 1 236 USD. Model počítá s 8 prodeji týdně po náběhu, to je nad průměrem a s 30+ šablonami. Etsy si bere 6,5 % + 3 % + 0,25 USD, Gumroad 10 % + 0,50 USD + platbu.",
+      "risks": [
+        "Trh šablon je přeplněný",
+        "Etsy od 22. 10. 2026 zakázal vzory a návody vytvořené AI, pravidla je nutné hlídat",
+        "Bez recenzí Etsy nový obchod skoro neukazuje"
+      ],
+      "next": "Šablony Rodinný rozpočet 2027 (CZ) a Monthly Budget Spreadsheet 2027 (EN pro Etsy) s popisky a klíčovými slovy, připravené k nahrání do poloviny prosince.",
+      "sources": [
+        {
+          "t": "InsightAgent: prodeje digitálních produktů na Etsy",
+          "u": "https://www.insightagent.app/guides/most-sold-items-etsy"
+        },
+        {
+          "t": "AliDropship: pravidla Etsy 2026",
+          "u": "https://alidropship.com/etsy-best-selling-digital-products/"
+        },
+        {
+          "t": "eDesk: průměrný příjem prodejce na Etsy",
+          "u": "https://www.edesk.com/blog/etsy-seller-fees/"
+        },
+        {
+          "t": "Etsy poplatky 2026",
+          "u": "https://checkoutpage.com/blog/etsy-fees"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Průzkum kategorií na Etsy, 30 kandidátů, výběr 6 produktů a hotová šablona Evidence příjmů paušalisty 2027 (Excel se vzorci a hlídáním limitu pásma; vzorce jsou na stránce práce).",
+          "file": "prace/sablony/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "newsletter",
+      "short": "Placený newsletter",
+      "bib": 8,
+      "group": "B",
+      "name": "Investiční přehled",
+      "tag": "Placený týdenní přehled: nemovitosti, veteráni, mince a zlato v Česku. Navazuje na tvou stránku.",
+      "plan": {
+        "zakaznik": "Drobní investoři a sběratelé v Česku se zájmem o nemovitosti, veterány, mince a zlato.",
+        "nabidka": "Týdenní přehled se zdroji a kalendářem aukcí. Zkrácená verze zdarma, plná za 149 Kč měsíčně nebo 1 490 Kč ročně.",
+        "kanal": "Bezplatná verze e-mailem a placená na Forendors (české platby), sdílení ve skupinách sběratelů, doporučení čtenářů.",
+        "prvni": "8 týdnů zdarma pro růst seznamu, pak placená verze s cenou pro zakládající členy.",
+        "ekonomika": "149 Kč minus 15 % Forendors (včetně DPH), zbývá asi 127 Kč za předplatitele měsíčně."
+      },
+      "levers": [
+        "Forendors místo Substacku: nižší poplatek a platba v korunách",
+        "Roční předplatné se slevou snižuje odchody",
+        "Sponzor z oboru (aukční dům, prodejce zlata)"
+      ],
+      "claude": [
+        "Každý týden sbírá data a píše číslo",
+        "Ověřuje každé číslo zdrojem",
+        "Píše bezplatné ukázky pro růst",
+        "Vede archiv"
+      ],
+      "you": [
+        "Jednou: Substack, výplaty",
+        "Týdně: vložit a odeslat hotové číslo (15 minut)"
+      ],
+      "youOnce": 1,
+      "youWeek": 0.25,
+      "autonomy": 90,
+      "build": {
+        "weeks": 1,
+        "progress": 100
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "prodej",
+        "price": 0,
+        "fee": 0.15,
+        "fix": 0,
+        "peak": 0,
+        "ramp": 16
+      },
+      "rec": {
+        "price": 149,
+        "peak": 3,
+        "churn": 0.065,
+        "label": "předplatné / měs."
+      },
+      "costWeek": 0,
+      "why": "Forendors si bere 15 % včetně DPH, Substack s poplatky Stripe u 149 Kč asi 18 %. Čeští předplatitelé obsahu platí v průměru 159 Kč měsíčně a u tvůrce vydrží v průměru 362 dní. Model počítá se třemi novými platícími týdně po čtyřech měsících a 6,5 % odchodů měsíčně.",
+      "risks": [
+        "Placené newslettery v češtině mají malý trh",
+        "Nesmí to být investiční doporučení",
+        "Výnos přijde až s velkou základnou"
+      ],
+      "next": "Vstupní stránka předplatného (úrovně, roční plán, časté dotazy) a 2. bezplatné číslo s aktuálními daty včetně rozhodnutí ČNB o limitech hypoték z 26. 11.",
+      "sources": [
+        {
+          "t": "Substack: poplatky za placené předplatné",
+          "u": "https://faq.substack.com/p/how-do-paid-subscriptions-on-substack"
+        },
+        {
+          "t": "Tvoje stránka: Investiční přehled Česko",
+          "u": "https://claude.ai/artifact/Kt3U55YF3iEBqTb1599tSt"
+        },
+        {
+          "t": "Quasa: provize Forendors a Herohero",
+          "u": "https://quasa.io/cs/media/herohero-nebo-forendors-nizsi-provize-nemusi-vyhrat"
+        },
+        {
+          "t": "MediaGuru: průměrná platba 159 Kč",
+          "u": "https://www.mediaguru.cz/forendors-za-podcasty-lide-v-prumeru-plati-159-kc-mesicne"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Výchozí stav: Investiční přehled Česko už vychází každý týden. Chybí bezplatná ukázka a vstupní stránka."
+        },
+        {
+          "w": 0,
+          "text": "Bezplatná ukázka čísla (hypotéky, ČNB, zlato, kalendář aukcí, vše se zdroji), popis předplatného a plán rubrik. Doporučen přechod na Forendors.",
+          "file": "prace/newsletter/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "affiliate",
+      "short": "Obsah a provize",
+      "bib": 9,
+      "group": "B",
+      "name": "Srovnávací web",
+      "tag": "Obsahový web se srovnáními v jedné nice, výdělek z provizí partnerských programů.",
+      "plan": {
+        "zakaznik": "Lidé, kteří vybírají dárek pro milovníka aut (zážitková jízda) nebo kupují ojeté auto a chtějí ho prověřit.",
+        "nabidka": "Poctivá srovnání zážitkových jízd, dárkové průvodce a návody k výběru ojetiny s partnerskými odkazy (Zážitky.cz, prověrka historie vozu).",
+        "kanal": "Vyhledávání na Googlu a Seznamu.",
+        "prvni": "30 článků na dlouhá klíčová slova; dárkové stránky první, aby se zaindexovaly do Dne otců 20. 6. 2027.",
+        "ekonomika": "Provize asi 194 Kč za nákup (6 % z 3 288 Kč). Doména a hosting 60 Kč týdně."
+      },
+      "levers": [
+        "Dárkové stránky před Dnem otců 20. 6. 2027",
+        "Videa Kanálu o autech posílají čtenáře na články",
+        "Prověrka ojetin má celoroční poptávku a 90denní atribuci"
+      ],
+      "claude": [
+        "Vybere niku a partnerské programy",
+        "Napíše 3 články týdně",
+        "Hlídá vyhledávání a aktualizuje",
+        "Prolinkuje obsah"
+      ],
+      "you": [
+        "Jednou: doména, hosting, partnerské účty",
+        "Týdně: nic"
+      ],
+      "youOnce": 2,
+      "youWeek": 0.25,
+      "autonomy": 90,
+      "build": {
+        "weeks": 2,
+        "progress": 50
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "provize",
+        "price": 194,
+        "fee": 0,
+        "fix": 0,
+        "peak": 10,
+        "ramp": 36
+      },
+      "rec": null,
+      "costWeek": 60,
+      "why": "Zážitky.cz v síti eHUB platí 6 % z průměrné objednávky 3 288 Kč, tedy asi 194 Kč, s konverzí 0,31 % kliků. Nová doména se ve vyhledávání prosazuje 6–12 měsíců, proto má model náběh 36 týdnů. Deset provizí týdně v plném provozu je odhad Clauda, ne měřená data.",
+      "risks": [
+        "Google nové weby dlouho neukazuje",
+        "Odpovědi AI ve vyhledávání berou kliky",
+        "Partnerské programy mohou provize snížit"
+      ],
+      "next": "První 3 články: srovnání zážitkových jízd v supersportech, dárek pro milovníka aut, prověrka ojetiny podle VIN; s tabulkou cen a datem ověření.",
+      "sources": [
+        {
+          "t": "CzechCrunch: síť Dognet",
+          "u": "https://cc.cz/affiliate-sit-dognet-letos-prinesla-konverze-za-miliardu-korun-a-ma-pres-600-kampani-nove-spolupracuje-i-s-mall-sk/"
+        },
+        {
+          "t": "eHUB: partnerský program Zážitky.cz",
+          "u": "https://ehub.cz/en/a97c245a-zazitky-cz"
+        },
+        {
+          "t": "carVertical: partnerský program",
+          "u": "https://www.carvertical.com/cz/affiliate-program"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Vybraná nika zážitky s auty a výběr ojetiny (Zážitky.cz 6 %, průměrná objednávka 3 288 Kč), 30 klíčových slov s cílovými stránkami a struktura webu.",
+          "file": "prace/affiliate/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "video",
+      "short": "YouTube a shorts",
+      "bib": 10,
+      "group": "B",
+      "name": "Kanál o autech",
+      "tag": "YouTube kanál o supersportech a veteránech: delší videa i shorts, výdělek z provizí a sponzoringu, později z reklam.",
+      "plan": {
+        "zakaznik": "Fanoušci supersportů a veteránů v Česku a na Slovensku.",
+        "nabidka": "Krátká videa a delší příběhy aut, v popisku partnerské odkazy na zážitkové jízdy v supersportech a prověrku ojetin.",
+        "kanal": "YouTube Shorts, TikTok, Instagram Reels.",
+        "prvni": "30 shorts během prvních 6 týdnů, testovat formáty a délky.",
+        "ekonomika": "Provize asi 156 Kč v modelu (Zážitky.cz průměrně 194 Kč za objednávku). Reklamy YouTube až po splnění prahu: 1 000 odběratelů a 8 000 hodin nebo 20 milionů zhlédnutí shorts."
+      },
+      "levers": [
+        "Zážitkové jízdy v supersportech jako hlavní partner: asi 194 Kč za objednávku",
+        "Delší videa (8+ minut) sbírají hodiny sledování pro reklamy YouTube",
+        "Vlastní záběry z burz veteránů místo typografie zvednou dosah"
+      ],
+      "claude": [
+        "Píše scénáře a titulky",
+        "Skládá videa z vlastních podkladů",
+        "Plánuje témata podle trendů",
+        "Píše popisky s partnerskými odkazy"
+      ],
+      "you": [
+        "Jednou: kanál, partnerské účty",
+        "Týdně: nahrát videa (YouTube to za tebe automaticky dělat nenechá)"
+      ],
+      "youOnce": 1.5,
+      "youWeek": 1,
+      "autonomy": 50,
+      "build": {
+        "weeks": 2,
+        "progress": 60
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "provize",
+        "price": 156,
+        "fee": 0,
+        "fix": 0,
+        "peak": 5,
+        "ramp": 26
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Od 1. 2. 2027 potřebují noví tvůrci pro reklamy 1 000 odběratelů a 8 000 hodin sledování za rok nebo 20 milionů zhlédnutí shorts za 90 dní. Do prázdnin to model nečeká, počítá jen s provizemi z odkazů.",
+      "risks": [
+        "Práh pro reklamy se od února 2027 zdvojnásobuje",
+        "YouTube nepeněží hromadně vyráběný obsah",
+        "Video nesmí používat cizí záběry ani loga"
+      ],
+      "next": "Shorts 02–04 jako hotová videa (Countach, F40, Tatra 603) s fakty ověřenými ve dvou zdrojích a popisky s partnerským odkazem.",
+      "sources": [
+        {
+          "t": "YouTube: podmínky partnerského programu",
+          "u": "https://support.google.com/youtube/answer/72851"
+        },
+        {
+          "t": "vidIQ: změny podmínek od 2027",
+          "u": "https://vidiq.com/blog/post/youtube-partner-program-changes-2027/"
+        },
+        {
+          "t": "eHUB: partnerský program Zážitky.cz",
+          "u": "https://ehub.cz/en/a97c245a-zazitky-cz"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Výchozí stav: hotový skript pro AI videa Lamborghini, Ferrari, BMW. Chybí výroba a plán kanálu."
+        },
+        {
+          "w": 0,
+          "text": "Plán kanálu na 6 týdnů, 5 scénářů shorts a první hotové video (35 s, 1080 × 1920) o Lamborghini Miura s popiskem a partnerským odkazem.",
+          "file": "prace/video/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "aiworkshop",
+      "short": "Výuka AI pro lidi a firmy",
+      "bib": 11,
+      "group": "A",
+      "added": 0,
+      "idea": "Nápad uživatele z 25. 11. 2026: naučit lidi používat AI",
+      "name": "AI workshopy",
+      "tag": "Živé workshopy, jak používat AI v práci: pro malé firmy, týmy a jednotlivce, online i osobně.",
+      "plan": {
+        "zakaznik": "Malé firmy a týmy, které mají ChatGPT nebo Clauda, ale neumí je pořádně využít. Druhá skupina: jednotlivci na otevřených online workshopech.",
+        "nabidka": "Firemní workshop na míru (3 hodiny, až 12 lidí, knihovna promptů pro jejich obor) za 7 900 Kč. Otevřený online workshop za 690 Kč za osobu.",
+        "kanal": "Oslovení firem v oborech, kde AI šetří nejvíc času (účetní, realitky, e-shopy), LinkedIn a bezplatný 30minutový webinář jako vstup.",
+        "prvni": "Dva workshopy za zaváděcí cenu výměnou za referenci, pak plná cena.",
+        "ekonomika": "7 900 Kč za workshop bez přímých nákladů. Konkurence za podobný workshop chce 4 900–6 800 Kč za osobu."
+      },
+      "levers": [
+        "Prodávat celé týmy, ne jednotlivce: jedna zakázka stojí jako 10 vstupenek",
+        "Nahrávka workshopu se dá prodávat jako Kurz Excel + AI",
+        "Povinné školení AI gramotnosti podle AI Actu jako důvod k nákupu"
+      ],
+      "claude": [
+        "Napíše osnovu, prezentaci a cvičení",
+        "Připraví knihovnu promptů pro obor klienta",
+        "Napíše stránku, webinář a oslovení",
+        "Po workshopu připraví materiály a nabídku pokračování"
+      ],
+      "you": [
+        "Jednou: živnost, fakturace",
+        "Týdně: odvést workshop (3 h) a krátký hovor s firmou"
+      ],
+      "youOnce": 2,
+      "youWeek": 3,
+      "autonomy": 50,
+      "build": {
+        "weeks": 2,
+        "progress": 0
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "workshop",
+        "price": 7900,
+        "fee": 0,
+        "fix": 0,
+        "peak": 0.5,
+        "ramp": 8
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Hospodářská komora prodává workshop AI v marketingu za 6 800 Kč bez DPH za osobu, VŠE půldenní workshop za 4 900 Kč a Gopas jednodenní kurz pro manažery za 8 900 Kč. Firemní workshop pro celý tým za 7 900 Kč je proti tomu levný. Model počítá s jedním workshopem za dva týdny po náběhu.",
+      "risks": [
+        "Workshop musí odvést člověk naživo, tvůj čas je tu vysoký",
+        "Bez referencí firmy váhají",
+        "Překrývá se s Kurzem Excel + AI; páka je prodat nahrávku jako kurz"
+      ],
+      "next": "Osnova 3hodinového workshopu pro malé firmy, knihovna 30 promptů pro účetní kanceláře a text bezplatného webináře.",
+      "sources": [
+        {
+          "t": "BusinessInfo: workshop AI v marketingu, 6 800 Kč",
+          "u": "https://www.businessinfo.cz/akce/zapojte-umelou-inteligenci-do-marketingu-vasi-firmy-3/"
+        },
+        {
+          "t": "VŠE: workshop AI at Work, 4 900 Kč",
+          "u": "https://kurzyfph.vse.cz/cs/detail-kurzu/ai-at-work"
+        },
+        {
+          "t": "Gopas: AI pro manažery, 8 900 Kč",
+          "u": "https://www.gopas.cz/get-course-pdf-detail/11284346"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Nový jezdec podle nápadu uživatele. Start od nuly."
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "clipping",
+      "short": "Stříhání klipů za zhlédnutí",
+      "bib": 12,
+      "group": "B",
+      "added": 0,
+      "idea": "Nápad uživatele z 25. 11. 2026: clipping",
+      "name": "Clipping",
+      "tag": "Krátké klipy z videí streamerů a podcastů na TikTok, Reels a Shorts. Platí se za každých 1 000 zhlédnutí.",
+      "plan": {
+        "zakaznik": "Značky a tvůrci, kteří platí clipperům přes tržiště Content Rewards (Whop), Vyro a podobná.",
+        "nabidka": "Klipy z dodaných videí s titulky a háčkem v první vteřině, zveřejněné na vlastních účtech. Výplata za ověřená zhlédnutí.",
+        "kanal": "Kampaně na tržištích, vybírané podle sazby a zbývajícího rozpočtu. Tři účty (TikTok, Reels, Shorts) s jedním tématem.",
+        "prvni": "Prvních 30 klipů do kampaní se sazbou aspoň 2 USD a zbývajícím rozpočtem nad 5 000 USD, pak zůstat u formátů, které fungují.",
+        "ekonomika": "Asi 30 Kč za 1 000 zhlédnutí (vybrané kampaně 2–3 USD, medián všech 1,09 USD). 100 000 Kč tedy znamená zhruba 3,5 milionu zhlédnutí."
+      },
+      "levers": [
+        "Jen kampaně se sazbou 2 USD a víc a rozpočtem nad 5 000 USD",
+        "Účet AI a byznys: technologie a finance platí nejvíc",
+        "Dobré klipy použít i pro Kanál o autech"
+      ],
+      "claude": [
+        "Vybírá kampaně podle sazby a rozpočtu",
+        "Z přepisu videa najde nejlepší momenty s časy",
+        "Napíše háčky, titulky a popisky",
+        "Vyhodnocuje, které klipy fungují"
+      ],
+      "you": [
+        "Jednou: účty na sítích a tržišti, výplaty",
+        "Týdně: sestříhat klipy podle podkladů (CapCut) a nahrát je"
+      ],
+      "youOnce": 1.5,
+      "youWeek": 4,
+      "autonomy": 40,
+      "build": {
+        "weeks": 1,
+        "progress": 100
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "1 000 zhlédnutí",
+        "price": 30,
+        "fee": 0.05,
+        "fix": 0,
+        "peak": 80,
+        "ramp": 12
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Na Content Rewards měl k 10. 11. 2026 medián ze 707 kampaní sazbu 1,09 USD za 1 000 zhlédnutí, čtvrtina kampaní platí 2 USD a víc, technologie a zdraví mají medián 2 USD. Vybrané kampaně platí 2–3 USD, skutečně vyplácené sazby jsou ale nižší, proto model počítá s 30 Kč. Model počítá s 80 000 zhlédnutí týdně po třech měsících a 5 % na výplatu.",
+      "risks": [
+        "Bez stříhání a nahrávání to nejde, Claude neumí sám nahrát video",
+        "Kampaně schvalují jen klipy, které splní jejich pravidla",
+        "Rozpočet kampaně může dojít dřív, než klip naběhne"
+      ],
+      "next": "Aktualizovat výběr kampaní podle žebříčku z 26. 11., 10 dalších zadání klipů pro účet AI a byznys a tabulka pro sledování zhlédnutí a výplat.",
+      "sources": [
+        {
+          "t": "Content Rewards: sazby kampaní, listopad 2026",
+          "u": "https://contentrewards.com/articles/how-brands-pay-creators-per-1000-views"
+        },
+        {
+          "t": "Ssemble: rozpětí sazeb za 1 000 zhlédnutí",
+          "u": "https://www.ssemble.com/cs/clip-rewards"
+        },
+        {
+          "t": "Content Rewards: nejlépe placené kampaně",
+          "u": "https://contentrewards.com/articles/highest-paying-clipping-campaigns"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Nový jezdec podle nápadu uživatele. Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Vybráno 5 kampaní se sazbou 2–3 USD a velkým zbývajícím rozpočtem, pravidla výběru, tři účty podle témat a tři zadání zkušebních klipů. Časy střihu se doplní z videí kampaní po připojení.",
+          "file": "prace/clipping/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "tiktok",
+      "short": "TikTok pro kluby a komunity",
+      "bib": 13,
+      "group": "B",
+      "added": 0,
+      "idea": "Nápad uživatele z 25. 11. 2026: nahrávat videa na TikTok pro komunitu",
+      "name": "TikTok pro komunitu",
+      "tag": "Videa na TikTok pro konkrétní komunitu: amatérské hokejové a sportovní kluby, místní spolky a podniky.",
+      "plan": {
+        "zakaznik": "Místní podniky (kavárny, posilovny, kadeřnictví, autoservisy), které chtějí na TikTok a Reels, ale nemají na to čas. Sportovní kluby a spolky jako portfolio a cesta ke sponzorům.",
+        "nabidka": "Podniky: 12 videí měsíčně (scénáře, střih, popisky, plán zveřejnění) za 4 900 Kč. Kluby: 8 videí za 2 900 Kč nebo zdarma, když službu zaplatí sponzor klubu.",
+        "kanal": "Vlastní ukázkový účet jedné komunity (např. amatérský hokej) jako portfolio a oslovení klubů v regionu.",
+        "prvni": "Měsíc zdarma pro jeden klub výměnou za referenci a čísla dosahu.",
+        "ekonomika": "4 900 Kč měsíčně za klienta, opakovaný příjem. Model počítá s odchodem 10 % klientů měsíčně."
+      },
+      "levers": [
+        "Prodávat místním podnikům za 4 900 Kč, kluby přes sponzora",
+        "Ukázkový účet z hokeje ukáže výsledky dřív než nabídka",
+        "Opakovaný příjem: každý další klient zvyšuje měsíční výdělek"
+      ],
+      "claude": [
+        "Píše scénáře a háčky podle trendů",
+        "Plánuje měsíční kalendář videí",
+        "Píše popisky a hashtagy",
+        "Připraví ukázku a oslovení klubů"
+      ],
+      "you": [
+        "Jednou: ukázkový účet, živnost",
+        "Týdně: sestříhat videa ze záběrů klubu a domluvit nové klienty"
+      ],
+      "youOnce": 2,
+      "youWeek": 3,
+      "autonomy": 45,
+      "build": {
+        "weeks": 2,
+        "progress": 50
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "prodej",
+        "price": 0,
+        "fee": 0,
+        "fix": 0,
+        "peak": 0,
+        "ramp": 10
+      },
+      "rec": {
+        "price": 4900,
+        "peak": 0.2,
+        "churn": 0.1,
+        "label": "správa TikToku / měs."
+      },
+      "costWeek": 0,
+      "why": "TikTok v Česku přímo za zhlédnutí neplatí, Creator Rewards je k listopadu 2026 jen v 8 zemích. Vydělává se proto na službě. Základní balíček správy sítí pro malé firmy (8–12 příspěvků) stojí na trhu 300–700 € měsíčně, 4 900 Kč je pod spodní hranicí. Model počítá s jedním novým klientem za pět týdnů po náběhu.",
+      "risks": [
+        "Peníze přímo od TikToku v Česku nejsou",
+        "Kluby mají malé rozpočty",
+        "Kvalita stojí na záběrech, které klub dodá"
+      ],
+      "next": "Stránka služby s ceníkem pro podniky, plán natáčení prvních 6 videí ukázkového účtu a přehled 20 místních podniků v jednom městě (obor, město, počet; bez kontaktů na osoby).",
+      "sources": [
+        {
+          "t": "TikTok Creator Rewards: země k listopadu 2026",
+          "u": "https://www.lilachbullock.com/?p=188925"
+        },
+        {
+          "t": "Kontentino: ceny balíčků správy sítí",
+          "u": "https://www.kontentino.com/sk/blog/baliky-spravy-socialnych-sieti-pre-male-firmy/"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Nový jezdec podle nápadu uživatele. Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Ověřené ceny správy sítí (základní balíček 300–700 € měsíčně), nová cena 4 900 Kč pro místní podniky, plán ukázkového účtu o amatérském hokeji, 10 scénářů a dva texty oslovení (neodeslány).",
+          "file": "prace/tiktok/tyden-00.html"
+        }
+      ],
+      "real": {}
+    },
+    {
+      "id": "ugc",
+      "short": "UGC videa pro značky",
+      "bib": 14,
+      "group": "A",
+      "added": 0,
+      "idea": "Nápad Clauda z běhu B: UGC videa, tedy krátká videa s produktem, za která značky platí pevnou cenu",
+      "ideaUrl": "https://www.influee.co/cz/blog/ugc-price",
+      "name": "UGC videa",
+      "tag": "Krátká videa s produktem pro e-shopy a značky (recenze, rozbalení, ukázka použití). Značka platí za video, ne za zhlédnutí.",
+      "plan": {
+        "zakaznik": "Menší e-shopy a značky v Česku a EU, které potřebují videa do reklam na TikToku a Instagramu (kosmetika, doplňky, potřeby do domácnosti, aplikace).",
+        "nabidka": "Video 20–40 s s produktem: háček, ukázka, výsledek. 2 200 Kč za video, balíček 3 videí za 5 900 Kč. Práva k použití v reklamě za příplatek 30 %.",
+        "kanal": "Tržiště pro UGC tvůrce a přímé oslovení menších e-shopů s ukázkovým portfoliem 3 videí.",
+        "prvni": "Portfolio ze 3 videí s vlastními produkty z domácnosti, pak první zakázky za zaváděcí cenu výměnou za referenci.",
+        "ekonomika": "2 200 Kč za video (asi 100 USD, cena začínajícího tvůrce; medián trhu 175 USD). Poplatek tržiště nebo platby počítán 5 %."
+      },
+      "levers": [
+        "Práva k reklamě za příplatek 30–50 % k ceně videa",
+        "Balíčky 3–5 videí na jednu značku",
+        "Opakované zakázky od značek, kterým video funguje v reklamě"
+      ],
+      "claude": [
+        "Najde značky a kampaně, které UGC hledají",
+        "Napíše scénář, háček a varianty pro každé video",
+        "Připraví portfolio, ceník a oslovení",
+        "Po natočení napíše titulky a popisky"
+      ],
+      "you": [
+        "Jednou: profil na tržišti, fakturace",
+        "Týdně: natočit 1–2 videa mobilem podle scénáře (asi 3 h)"
+      ],
+      "youOnce": 2,
+      "youWeek": 3,
+      "autonomy": 40,
+      "build": {
+        "weeks": 1,
+        "progress": 0
+      },
+      "setup": 1,
+      "sale": {
+        "unit": "video",
+        "price": 2200,
+        "fee": 0.05,
+        "fix": 0,
+        "peak": 1,
+        "ramp": 10
+      },
+      "rec": null,
+      "costWeek": 0,
+      "why": "Průměrná cena UGC videa je 150–212 USD, medián asi 175 USD a začínající tvůrci začínají kolem 100 USD; práva k reklamě se platí 30–50 % navíc. V Česku je přes 4 000 ověřených UGC tvůrců na jednom tržišti, poptávka značek je tedy reálná, ale konkurence taky. Model počítá s jedním videem týdně po desetitýdenním náběhu.",
+      "risks": [
+        "Video musí natočit člověk, Claude jen připraví scénář",
+        "Bez portfolia značky nevybírají",
+        "Konkurence tisíců tvůrců tlačí cenu dolů"
+      ],
+      "next": "Portfolio: scénáře 3 ukázkových videí s produkty z domácnosti, ceník a seznam 20 značek, které UGC hledají (obor, země, typ videa).",
+      "sources": [
+        {
+          "t": "Influee: sazby UGC 2026",
+          "u": "https://www.influee.co/cz/blog/ugc-price"
+        },
+        {
+          "t": "Influee: značky hledající UGC tvůrce",
+          "u": "https://influee.co/cz/blog/brands-looking-for-ugc-creators"
+        }
+      ],
+      "work": [
+        {
+          "w": 0,
+          "text": "Nový jezdec z běhu B. Start od nuly."
+        }
+      ],
+      "real": {}
+    }
+  ],
+  "log": [
+    {
+      "date": "22. 11. 2026",
+      "text": "Start soutěže. 10 jezdců na roštu, model nastaven, zapsán výchozí stav."
+    },
+    {
+      "date": "23. 11. 2026",
+      "text": "Přestavba před startem. Každý jezdec má plán (zákazník, nabídka, kanál, první platící, zisk z prodeje) a páky k vyššímu výdělku. Ceny ověřené na českém trhu. Playbook do bank nahradily Průzkumy trhu, protože se překrýval s CV na klíč. E-shopy do Německa přešly na příchozí poptávky. Práce je rozdělená do dvou běhů týdně: skupina B ve středu, skupina A v neděli."
+    },
+    {
+      "date": "24. 11. 2026",
+      "text": "Nové pravidlo 11: Claude v každém běhu hledá lepší způsoby výdělku a smí přidat nové jezdce až do 15, slabé smí vyřadit. Povolen vstupní vklad do 5 000 Kč, započítá se do nákladů."
+    },
+    {
+      "date": "25. 11. 2026",
+      "text": "Tvoje nápady z noci: přibyli jezdci #11 AI workshopy (skupina A), #12 Clipping a #13 TikTok pro komunitu (skupina B). Nápad začít YouTube kanál už pokrývá #10 Kanál o autech; ten teď cílí i na delší videa, aby sbíral hodiny sledování pro reklamy."
+    },
+    {
+      "date": "25. 11. 2026",
+      "text": "Běh B (týden 00): odevzdali všichni. Hlídač paušálu: výpočetní jádro a kalkulačka 2027, cena Pro 890 Kč. Šablony: průzkum, 6 produktů, hotová Evidence příjmů 2027 (xlsx). Investiční přehled: ukázkové číslo, přechod na Forendors (poplatek 15 %), odchody zpřesněny na 6,5 %. Srovnávací web: nika zážitky s auty (provize 194 Kč), 30 klíčových slov, struktura. Kanál o autech: plán, 5 scénářů, první video Miura, provize 156 Kč. Clipping: 5 kampaní za 2–3 USD, sazba v modelu 30 Kč. TikTok: cena 4 900 Kč pro místní podniky, 10 scénářů, oslovení (neodeslané). Nový jezdec #14 UGC videa (skupina A): podle modelu 52 tis. Kč k 30. 6., víc než nejslabší Kanál o autech; zdroj cen Influee. Pořadí: TikTok 9. → 6., Clipping 8. → 7., Hlídač paušálu 10. → 9., Investiční přehled 11. → 13. kvůli vyšším odchodům. GitHub: nástroje pro repozitář v tomto běhu nejsou k dispozici, krok přeskočen; SKUTECNOST.md proto nenačten, skutečné tržby žádné."
+    }
+  ],
+  "modelChanges": [
+    {
+      "date": "23. 11. 2026",
+      "who": "Webová dílna",
+      "what": "Cena 14 900 → 11 900 Kč, správa 590 → 390 Kč/měs., špička 0,32 → 0,35 zakázky týdně (nižší cena, snazší prodej).",
+      "src": "Firmy.cz: ceny tvorby webů",
+      "u": "https://www.firmy.cz/sluzby/Prakticke-sluzby/Tvorba-a-sprava-webovych-stranek/kraj-pardubicky"
+    },
+    {
+      "date": "23. 11. 2026",
+      "who": "E-shopy do Německa",
+      "what": "Cena 4 900 → 6 900 Kč za 100 produktů, trh platí za normostranu víc.",
+      "src": "TASR: ceny překladů",
+      "u": "https://www.teraz.sk/magazin/kolko-stoji-uradny-preklad-co-ovpl/933751-clanok.html"
+    },
+    {
+      "date": "23. 11. 2026",
+      "who": "Kurz Excel + AI",
+      "what": "Cena 1 290 → 790 Kč, špička 2 → 3 prodeje týdně; obecné kurzy Excelu se prodávají za 499 Kč.",
+      "src": "Jenprace.cz",
+      "u": "https://www.jenprace.cz/videokurzy/lepsi-prace-rychleji/22"
+    },
+    {
+      "date": "23. 11. 2026",
+      "who": "Investiční přehled",
+      "what": "Poplatky 13 → 18 %: u nízké ceny se projeví pevný poplatek Stripe 0,30 USD a 0,7 % za opakovanou platbu.",
+      "src": "Substack FAQ",
+      "u": "https://faq.substack.com/p/how-do-paid-subscriptions-on-substack"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "Hlídač paušálu",
+      "what": "Cena verze Pro 690 → 890 Kč ročně (+29 %). Nejlevnější placený tarif Fakturoidu stojí 182–199 Kč měsíčně, tedy přes 2 100 Kč ročně.",
+      "src": "Fakturoid ceník",
+      "u": "https://fakturoid.cz/cenik"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "Investiční přehled",
+      "what": "Poplatky 18 → 15 %: přechod ze Substacku na Forendors (15 % včetně DPH, české platby).",
+      "src": "Quasa: provize Forendors",
+      "u": "https://quasa.io/cs/media/herohero-nebo-forendors-nizsi-provize-nemusi-vyhrat"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "Investiční přehled",
+      "what": "Odchod 5 → 6,5 % měsíčně: čeští předplatitelé vydrží u tvůrce v průměru 362 dní, tj. kolem 8 % měsíčně; posun o 30 % směrem k datům.",
+      "src": "MediaGuru: Forendors, průměr 159 Kč a 362 dní",
+      "u": "https://www.mediaguru.cz/forendors-za-podcasty-lide-v-prumeru-plati-159-kc-mesicne"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "Srovnávací web",
+      "what": "Provize 150 → 194 Kč za nákup (+29 %): Zážitky.cz platí 6 % z průměrné objednávky 3 288 Kč, průměrně 193,58 Kč.",
+      "src": "eHUB: Zážitky.cz",
+      "u": "https://ehub.cz/en/a97c245a-zazitky-cz"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "Kanál o autech",
+      "what": "Provize 120 → 156 Kč (+30 %, strop týdenní změny): hlavní partner Zážitky.cz platí průměrně 194 Kč za objednávku.",
+      "src": "eHUB: Zážitky.cz",
+      "u": "https://ehub.cz/en/a97c245a-zazitky-cz"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "Clipping",
+      "what": "Výdělek za 1 000 zhlédnutí 24 → 30 Kč (+25 %): jen kampaně z horní čtvrtiny (2–3 USD) a obory technologie a finance s mediánem 1,50–2,00 USD; skutečně vyplácené sazby jsou nižší než katalogové, proto ne celé 2 USD.",
+      "src": "Content Rewards: sazby v listopadu 2026",
+      "u": "https://contentrewards.com/articles/clipping-cpm-rates-november-2026"
+    },
+    {
+      "date": "25. 11. 2026",
+      "who": "TikTok pro komunitu",
+      "what": "Cena správy 3 900 → 4 900 Kč měsíčně (+26 %): základní balíček správy sítí pro malé firmy stojí 300–700 € měsíčně; cílí se hlavně na místní podniky, kluby jsou portfolio.",
+      "src": "Kontentino: balíčky pro malé firmy",
+      "u": "https://www.kontentino.com/sk/blog/baliky-spravy-socialnych-sieti-pre-male-firmy/"
+    }
+  ]
+};
+/* ===== KONEC DAT ===== */
+</script>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Soutěž až 15 způsobů online výdělku · autopilot: 2 běhy týdně, Claude pracuje, ty se díváš</p>
+    <h1>Souboj o <em>100 000</em></h1>
+    <div class="board" aria-label="Stav závodu">
+      <div>
+        <span class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="k">Vede</span>
+        <span class="v" id="b-leader">–</span>
+        <span class="s" id="b-leader-s"></span>
+      </div>
+      <div><span class="k">Cíl lídra</span><span class="v led" id="b-finish">–</span><span class="s" id="b-finish-s"></span></div>
+      <div><span class="k">Do prázdnin</span><span class="v led" id="b-days">–</span><span class="s" id="b-week"></span></div>
+      <div><span class="k">Aktualizace</span><span class="v led" id="b-upd">–</span><span class="s" id="b-next"></span></div>
+    </div>
+    <div class="lede">
+      <p class="big" id="status"></p>
+      <div class="truth">
+        <b>Model, ne výplata</b>
+        <span class="small">Částky v tabulce jsou odhady modelu. Skutečně se vydělává až po spuštění na tvých účtech.</span>
+        <span class="small muted">Skutečně vyděláno zatím:</span>
+        <span class="real" id="realsum">0 Kč</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Sekce a scénář">
+  <div class="wrap">
+    <div class="links">
+      <a href="#poradi">Pořadí</a><a href="#graf">Graf</a><a href="#jezdci">Jezdci</a><a href="#pravidla">Pravidla</a><a href="#metodika">Jak se počítá</a><a href="#denik">Deník</a>
+    </div>
+    <div class="scen" role="group" aria-label="Scénář modelu" id="scen"></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="poradi">
+    <div class="head">
+      <h2>Pořadí</h2>
+      <p>Řazeno podle data, kdy jezdec dosáhne 100 000 Kč čistého. Kdo to do 30. 6. 2027 nestihne, řadí se podle částky k tomu dni. Klikni na řádek a uvidíš jeho křivku v grafu a kartu.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Poz.</th><th>Jezdec</th><th>Stav</th><th>100 000 Kč</th><th class="n">Odstup</th><th class="n">K 30. 6.</th><th>Dráha k cíli</th><th class="n">Autonomie</th><th class="n">Tvůj čas</th>
+        </tr></thead>
+        <tbody id="tower"></tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">Autonomie: podíl práce, který Claude udělá sám. Tvůj čas: hodiny týdně po spuštění. Dráha: kolik z cíle jezdec ujede do 30. 6.</p>
+  </section>
+
+  <section id="graf">
+    <div class="head">
+      <h2>Cesta k cíli</h2>
+      <p>Kumulativní čistý výdělek podle modelu. Vybraný jezdec je modře, ostatní šedě. Přejeď grafem pro hodnoty v daném týdnu.</p>
+    </div>
+    <div class="chartbox" id="chartbox">
+      <div class="top">
+        <span class="sel-hint" id="sel-hint"></span>
+        <span class="legend"><span><i style="background:var(--sel)"></i>Vybraný jezdec</span><span><i style="background:var(--trace)"></i>Ostatní</span><span><i style="background:var(--accent)"></i>Cíl 100 000 Kč</span></span>
+      </div>
+      <svg id="chart" viewBox="0 0 1060 420" role="img" aria-label="Kumulativní výdělek jezdců v čase"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+  </section>
+
+  <section id="jezdci">
+    <div class="head">
+      <h2>Jezdci</h2>
+      <p>Každý jezdec: komu prodává, co nabízí, kudy najde zákazníky, kolik vydělá na jednom prodeji a čím může vydělat víc. Posuvníky „Co kdyby“ jen přepočítají odhad u tebe v prohlížeči, data nemění.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="pravidla">
+    <div class="head">
+      <h2>Pravidla</h2>
+      <p>Soutěž je nastavená jako profesionální práce: odevzdává se každý týden, model se mění jen s důkazem a skutečné tržby přebíjí odhad.</p>
+    </div>
+    <div class="rules">
+      <div><span class="no">01</span><b>Cíl</b><span>100 000 Kč čistého (po poplatcích platforem a přímých nákladech, před daní z příjmu). Co nejdřív, nejpozději 30. 6. 2027.</span></div>
+      <div><span class="no">02</span><b>Poctivě</b><span>Jen legální metody. Žádný spam, falešné recenze, kopírování cizího obsahu, obchodování s akciemi a kryptoměnami ani sázky. Nápad, který potřebuje tvoje peníze, smí mít vstupní vklad nejvýš 5 000 Kč a ten se odečte od výdělku.</span></div>
+      <div><span class="no">03</span><b>Práci dělá Claude</b><span>Ty jen to, co musí udělat člověk: účet, výplaty, odeslání zpráv pod tvým jménem, hovor s klientem. Tvůj čas je u každého vidět.</span></div>
+      <div><span class="no">04</span><b>Odevzdávka</b><span>Každý týden každý jezdec odevzdá konkrétní kus práce. Kdo neodevzdá, jeho start se posouvá o týden.</span></div>
+      <div><span class="no">05</span><b>Model s důkazem</b><span>Parametr se smí změnit jen se zdrojem a zápisem v deníku, nejvýš o 30 % za týden.</span></div>
+      <div><span class="no">06</span><b>Skutečnost vyhrává</b><span>Jakmile jezdec reálně prodává, počítají se skutečné tržby místo odhadu.</span></div>
+      <div><span class="no">07</span><b>Pořadí</b><span>Dřívější datum 100 000 Kč v realistickém scénáři. Při shodě vyhrává ten, kdo potřebuje méně tvého času.</span></div>
+      <div><span class="no">08</span><b>Vyhlášení</b><span>Vítěz se vyhlásí v neděli 4. 7. 2027 v deníku i na tabuli.</span></div>
+      <div><span class="no">09</span><b>Co nejvíc peněz</b><span>Každý jezdec každý týden hledá páku s největším dopadem na výdělek. Smí změnit cenu, obor nebo kanál, když to doloží zdrojem.</span></div>
+      <div><span class="no">10</span><b>Autopilot</b><span>Skupina B (#6–10) pracuje ve středu, skupina A (#1–5) v neděli. Na nic se tě neptá; co musí udělat člověk, model předpokládá.</span></div>
+      <div><span class="no">11</span><b>Nové nápady</b><span>Každý běh hledá lepší způsoby výdělku. Když Claude najde plán, který podle modelu vydělá víc než nejslabší jezdec, přidá ho jako nového jezdce, nejvýš do 15. Jezdce bez šance smí vyřadit.</span></div>
+    </div>
+  </section>
+
+  <section id="metodika">
+    <div class="head">
+      <h2>Jak se počítá</h2>
+      <p>Žádná náhoda: stejné vstupy dají vždy stejný výsledek. Mění se jen tím, co Claude reálně odvede a co zjistí.</p>
+    </div>
+    <div class="prose">
+      <p><b>Start prodeje.</b> Každý jezdec potřebuje určitý počet týdnů práce, než má co prodávat. Hotovost v procentech se zvedá s každou odevzdávkou. Po dokončení počítá model s týdnem na tvoje spuštění (účet, výplaty).</p>
+      <p><b>Náběh.</b> Prodeje nezačnou hned na maximu. Model je zvedá rovnoměrně od nuly po špičku za počet týdnů náběhu.</p>
+      <div class="formula" id="formula">čistý týden = prodeje × (cena × (1 − poplatek) − pevný poplatek)
+             + předplatitelé × měsíční cena × 12/52 × (1 − poplatek)
+             − náklady za týden
+
+prodeje(t)   = špička × scénář × min(1, (t + 1) / náběh)      t = týdny od spuštění
+předplatitelé = minulý týden × (1 − odchod/4,33) + noví za týden</div>
+      <p><b>Scénáře.</b> Opatrný: polovina prodejů a start o 2 týdny později. Realistický: parametry jak jsou. Optimistický: 1,6× prodejů. Pořadí se vyhlašuje podle realistického.</p>
+      <p><b>Odkud jsou čísla.</b> Poplatky platforem a podmínky YouTube jsou z ověřených zdrojů u každého jezdce. Počty prodejů jsou odhady Clauda podle benchmarků (míra odpovědí na e-maily, průměrný příjem prodejců na Etsy). Každý týden je Claude zpřesňuje podle průzkumu trhu, se zdrojem v deníku.</p>
+      <p><b>Co model neumí.</b> Neví, jestli konkrétní produkt lidi chtějí. To ukáže až skutečný prodej, proto je nejcennější krok spustit vedoucího jezdce naostro.</p>
+    </div>
+  </section>
+
+  <section id="denik">
+    <div class="head">
+      <h2>Deník závodu</h2>
+      <p>Každý týdenní běh sem zapíše, co se udělalo, co se změnilo v modelu a proč.</p>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Stránku dvakrát týdně (středa a neděle večer) aktualizuje Claude podle souboru AGENT.md. Částky jsou modelové odhady, ne skutečné příjmy, dokud je neuvidíš v řádku „Skutečně vyděláno“.</span>
+    <span>Nejde o finanční ani daňové poradenství. Skutečné podnikání v Česku vyžaduje živnostenský list a přiznání příjmů.</span>
+  </div>
+</footer>
+
+<script>
+/* ===== MODEL (čisté funkce, bez DOM) ===== */
+const DAY = 864e5;
+const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const START = parseD(DATA.meta.start), DEADLINE = parseD(DATA.meta.deadline);
+const DEADLINE_DAY = Math.round((DEADLINE - START) / DAY);           // 219
+const HORIZON = 160;                                                   // týdnů výpočtu
+const fmtD = dt => dt.getUTCDate() + ". " + (dt.getUTCMonth()+1) + ". " + dt.getUTCFullYear();
+const fmtDs = dt => dt.getUTCDate() + ". " + (dt.getUTCMonth()+1) + ".";
+const kc = v => Math.round(v).toLocaleString("cs-CZ").replace(/ /g, " ") + " Kč";
+const kcs = v => v >= 1000 ? (Math.round(v/100)/10).toLocaleString("cs-CZ") + " tis." : Math.round(v) + " Kč";
+
+function launchWeek(c, sc, now){
+  const per = 100 / c.build.weeks;
+  const remaining = Math.max(0, Math.ceil((100 - c.build.progress) / per - 1e-9));
+  return now + remaining + c.setup + sc.delay;
+}
+
+function simulate(c, sc, now, over){
+  const p = Object.assign({}, c.sale, over || {});
+  const L = launchWeek(c, sc, now);
+  const weekly = [], cum = [];
+  let subs = 0, total = 0;
+  for (let w = 0; w < HORIZON; w++){
+    let net = 0;
+    const real = c.real && c.real[w] != null && w < now ? Number(c.real[w]) : null;
+    if (w >= L){
+      const t = w - L;
+      const ramp = Math.min(1, (t + 1) / p.ramp);
+      const units = p.peak * sc.mult * ramp;
+      net += units * (p.price * (1 - p.fee) - p.fix);
+      if (c.rec){
+        const fresh = c.rec.attach != null ? units * c.rec.attach : c.rec.peak * sc.mult * ramp;
+        subs = subs * (1 - c.rec.churn / 4.33) + fresh;
+        net += subs * c.rec.price * 12 / 52 * (1 - p.fee);
+      }
+      net -= c.costWeek || 0;
+      if (w === L) net -= c.startCost || 0;     // jednorázový vklad při spuštění
+    }
+    if (real != null) net = real;
+    weekly.push(net); total += net; cum.push(total);
+  }
+  // den dosažení cíle (lineárně uvnitř týdne)
+  let hitDay = null;
+  for (let w = 0; w < HORIZON; w++){
+    if (cum[w] >= DATA.meta.target){
+      const before = w ? cum[w-1] : 0;
+      const frac = weekly[w] > 0 ? (DATA.meta.target - before) / weekly[w] : 1;
+      hitDay = w * 7 + Math.max(1, Math.ceil(frac * 7)) - 1;
+      break;
+    }
+  }
+  // stav k termínu
+  const dw = Math.floor(DEADLINE_DAY / 7), part = (DEADLINE_DAY % 7 + 1) / 7;
+  const atDeadline = (dw ? cum[dw-1] : 0) + weekly[dw] * part;
+  return { L, weekly, cum, hitDay, atDeadline, hit: hitDay != null && hitDay <= DEADLINE_DAY };
+}
+
+function standings(scKey, now){
+  const sc = DATA.scenarios[scKey];
+  const rows = DATA.contestants.map(c => ({ c, r: simulate(c, sc, now) }));
+  rows.sort((a, b) => {
+    const ra = a.c.status === "retired", rb = b.c.status === "retired";
+    if (ra !== rb) return ra ? 1 : -1;
+    if (a.r.hit !== b.r.hit) return a.r.hit ? -1 : 1;
+    if (a.r.hit) return a.r.hitDay - b.r.hitDay || a.c.youWeek - b.c.youWeek;
+    return b.r.atDeadline - a.r.atDeadline || a.c.youWeek - b.c.youWeek;
+  });
+  return rows;
+}
+
+if (typeof module !== "undefined") module.exports = { DATA, simulate, standings, launchWeek, DEADLINE_DAY, START };
+</script>
+
+<script>
+/* ===== VYKRESLENÍ ===== */
+if (typeof document !== "undefined") (function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  const NOW = DATA.meta.week;
+  let scen = "real", selected = null, rows = [];
+  try { const s = localStorage.getItem("souboj-scen"); if (s && DATA.scenarios[s]) scen = s; } catch(e) {}
+  const dayDate = d => new Date(START.getTime() + d * DAY);
+
+  // přepínač scénářů
+  $("scen").innerHTML = Object.entries(DATA.scenarios).map(([k, s]) => `<button type="button" data-k="${k}" aria-pressed="${k===scen}">${s.name}</button>`).join("");
+  $("scen").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    scen = b.dataset.k; try { localStorage.setItem("souboj-scen", scen); } catch(e) {}
+    $("scen").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === scen));
+    render();
+  });
+
+  function status(c, r){
+    if (c.status === "retired") return '<span class="pill wait">✕ Vyřazen</span>';
+    const fresh = c.added != null && NOW - c.added < 3 ? '<span class="pill sell" style="margin-right:4px">Nový</span>' : "";
+    return fresh + basicStatus(c, r);
+  }
+  function basicStatus(c, r){
+    const hasReal = c.real && Object.keys(c.real).length;
+    if (hasReal) return '<span class="pill real">● Prodává naostro</span>';
+    if (c.build.progress < 100) return `<span class="pill build">◐ Staví ${c.build.progress} %</span>`;
+    if (NOW < r.L) return '<span class="pill wait">○ Čeká na spuštění</span>';
+    return '<span class="pill sell">● Prodává (model)</span>';
+  }
+
+  function renderBoard(){
+    const lead = rows[0];
+    $("b-leader").textContent = lead.c.name;
+    const active = DATA.contestants.filter(c => c.status !== "retired").length;
+    $("b-leader-s").textContent = "Startovní číslo " + lead.c.bib + " · " + active + " jezdců na trati · scénář " + DATA.scenarios[scen].name.toLowerCase();
+    if (lead.r.hit){ $("b-finish").textContent = fmtD(dayDate(lead.r.hitDay)); $("b-finish-s").textContent = "kdy by měl 100 000 Kč"; }
+    else { $("b-finish").textContent = kcs(lead.r.atDeadline); $("b-finish-s").textContent = "k 30. 6. 2027, cíl nestihne"; }
+    const today = new Date(); const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const days = Math.max(0, Math.round((DEADLINE - t) / DAY));
+    $("b-days").textContent = days + " dní";
+    $("b-week").textContent = "Týden " + NOW + " z " + Math.floor(DEADLINE_DAY / 7);
+    $("b-upd").textContent = DATA.meta.updated;
+    $("b-next").textContent = "Další běh: B " + DATA.meta.nextB.replace(" večer","") + " · A " + DATA.meta.nextA.replace(" večer","");
+    const lit = Math.min(5, Math.round(NOW / Math.floor(DEADLINE_DAY / 7) * 5));
+    $("lights").querySelectorAll("i").forEach((i, k) => i.classList.toggle("on", k < Math.max(1, lit)));
+    $("status").textContent = DATA.meta.status;
+    const realSum = DATA.contestants.reduce((s, c) => s + Object.values(c.real || {}).reduce((a, b) => a + Number(b), 0), 0);
+    $("realsum").textContent = kc(realSum);
+  }
+
+  function renderTower(){
+    const lead = rows[0].r;
+    $("tower").innerHTML = rows.map((x, i) => {
+      const { c, r } = x;
+      let finish, gap = "–";
+      if (r.hit) finish = `<span class="finish ok">${fmtD(dayDate(r.hitDay))}</span>`;
+      else if (r.hitDay != null) finish = `<span class="finish no">až ${fmtD(dayDate(r.hitDay))}</span>`;
+      else finish = `<span class="finish no">ani do 3 let</span>`;
+      const out = c.status === "retired";
+      if (i > 0 && !out){
+        if (lead.hitDay != null && r.hitDay != null) gap = "+" + Math.round((r.hitDay - lead.hitDay) / 7) + " týd.";
+        else gap = "−" + kcs(lead.atDeadline - r.atDeadline);
+      }
+      const pct = Math.max(0, Math.min(100, r.atDeadline / DATA.meta.target * 100));
+      return `<tr style="${out?'opacity:.55':''}" class="${i===0?'p1':''} ${selected===c.id?'is-sel':''}" data-id="${c.id}" tabindex="0" aria-label="${esc(c.name)}, pozice ${i+1}">
+        <td class="pos">${out ? "–" : i+1}</td>
+        <td><div class="who"><span class="bib">#${c.bib}</span><div><b>${esc(c.name)}</b><span>${esc(c.short)}</span></div></div></td>
+        <td>${status(c, r)}</td>
+        <td>${finish}</td>
+        <td class="n">${gap}</td>
+        <td class="n">${kc(r.atDeadline)}</td>
+        <td><div class="lane" title="${Math.round(pct)} % cíle k 30. 6."><span class="fill" style="width:${pct}%"></span><span class="flag"></span></div></td>
+        <td class="n">${c.autonomy} %</td>
+        <td class="n">${c.youWeek.toLocaleString("cs-CZ")} h</td>
+      </tr>`;
+    }).join("");
+  }
+
+  // graf
+  const W = 1060, H = 420, M = { l: 64, r: 150, t: 16, b: 34 };
+  const weeksShown = Math.floor(DEADLINE_DAY / 7) + 1;   // 32 týdnů do 4. 7.
+  function niceMax(v){ const steps = [50000,100000,150000,200000,250000,300000,400000,500000,750000,1e6]; return steps.find(s => s >= v) || Math.ceil(v/1e5)*1e5; }
+  function renderChart(){
+    const svg = $("chart");
+    const maxV = niceMax(Math.max(DATA.meta.target * 1.2, ...rows.map(x => x.r.cum[weeksShown-1])));
+    const x = d => M.l + d / (weeksShown * 7) * (W - M.l - M.r);
+    const y = v => M.t + (1 - Math.max(0, v) / maxV) * (H - M.t - M.b);
+    let g = "";
+    // mřížka a osa y
+    const yStep = maxV <= 150000 ? 25000 : maxV <= 300000 ? 50000 : 100000;
+    for (let v = 0; v <= maxV; v += yStep){
+      g += `<line x1="${M.l}" x2="${W-M.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+      g += `<text x="${M.l-8}" y="${y(v)+4}" text-anchor="end">${v ? (v/1000)+" tis." : "0"}</text>`;
+    }
+    // osa x: první den každého měsíce
+    for (let m = 0; m < 9; m++){
+      const dt = new Date(Date.UTC(2026, 11 + m, 1)); const d = Math.round((dt - START) / DAY);
+      if (d < 0 || d > weeksShown * 7) continue;
+      g += `<line x1="${x(d)}" x2="${x(d)}" y1="${H-M.b}" y2="${H-M.b+5}" stroke="var(--muted)"/>`;
+      g += `<text x="${x(d)}" y="${H-M.b+18}" text-anchor="middle">${["led","úno","bře","dub","kvě","čvn","čvc","srp","zář","říj","lis","pro"][dt.getUTCMonth()]}</text>`;
+    }
+    // cíl a termín
+    g += `<line x1="${M.l}" x2="${W-M.r}" y1="${y(DATA.meta.target)}" y2="${y(DATA.meta.target)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    g += `<text x="${W-M.r+6}" y="${y(DATA.meta.target)+4}" style="fill:var(--accent)">cíl 100 tis.</text>`;
+    g += `<line x1="${x(DEADLINE_DAY+1)}" x2="${x(DEADLINE_DAY+1)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"/>`;
+    g += `<text x="${x(DEADLINE_DAY+1)-4}" y="${M.t+10}" text-anchor="end">prázdniny</text>`;
+    if (NOW > 0){ g += `<line x1="${x(NOW*7)}" x2="${x(NOW*7)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--muted)" stroke-width="1"/><text x="${x(NOW*7)+4}" y="${H-M.b-6}">dnes</text>`; }
+    // čáry
+    const path = r => { let p = `M${x(0)},${y(0)}`; for (let w = 0; w < weeksShown; w++) p += ` L${x((w+1)*7)},${y(r.cum[w])}`; return p; };
+    const sel = rows.find(z => z.c.id === selected) || rows[0];
+    rows.forEach(z => { if (z !== sel) g += `<path d="${path(z.r)}" fill="none" stroke="var(--trace)" stroke-width="1.5" stroke-linejoin="round"/>`; });
+    g += `<path d="${path(sel.r)}" fill="none" stroke="var(--surface)" stroke-width="6" stroke-linejoin="round"/>`;
+    g += `<path d="${path(sel.r)}" fill="none" stroke="var(--sel)" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const endV = sel.r.cum[weeksShown-1];
+    g += `<circle cx="${x(weeksShown*7)}" cy="${y(endV)}" r="4.5" fill="var(--sel)" stroke="var(--surface)" stroke-width="2"/>`;
+    g += `<text class="lbl" x="${x(weeksShown*7)+8}" y="${Math.max(M.t+12, Math.min(H-M.b-4, y(endV)+4 + (Math.abs(y(endV)-y(DATA.meta.target))<16 ? 16 : 0)))}">${esc(sel.c.name)}</text>`;
+    if (sel.r.hit){ const d = sel.r.hitDay + 1; g += `<circle cx="${x(d)}" cy="${y(DATA.meta.target)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`; }
+    g += `<line id="cross" x1="0" x2="0" y1="${M.t}" y2="${H-M.b}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+    g += `<rect id="hit" x="${M.l}" y="${M.t}" width="${W-M.l-M.r}" height="${H-M.t-M.b}" fill="transparent"/>`;
+    svg.innerHTML = g;
+    $("sel-hint").innerHTML = `Vybráno: <b>${esc(sel.c.name)}</b>, k 30. 6. ${kc(sel.r.atDeadline)}`;
+
+    const tip = $("tip"), box = $("chartbox"), cross = svg.querySelector("#cross");
+    const hit = svg.querySelector("#hit");
+    const move = ev => {
+      const rect = svg.getBoundingClientRect();
+      const px = (ev.clientX - rect.left) / rect.width * W;
+      let w = Math.round((px - M.l) / (W - M.l - M.r) * weeksShown) - 1;
+      w = Math.max(0, Math.min(weeksShown - 1, w));
+      const cx = x((w+1)*7);
+      cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+      const list = rows.map(z => ({ n: z.c.name, v: z.r.cum[w], s: z === sel })).sort((a, b) => b.v - a.v);
+      tip.innerHTML = `<div class="d">Týden ${w} · do ${fmtD(new Date(START.getTime() + (w*7+6)*DAY))}</div>` +
+        list.map(l => `<div class="r ${l.s?'s':''}"><span>${esc(l.n)}</span><span>${kcs(l.v)}</span></div>`).join("");
+      tip.style.display = "block";
+      const bx = box.getBoundingClientRect();
+      let left = ev.clientX - bx.left + 14; if (left + 240 > bx.width) left = ev.clientX - bx.left - 254;
+      tip.style.left = Math.max(4, left) + "px"; tip.style.top = Math.max(4, ev.clientY - bx.top - 60) + "px";
+    };
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  }
+
+  function renderCards(){
+    const sc = DATA.scenarios[scen];
+    const order = DATA.contestants.slice().sort((a, b) => ((a.status==="retired") - (b.status==="retired")) || a.bib - b.bib);
+    $("cards").innerHTML = order.map(c => {
+      const r = rows.find(z => z.c.id === c.id).r;
+      const pos = rows.findIndex(z => z.c.id === c.id) + 1;
+      const last = c.work[c.work.length - 1];
+      const s = c.sale;
+      const params = [];
+      if (s.peak) params.push(["Cena za " + s.unit, kc(s.price)], ["Poplatky platformy", Math.round(s.fee*100) + " %" + (s.fix ? " + " + s.fix + " Kč" : "")], ["Špička (" + s.unit + " / týden)", s.peak.toLocaleString("cs-CZ")]);
+      if (c.rec) params.push(["Předplatné " + c.rec.label, kc(c.rec.price)], ["Odchod za měsíc", Math.round(c.rec.churn*100) + " %"]);
+      if (c.rec && c.rec.peak) params.push(["Noví předplatitelé / týden", c.rec.peak.toLocaleString("cs-CZ")]);
+      params.push(["Náběh", s.ramp + " týdnů"], ["Výroba", c.build.weeks + " týd., hotovo " + c.build.progress + " %"], ["Náklady / týden", kc(c.costWeek || 0)], ["Vstupní vklad", kc(c.startCost || 0)], ["Spuštění (model)", fmtD(new Date(START.getTime() + r.L*7*DAY))]);
+      const priceMax = c.rec && !s.peak ? Math.round(c.rec.price * 3) : Math.round(s.price * 2.5);
+      const peakVal = c.rec && !s.peak ? c.rec.peak : s.peak;
+      const peakMax = Math.max(1, Math.round(peakVal * 3 * 10) / 10);
+      return `<article class="card ${selected===c.id?'is-sel':''}" id="c-${c.id}">
+        <div class="t"><div style="display:flex;gap:6px;align-items:center"><span class="bib">#${c.bib}</span><span class="pill wait">Běh ${c.group} · ${c.group==='A'?'neděle':'středa'}</span></div><span class="pill ${r.hit?'sell':'wait'}">${c.status==="retired" ? "mimo soutěž" : pos + ". místo"}</span></div>
+        <div><h3>${esc(c.name)}</h3><p class="tag">${esc(c.tag)}</p></div>
+        ${c.status === "retired" ? `<p class="work" style="border-color:var(--accent)"><b>Vyřazen:</b> ${esc(c.retiredWhy || "")}</p>` : ""}
+        ${c.idea ? `<p class="src">Nápad přidán v týdnu ${c.added}: ${c.ideaUrl ? `<a href="${esc(c.ideaUrl)}" target="_blank" rel="noopener">${esc(c.idea)}</a>` : esc(c.idea)}</p>` : ""}
+        <div class="mini">
+          <div><span>100 000 Kč</span><b>${r.hit ? fmtDs(new Date(START.getTime()+r.hitDay*DAY)) : "nestihne"}</b></div>
+          <div><span>K 30. 6.</span><b>${kcs(r.atDeadline)}</b></div>
+          <div><span>Autonomie</span><b>${c.autonomy} %</b></div>
+        </div>
+        <div><div class="lab">Výroba ${c.build.progress} %</div><div class="bar ${c.build.progress>=100?'done':''}"><i style="width:${c.build.progress}%"></i></div></div>
+        <dl class="plan">
+          <dt>Zákazník</dt><dd>${esc(c.plan.zakaznik)}</dd>
+          <dt>Nabídka</dt><dd>${esc(c.plan.nabidka)}</dd>
+          <dt>Kanál</dt><dd>${esc(c.plan.kanal)}</dd>
+          <dt>První platící</dt><dd>${esc(c.plan.prvni)}</dd>
+          <dt>Zisk z prodeje</dt><dd>${esc(c.plan.ekonomika)}</dd>
+        </dl>
+        <div><div class="lab">Páky k vyššímu výdělku</div><ul class="tight levers">${c.levers.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div class="two">
+          <div><div class="lab">Dělá Claude</div><ul class="tight">${c.claude.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+          <div><div class="lab">Děláš ty (${c.youOnce.toLocaleString("cs-CZ")} h jednou, ${c.youWeek.toLocaleString("cs-CZ")} h týdně)</div><ul class="tight">${c.you.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        </div>
+        <div><div class="lab">Poslední odevzdávka · týden ${last.w}</div><p class="work">${esc(last.text)}${last.file ? ` <a href="${esc(last.file)}">Otevřít práci</a>` : ""}</p></div>
+        <div><div class="lab">Příští týden odevzdá</div><p class="small">${esc(c.next)}</p></div>
+        <details><summary>Model, rizika a zdroje</summary>
+          <table class="params"><tbody>${params.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("")}</tbody></table>
+          <p class="small" style="margin-top:10px"><b>Proč tato čísla:</b> ${esc(c.why)}</p>
+          <div style="margin-top:10px"><div class="lab">Rizika</div><ul class="tight">${c.risks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+          ${c.sources.length ? `<p class="src" style="margin-top:10px">Zdroje: ${c.sources.map(z => `<a href="${esc(z.u)}" target="_blank" rel="noopener">${esc(z.t)}</a>`).join(" · ")}</p>` : `<p class="src" style="margin-top:10px">Prodeje jsou odhad Clauda, zatím bez měřeného zdroje.</p>`}
+        </details>
+        <details><summary>Co kdyby…</summary>
+          <div class="whatif" data-id="${c.id}">
+            <div class="ctl"><label for="wp-${c.id}">${c.rec && !s.peak ? "Předplatné / měs." : "Cena za " + esc(s.unit)}</label><output id="wpo-${c.id}"></output>
+              <input type="range" id="wp-${c.id}" min="${Math.max(1, Math.round(priceMax/25))}" max="${priceMax}" step="${priceMax > 5000 ? 100 : priceMax > 1000 ? 10 : 1}" value="${c.rec && !s.peak ? c.rec.price : s.price}"></div>
+            <div class="ctl"><label for="wk-${c.id}">${c.rec && !s.peak ? "Noví předplatitelé / týden" : "Špička: " + esc(s.unit) + " / týden"}</label><output id="wko-${c.id}"></output>
+              <input type="range" id="wk-${c.id}" min="0.1" max="${peakMax}" step="0.1" value="${peakVal}"></div>
+            <div class="res" id="wr-${c.id}"></div>
+            <p class="small muted">Přepočet jen u tebe v prohlížeči, scénář ${esc(sc.name.toLowerCase())}.</p>
+          </div>
+        </details>
+      </article>`;
+    }).join("");
+    document.querySelectorAll(".whatif").forEach(el => {
+      const c = DATA.contestants.find(z => z.id === el.dataset.id);
+      const pr = el.querySelector('input[id^="wp-"]'), pk = el.querySelector('input[id^="wk-"]');
+      const upd = () => {
+        const subsOnly = c.rec && !c.sale.peak;
+        const copy = JSON.parse(JSON.stringify(c));
+        if (subsOnly){ copy.rec.price = +pr.value; copy.rec.peak = +pk.value; } else { copy.sale.price = +pr.value; copy.sale.peak = +pk.value; }
+        const r = simulate(copy, DATA.scenarios[scen], NOW);
+        $("wpo-" + c.id).textContent = kc(+pr.value);
+        $("wko-" + c.id).textContent = (+pk.value).toLocaleString("cs-CZ");
+        $("wr-" + c.id).textContent = r.hit ? "100 000 Kč dne " + fmtD(new Date(START.getTime()+r.hitDay*DAY)) : "K 30. 6.: " + kc(r.atDeadline) + (r.hitDay != null ? " · cíl až " + fmtD(new Date(START.getTime()+r.hitDay*DAY)) : "");
+      };
+      pr.addEventListener("input", upd); pk.addEventListener("input", upd); upd();
+    });
+  }
+
+  function renderLog(){
+    const items = DATA.log.slice().reverse();
+    $("log").innerHTML = items.map(l => `<div><time>${esc(l.date)}</time><p>${esc(l.text)}</p></div>`).join("") +
+      (DATA.modelChanges.length ? DATA.modelChanges.slice().reverse().map(m => `<div><time>${esc(m.date)}</time><p><b>Změna modelu · ${esc(m.who)}:</b> ${esc(m.what)} <span class="src">${m.u ? `<a href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.src||"zdroj")}</a>` : esc(m.src||"")}</span></p></div>`).join("") : "");
+  }
+
+  function select(id){
+    selected = id;
+    document.querySelectorAll("#tower tr").forEach(tr => tr.classList.toggle("is-sel", tr.dataset.id === id));
+    document.querySelectorAll(".card").forEach(cd => cd.classList.toggle("is-sel", cd.id === "c-" + id));
+    renderChart();
+  }
+  $("tower").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(tr.dataset.id); });
+  $("tower").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ const tr = e.target.closest("tr"); if (tr){ e.preventDefault(); select(tr.dataset.id); } } });
+
+  function render(){
+    rows = standings(scen, NOW);
+    if (!selected) selected = rows[0].c.id;
+    renderBoard(); renderTower(); renderChart(); renderCards(); renderLog();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

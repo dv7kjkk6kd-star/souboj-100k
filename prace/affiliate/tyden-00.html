@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srovnávací web · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+pre{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--s);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #9 Srovnávací web · odevzdávka týdne 00 (25. 11. 2026)</p>
+<h1>Nika, 30 klíčových slov a struktura webu</h1>
+<p>Hotové: výběr niky podle výše provize, 30 klíčových slov s cílovým článkem a struktura webu. <b>Vybraná nika: zážitky s auty a výběr ojetého auta</b> (zážitkové jízdy jako dárek, prověrka historie ojetiny, péče o auto).</p>
+
+<h2>1. Proč tahle nika</h2>
+<div class="scroll"><table><thead><tr><th>Partnerský program</th><th class="n">Provize</th><th class="n">Průměrná objednávka</th><th class="n">Za objednávku</th><th>Poznámka</th></tr></thead><tbody>
+<tr><td>Zážitky.cz (síť eHUB)</td><td class="n">6 %</td><td class="n">3 288 Kč</td><td class="n">asi 194 Kč</td><td>cookie 30 dní, schváleno 94,5 % objednávek, konverze 0,31 % kliků; zákaz kupónových webů a cashbacku</td></tr>
+<tr><td>carVertical (prověrka historie vozu)</td><td class="n">dohodou</td><td class="n">–</td><td class="n">–</td><td>atribuce 90 dní, výplata od 50 €, bez minima návštěvnosti</td></tr>
+<tr><td>Autokosmetika (e-shopy v sítích Dognet, eHUB)</td><td class="n">podle e-shopu</td><td class="n">–</td><td class="n">–</td><td>doplněk k návodům na péči o auto</td></tr>
+</tbody></table></div>
+<p>Zážitková jízda je dárek s průměrnou objednávkou přes 3 000 Kč, takže jedna provize je skoro 200 Kč místo 150 Kč, se kterými počítal model. Dárky mají sezónu před Vánoci, na Valentýna a ke Dni otců, což web stihne od jara. Prověrka ojetiny má celoroční poptávku a delší atribuci. Téma sdílí Kanál o autech, takže videa mohou posílat čtenáře na články.</p>
+<p class="src">Zdroje: <a href="https://ehub.cz/en/a97c245a-zazitky-cz">eHUB: program Zážitky.cz</a> · <a href="https://www.carvertical.com/cz/affiliate-program">carVertical: partnerský program</a> · <a href="https://cc.cz/affiliate-sit-dognet-letos-prinesla-konverze-za-miliardu-korun-a-ma-pres-600-kampani-nove-spolupracuje-i-s-mall-sk/">CzechCrunch: Dognet</a></p>
+
+<h2>2. 30 klíčových slov</h2>
+<p class="mu">Dlouhá slova s jasným záměrem nákupu. Hledanost se ověří v Search Console po spuštění webu; nástroje s čísly hledanosti vyžadují účet, který soutěž nezakládá.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Klíčové slovo</th><th>Záměr</th><th>Cílová stránka</th></tr></thead><tbody>
+<tr><td>1</td><td>jízda v ferrari dárek</td><td>nákup</td><td>/zazitkove-jizdy/ferrari</td></tr>
+<tr><td>2</td><td>jízda v lamborghini cena</td><td>nákup</td><td>/zazitkove-jizdy/lamborghini</td></tr>
+<tr><td>3</td><td>zážitková jízda supersport srovnání</td><td>srovnání</td><td>/zazitkove-jizdy/srovnani</td></tr>
+<tr><td>4</td><td>jízda na okruhu dárek pro muže</td><td>nákup</td><td>/darky/pro-muze</td></tr>
+<tr><td>5</td><td>jízda ve formuli zážitek</td><td>nákup</td><td>/zazitkove-jizdy/formule</td></tr>
+<tr><td>6</td><td>zážitková jízda praha</td><td>místní</td><td>/zazitkove-jizdy/praha</td></tr>
+<tr><td>7</td><td>zážitková jízda brno masarykův okruh</td><td>místní</td><td>/zazitkove-jizdy/brno</td></tr>
+<tr><td>8</td><td>jízda v mustangu dárek</td><td>nákup</td><td>/zazitkove-jizdy/mustang</td></tr>
+<tr><td>9</td><td>spolujízda v závodním autě</td><td>nákup</td><td>/zazitkove-jizdy/spolujizda</td></tr>
+<tr><td>10</td><td>drift zážitek cena</td><td>nákup</td><td>/zazitkove-jizdy/drift</td></tr>
+<tr><td>11</td><td>dárek pro milovníka aut</td><td>dárek</td><td>/darky/milovnik-aut</td></tr>
+<tr><td>12</td><td>dárek k 18. narozeninám kluk auto</td><td>dárek</td><td>/darky/18-narozeniny</td></tr>
+<tr><td>13</td><td>dárek ke dni otců zážitek</td><td>dárek</td><td>/darky/den-otcu</td></tr>
+<tr><td>14</td><td>jak dlouho platí poukaz na zážitek</td><td>informace</td><td>/navody/platnost-poukazu</td></tr>
+<tr><td>15</td><td>zážitková jízda co si vzít s sebou</td><td>informace</td><td>/navody/jak-se-pripravit</td></tr>
+<tr><td>16</td><td>prověření historie vozu podle vin</td><td>nákup</td><td>/ojetiny/proverka-vin</td></tr>
+<tr><td>17</td><td>carvertical nebo cebia srovnání</td><td>srovnání</td><td>/ojetiny/proverka-srovnani</td></tr>
+<tr><td>18</td><td>jak poznat stočený tachometr</td><td>informace</td><td>/ojetiny/stoceny-tachometr</td></tr>
+<tr><td>19</td><td>kontrola ojetého auta před koupí checklist</td><td>informace</td><td>/ojetiny/checklist</td></tr>
+<tr><td>20</td><td>dovoz ojetiny z německa prověrka</td><td>informace</td><td>/ojetiny/dovoz-z-nemecka</td></tr>
+<tr><td>21</td><td>ojetina bez servisní knížky riziko</td><td>informace</td><td>/ojetiny/servisni-kniha</td></tr>
+<tr><td>22</td><td>na co si dát pozor při koupi ojetého auta od soukromníka</td><td>informace</td><td>/ojetiny/od-soukromnika</td></tr>
+<tr><td>23</td><td>nejlepší autošampon test</td><td>srovnání</td><td>/pece/autosampon</td></tr>
+<tr><td>24</td><td>keramická ochrana laku domácí aplikace</td><td>informace</td><td>/pece/keramicka-ochrana</td></tr>
+<tr><td>25</td><td>jak vyčistit interiér auta</td><td>informace</td><td>/pece/cisteni-interieru</td></tr>
+<tr><td>26</td><td>clay na auto jak použít</td><td>informace</td><td>/pece/clay</td></tr>
+<tr><td>27</td><td>leštička na auto pro začátečníky</td><td>srovnání</td><td>/pece/lesticka</td></tr>
+<tr><td>28</td><td>autokosmetika sada dárek</td><td>dárek</td><td>/darky/autokosmetika</td></tr>
+<tr><td>29</td><td>péče o veterána přes zimu</td><td>informace</td><td>/pece/veteran-zima</td></tr>
+<tr><td>30</td><td>jak zazimovat auto které stojí</td><td>informace</td><td>/pece/zazimovani</td></tr>
+</tbody></table></div>
+
+<h2>3. Struktura webu</h2>
+<pre>/                         úvod: vybrat zážitek, prověřit ojetinu, pečovat o auto
+/zazitkove-jizdy/         rozcestník + srovnávací tabulka (vůz, okruh, délka, cena od)
+  /srovnani  /ferrari  /lamborghini  /mustang  /formule  /drift  /spolujizda
+  /praha  /brno
+/darky/                   dárkové průvodce podle příležitosti
+  /pro-muze  /milovnik-aut  /18-narozeniny  /den-otcu  /autokosmetika
+/ojetiny/                 výběr ojetého auta
+  /proverka-vin  /proverka-srovnani  /stoceny-tachometr  /checklist
+  /dovoz-z-nemecka  /servisni-kniha  /od-soukromnika
+/pece/                    návody na péči
+  /autosampon  /keramicka-ochrana  /cisteni-interieru  /clay  /lesticka
+  /veteran-zima  /zazimovani
+/navody/                  /platnost-poukazu  /jak-se-pripravit
+/o-webu                   kdo píše, jak vybíráme, upozornění na partnerské odkazy</pre>
+<div class="box">
+<p><b>Pravidla obsahu:</b> každá srovnávací stránka má tabulku s cenou a datem ověření, partnerské odkazy jsou označené, žádné vymyšlené recenze ani hodnocení, žádná loga značek, fotky jen vlastní nebo s licencí. Kupónové stránky a cashback program Zážitky.cz zakazuje, web je proto nepoužívá.</p>
+<p><b>Pořadí psaní:</b> nejdřív dárkové stránky (#1–4, #11–13), aby se stihly zaindexovat do Dne otců 20. 6. 2027, potom ojetiny, které nemají sezónu.</p>
+</div>
+</div></body></html>

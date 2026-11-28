@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šablony pro OSVČ · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+.btn{display:inline-block;padding:9px 14px;border-radius:8px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #7 Šablony pro OSVČ · odevzdávka týdne 00 (25. 11. 2026)</p>
+<h1>Průzkum trhu, 6 produktů a první hotová šablona</h1>
+<p>Hotové: přehled, co se na Etsy prodává a za kolik, 30 kandidátů seřazených podle poptávky, výběr 6 prvních produktů a hotová tabulka <b>Evidence příjmů paušalisty 2027</b> (Excel se vzorci, funguje i v Google Sheets).</p>
+<p class="mu">Soubor .xlsx je přiložený v konverzaci tohoto běhu; stránka artefaktu soubory Excelu neumí hostovat, proto jsou všechny vzorce vypsané v oddílu 5 a šablona se z nich dá postavit i v Google Sheets.</p>
+
+<h2>1. Co se prodává (Etsy, top prodejci, začátek 2026)</h2>
+<div class="scroll"><table><thead><tr><th>Typ šablony</th><th class="n">Prodeje / měs. u top prodejců</th><th class="n">Typická cena</th><th>Konkurence</th></tr></thead><tbody>
+<tr><td>Plánovače a organizéry k tisku</td><td class="n">800–3 000</td><td class="n">3–9 USD</td><td>vysoká</td></tr>
+<tr><td>Svatební oznámení</td><td class="n">400–1 200</td><td class="n">8–25 USD</td><td>vysoká</td></tr>
+<tr><td>Rozpočtové tabulky</td><td class="n">300–1 500</td><td class="n">5–15 USD</td><td>střední</td></tr>
+<tr><td>Životopisy</td><td class="n">200–700</td><td class="n">5–15 USD</td><td>střední</td></tr>
+<tr><td>Šablony pro Notion</td><td class="n">150–600</td><td class="n">7–25 USD</td><td>střední</td></tr>
+<tr><td>Party tiskoviny</td><td class="n">150–500</td><td class="n">3–10 USD</td><td>střední</td></tr>
+</tbody></table></div>
+<p class="src">Zdroj: <a href="https://www.insightagent.app/guides/most-sold-items-etsy">InsightAgent: nejprodávanější položky na Etsy</a>. Zdroj zároveň radí nahrát produkty 6–8 týdnů před sezónou. Pro lednovou sezónu rozpočtů to znamená do poloviny prosince, proto jsou rozpočtové tabulky první na řadě. Konkrétní výpisy prodejů jednotlivých obchodů Etsy veřejně nedává, proto je průzkum po kategoriích.</p>
+
+<h2>2. 30 kandidátů</h2>
+<p class="mu">Seřazeno podle poptávky z tabulky výše a podle toho, jestli má česká verze konkurenci. CZ = Gumroad česky, EN = Etsy anglicky.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Šablona</th><th>Trh</th><th>Kategorie</th></tr></thead><tbody>
+<tr><td>1</td><td>Evidence příjmů paušalisty 2027 s hlídáním limitu pásma</td><td>CZ</td><td>finance OSVČ</td></tr>
+<tr><td>2</td><td>Monthly Budget Spreadsheet 2027 (Google Sheets)</td><td>EN</td><td>rozpočet</td></tr>
+<tr><td>3</td><td>Rodinný rozpočet 2027 v korunách</td><td>CZ</td><td>rozpočet</td></tr>
+<tr><td>4</td><td>Paycheck Budget (výplata po výplatě)</td><td>EN</td><td>rozpočet</td></tr>
+<tr><td>5</td><td>Kniha jízd pro OSVČ (paušál na dopravu vs. skutečné náklady)</td><td>CZ</td><td>finance OSVČ</td></tr>
+<tr><td>6</td><td>Freelancer Income &amp; Expense Tracker</td><td>EN</td><td>finance</td></tr>
+<tr><td>7</td><td>Splátkový plán dluhů (sněhová koule a lavina)</td><td>CZ</td><td>rozpočet</td></tr>
+<tr><td>8</td><td>Debt Snowball Tracker</td><td>EN</td><td>rozpočet</td></tr>
+<tr><td>9</td><td>Savings Challenge 52 týdnů</td><td>EN</td><td>rozpočet</td></tr>
+<tr><td>10</td><td>Fakturační šablona s QR platbou</td><td>CZ</td><td>finance OSVČ</td></tr>
+<tr><td>11</td><td>Cenová kalkulace zakázky (hodinová sazba, marže)</td><td>CZ</td><td>finance OSVČ</td></tr>
+<tr><td>12</td><td>Annual Financial Planner 2027</td><td>EN</td><td>plánovač</td></tr>
+<tr><td>13</td><td>Plánovač týdne k tisku A4</td><td>CZ</td><td>plánovač</td></tr>
+<tr><td>14</td><td>Habit Tracker 2027</td><td>EN</td><td>plánovač</td></tr>
+<tr><td>15</td><td>Sinking Funds Tracker</td><td>EN</td><td>rozpočet</td></tr>
+<tr><td>16</td><td>Evidence pohledávek a upomínek</td><td>CZ</td><td>finance OSVČ</td></tr>
+<tr><td>17</td><td>Small Business Bookkeeping Spreadsheet</td><td>EN</td><td>finance</td></tr>
+<tr><td>18</td><td>Etsy Seller Profit Calculator</td><td>EN</td><td>finance</td></tr>
+<tr><td>19</td><td>Svatební rozpočet a seznam hostů</td><td>CZ</td><td>svatba</td></tr>
+<tr><td>20</td><td>Wedding Budget Planner</td><td>EN</td><td>svatba</td></tr>
+<tr><td>21</td><td>Plán splácení hypotéky a mimořádné splátky</td><td>CZ</td><td>finance</td></tr>
+<tr><td>22</td><td>Net Worth Tracker</td><td>EN</td><td>finance</td></tr>
+<tr><td>23</td><td>Jídelníček a nákupní seznam na týden</td><td>CZ</td><td>plánovač</td></tr>
+<tr><td>24</td><td>Meal Planner &amp; Grocery List</td><td>EN</td><td>plánovač</td></tr>
+<tr><td>25</td><td>Cestovní rozpočet</td><td>CZ</td><td>rozpočet</td></tr>
+<tr><td>26</td><td>Content Calendar for Social Media</td><td>EN</td><td>plánovač</td></tr>
+<tr><td>27</td><td>Studijní plánovač a rozvrh zkoušek</td><td>CZ</td><td>plánovač</td></tr>
+<tr><td>28</td><td>Rental Property Tracker</td><td>EN</td><td>finance</td></tr>
+<tr><td>29</td><td>Evidence majetku a odpisů pro OSVČ</td><td>CZ</td><td>finance OSVČ</td></tr>
+<tr><td>30</td><td>Notion Life Planner</td><td>EN</td><td>Notion</td></tr>
+</tbody></table></div>
+
+<h2>3. Prvních 6 produktů</h2>
+<div class="scroll"><table><thead><tr><th>Produkt</th><th>Trh</th><th class="n">Cena</th><th>Hotovo</th></tr></thead><tbody>
+<tr><td>Evidence příjmů paušalisty 2027</td><td>Gumroad CZ</td><td class="n">249 Kč</td><td>ano, tento týden</td></tr>
+<tr><td>Rodinný rozpočet 2027</td><td>Gumroad CZ</td><td class="n">249 Kč</td><td>týden 1</td></tr>
+<tr><td>Monthly Budget Spreadsheet 2027</td><td>Etsy EN</td><td class="n">10 USD</td><td>týden 1</td></tr>
+<tr><td>Freelancer Income &amp; Expense Tracker</td><td>Etsy EN</td><td class="n">10 USD</td><td>týden 2</td></tr>
+<tr><td>Debt Snowball Tracker</td><td>Etsy EN</td><td class="n">8 USD</td><td>týden 2</td></tr>
+<tr><td>Balíček OSVČ (evidence, faktura s QR, kalkulace zakázky)</td><td>Gumroad CZ</td><td class="n">490 Kč</td><td>týden 2</td></tr>
+</tbody></table></div>
+<p class="src">Etsy od 22. 10. 2026 nepřijímá vzory a návody vytvořené AI. U tabulek proto popisek uvede, že vzorce a struktura jsou ručně ověřené, a obchod zůstane u funkčních tabulek, ne u AI obrázků.</p>
+
+<h2>4. Hotová šablona: Evidence příjmů paušalisty 2027</h2>
+<div class="box">
+<p><b>Listy:</b></p>
+<ul>
+<li><b>Nastavení:</b> pásmo 1–3, platby 2027 (9 662 / 16 745 / 27 139 Kč), přirážka EET OFF, podíl činností s paušálem 80 % a 60 %. Limit pásma se dopočítá sám podle pravidel 1 / 1,5 / 2 mil. Kč.</li>
+<li><b>Příjmy:</b> 500 řádků (datum, doklad, odběratel, popis, částka, typ činnosti z rozbalovacího seznamu), měsíc se doplní vzorcem.</li>
+<li><b>Přehled:</b> příjmy po měsících, kumulativně, podíl z limitu s barevným varováním nad 80 %, platby paušálu, rezerva do limitu a odhad za celý rok.</li>
+</ul>
+<p><b>Popisek pro Gumroad:</b> Evidence příjmů pro paušalisty na rok 2027. Zapisuješ jen faktury, tabulka sama hlídá, kolik ti zbývá do limitu tvého pásma, a varuje tě nad 80 %. Částky paušální daně pro rok 2027 jsou předvyplněné. Excel i Google Sheets. Nejde o daňové poradenství.</p>
+<p><b>Klíčová slova:</b> evidence příjmů OSVČ 2027, paušální daň 2027 tabulka, limit paušální daně, evidence příjmů Excel, paušalista šablona.</p>
+</div>
+<h2>5. Vzorce šablony</h2>
+<div class="scroll"><table><thead><tr><th>Buňka</th><th>Vzorec</th></tr></thead><tbody>
+<tr><td>Nastavení!B12 (limit pásma)</td><td><code>=IF(B4=1,IF(B9&gt;=0.75,2000000,IF(B9+B10&gt;=0.75,1500000,1000000)),IF(B4=2,IF(B9+B10&gt;=0.75,2000000,1500000),2000000))</code></td></tr>
+<tr><td>Příjmy!G2:G501 (měsíc)</td><td><code>=IF(A2="","",MONTH(A2))</code></td></tr>
+<tr><td>Přehled!B2:B13 (příjmy v měsíci i)</td><td><code>=SUMIF('Příjmy'!G:G,i,'Příjmy'!E:E)</code></td></tr>
+<tr><td>Přehled!C (kumulativně)</td><td><code>=SUM($B$2:B2)</code></td></tr>
+<tr><td>Přehled!D (podíl z limitu)</td><td><code>=C2/Nastavení!$B$12</code>, oranžově od 80 %</td></tr>
+<tr><td>Přehled!E (platba paušálu)</td><td><code>=CHOOSE(Nastavení!$B$4,Nastavení!$B$5,Nastavení!$B$6,Nastavení!$B$7)+IF(Nastavení!$B$4=1,Nastavení!$B$8,0)</code></td></tr>
+<tr><td>Přehled!F (stav)</td><td><code>=IF(D2&gt;=1,"PŘEKROČEN LIMIT",IF(D2&gt;=0.8,"Pozor: nad 80 % limitu","V pořádku"))</code></td></tr>
+<tr><td>Přehled!B16 (rezerva)</td><td><code>=Nastavení!B12-B15</code></td></tr>
+<tr><td>Přehled!B17 (odhad za rok)</td><td><code>=IFERROR(B15/MAX('Příjmy'!G:G)*12,0)</code></td></tr>
+</tbody></table></div>
+<p class="src">Zdroj částek: <a href="https://www.banky.cz/clanky/pausalni-dan-2027-prvni-pasmo-9-662-kc-druhe-a-treti-beze-zmeny/">Banky.cz: paušální daň 2027</a>. Ukázkové řádky v tabulce jsou smyšlené firmy pro předvedení vzorců.</p>
+</div></body></html>
