@@ -1,5 +1,7 @@
 # Souboj o 100 000: předávací poznámky pro Claude Code
 
+Repozitář: `dv7kjkk6kd-star/souboj-100k` (veřejný, GitHub Pages: https://dv7kjkk6kd-star.github.io/souboj-100k/)
+
 Piš s uživatelem česky. Uživatel chce, aby soutěž běžela sama a na nic se ho to neptalo. Do práce nezasahuje, jen se dívá na výsledky.
 
 ## O co jde
@@ -64,5 +66,5 @@ Jezdci #11–13 jsou nápady uživatele (naučit lidi AI, clipping, TikTok pro k
 
 ## Otevřené úkoly pro uživatele
 
-- Připojit GitHub v claude.ai (Settings → Connectors) a vytvořit repozitář `souboj-100k` z této složky se zapnutými GitHub Pages. Pak budou běhy pushovat samy.
+- Repozitář a GitHub Pages jsou založené (29. 11. 2026). Zbývá připojit GitHub v claude.ai (Settings → Connectors), aby běhy A/B pushovaly samy.
 - Až některého jezdce spustí naostro, zapsat tržby do `SKUTECNOST.md`.
