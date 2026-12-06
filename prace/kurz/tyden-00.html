@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurz Excel + AI · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}ol li,ul li{margin:3px 0}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #4 Kurz Excel + AI · odevzdávka týdne 00 (29. 11. 2026)</p>
+<h1>Osnova 8 lekcí a lekce 1 s cvičným souborem</h1>
+<p>Hotové: osnova celého kurzu, kompletní text lekce 1 a cvičná data <a href="lekce-01-prijmy.csv">lekce-01-prijmy.csv</a> (8 faktur, otevřít v Excelu). Řešení je přímo v textu lekce; sešit se všemi vzorci byl sestaven a přepočten v Excelu (LibreOffice) s výsledkem 38 300 Kč uhrazeno, 17 900 Kč neuhrazeno, leden 16 600 Kč, únor 12 800 Kč, březen 8 900 Kč. Sešit .xlsx tato stránka hostovat neumí, proto se k prodeji připraví na Gumroadu. Lekce 1 je zároveň bezplatná ukázka za e-mail.</p>
+
+<h2>1. Osnova kurzu „Excel a AI pro OSVČ“</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>Lekce</th><th>Co si student odnese</th><th>Cvičný soubor</th></tr></thead><tbody>
+<tr><td>1</td><td>Evidence příjmů, která hlídá limit paušálu</td><td>tabulka příjmů, SUMIFS, hlídání 80/90/100 % limitu</td><td>lekce-01 (CSV)</td></tr>
+<tr><td>2</td><td>Faktura, která se vyplní sama</td><td>šablona faktury, číslování, splatnost, XLOOKUP z tabulky odběratelů</td><td>lekce-02</td></tr>
+<tr><td>3</td><td>AI na texty nabídek a e-mailů</td><td>5 promptů na nabídku, připomínku platby a odpověď na reklamaci; jak AI kontrolovat</td><td>sada promptů</td></tr>
+<tr><td>4</td><td>Kdo mi dluží: přehled pohledávek</td><td>stáří pohledávek, podmíněné formátování, seznam k upomínce</td><td>lekce-04</td></tr>
+<tr><td>5</td><td>Výdaje a skutečný zisk</td><td>evidence výdajů, srovnání se 60% a 80% paušálem, kontingenční tabulka</td><td>lekce-05</td></tr>
+<tr><td>6</td><td>Cenová kalkulace zakázky</td><td>hodinová sazba, materiál, marže, kalkulačka pro zákazníka</td><td>lekce-06</td></tr>
+<tr><td>7</td><td>AI jako asistent v Excelu</td><td>jak nechat AI napsat vzorec, vysvětlit chybu a vyčistit data z banky</td><td>výpis z banky</td></tr>
+<tr><td>8</td><td>Měsíční přehled na jedné stránce</td><td>graf příjmů, výdajů a rezervy na daně, vše propojené z lekcí 1–7</td><td>lekce-08</td></tr>
+</tbody></table></div>
+<p class="src">Každá lekce: 10–15 minut čtení nebo videa, jeden soubor, jedno zadání, řešení ke kontrole.</p>
+
+<h2>2. Lekce 1: Evidence příjmů, která hlídá limit paušálu</h2>
+<div class="box">
+<p><b>Proč to řešit.</b> V paušálním režimu se do limitu počítají příjmy, které vám skutečně přišly. Kdo limit pásma překročí, může z paušálu vypadnout a doplácet. Tabulka v této lekci vám ukáže, kolik zbývá, dřív než bude pozdě.</p>
+<h3 style="margin-top:14px">Úkol 1: list Příjmy</h3>
+<p>Otevřete <a href="lekce-01-prijmy.csv">lekce-01-prijmy.csv</a> v Excelu a list přejmenujte na Příjmy; vedle založte list Přehled. Na listu Příjmy je 8 faktur. Sloupci Uhrazeno nastavte Data → Ověření dat → Seznam „ano;ne“, aby se nedalo napsat „jo“ nebo „zaplaceno“. Do sloupce G (Měsíc) napište do G2 vzorec a stáhněte ho dolů:</p>
+<p><code>=MONTH(A2)</code></p>
+<h3 style="margin-top:14px">Úkol 2: kolik opravdu přišlo</h3>
+<p>Na listu Přehled do B3 spočítejte jen uhrazené příjmy. SUMIFS sčítá jen řádky, které splní podmínku:</p>
+<p><code>=SUMIFS(Příjmy!E:E;Příjmy!F:F;"ano")</code></p>
+<p>Do B4 totéž s "ne": to jsou peníze, na které ještě čekáte.</p>
+<h3 style="margin-top:14px">Úkol 3: kolik z limitu</h3>
+<p>Do A3 až A8 napište popisky (Příjmy celkem, Neuhrazeno, Limit pásma, Vyčerpáno, Zbývá, Stav) a do B5 limit 1 000 000 Kč. Do B6 napište <code>=B3/B5</code> a nastavte formát procent, do B7 <code>=B5-B3</code>.</p>
+<h3 style="margin-top:14px">Úkol 4: semafor</h3>
+<p>Do B8 vložte vzorec, který vrátí slovní stav:</p>
+<p><code>=IF(B6>=1;"Limit překročen";IF(B6>=0,9;"Pozor: nad 90 %";IF(B6>=0,8;"Blíží se limit (80 %)";"V pořádku")))</code></p>
+<p>Vyzkoušejte ho: dopište fakturu na 900 000 Kč s „ano“ a sledujte, jak se stav změní. Pak ji smažte.</p>
+<h3 style="margin-top:14px">Úkol 5: po měsících</h3>
+<p>Do D4 až D15 čísla měsíců 1–12, do E4 a dolů: <code>=SUMIFS(Příjmy!E:E;Příjmy!G:G;D4;Příjmy!F:F;"ano")</code>. Výsledek pro leden má být 16 600 Kč.</p>
+<h3 style="margin-top:14px">Jak tu pomůže AI</h3>
+<p>Když vzorec nefunguje, zkopírujte ho do ChatGPT nebo Clauda s větou: „Tento vzorec v českém Excelu vrací chybu #NÁZEV?. Sloupec A jsou data, E částky, F ano/ne. Najdi chybu a vysvětli ji jednou větou.“ Nejčastější chyba: anglický Excel používá čárky, český středníky.</p>
+<p class="src">Limity pásem paušální daně (1 / 1,5 / 2 mil. Kč) ověřte pro svůj obor a rok; tato lekce není daňové poradenství.</p>
+</div>
+<h2>3. Ověření trhu tento týden</h2>
+<div class="box"><p>Na Slevomatu se obecné online kurzy Excelu prodávají za 499 Kč místo 1 490 Kč a mají 429 hodnocení (<a href="https://www.slevomat.cz/podnik/116942-easy-excel">Slevomat: Easy Excel</a>). Obecný kurz za 790 Kč by neobstál; obstát může jen úzký kurz s hotovými soubory pro OSVČ, které obecné kurzy nemají. Proto má každá lekce soubor, který OSVČ rovnou použije ve své práci, a lekce 1 jde zdarma za e-mail, aby bylo vidět, čím se kurz liší.</p></div>
+
+</div></body></html>

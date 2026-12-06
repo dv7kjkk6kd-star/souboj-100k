@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoservis U Lípy · Pardubice · servis, pneu, příprava na STK</title>
+<meta name="description" content="Autoservis U Lípy v Pardubicích: servis všech značek, výměna oleje od 690 Kč, brzdy, pneuservis a příprava na STK. Objednání online na konkrétní čas.">
+<style>
+:root{--bg:#f6f4ef;--s:#fff;--ink:#1b1d1f;--mu:#5d636a;--line:#dcd8cf;--ac:#1d6b4a;--ac2:#e8f2ec}
+@media (prefers-color-scheme:dark){:root{--bg:#121412;--s:#1b1f1c;--ink:#e9ece9;--mu:#a0a8a2;--line:#2e3530;--ac:#5cc492;--ac2:#1f2d25}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}header{background:var(--ac);color:#fff;padding:14px 0}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header b{font-size:20px}
+header a{color:#fff;font-weight:600;text-decoration:none;border:1.5px solid #fff;border-radius:8px;padding:6px 12px}
+.hero{padding:36px 0 20px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px}.hero p{max-width:40em;color:var(--mu);font-size:18px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:11px 18px;font:600 16px system-ui;text-decoration:none;cursor:pointer}
+h2{font-size:26px;margin:36px 0 12px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:16px}.card b{display:block;font-size:17px}.price{color:var(--ac);font-weight:700}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+form{display:grid;gap:10px}label{font-weight:600;font-size:14px}input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--s);color:var(--ink);font:16px system-ui}
+.slots{display:flex;flex-wrap:wrap;gap:6px}.slots button{border:1px solid var(--line);background:var(--s);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer;font:15px system-ui}
+.slots button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}.slots button:disabled{opacity:.35;cursor:not-allowed}
+.ok{background:var(--ac2);border:1px solid var(--ac);border-radius:10px;padding:14px;display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.two{grid-template-columns:1fr}}
+details{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--mu);font-size:14px}.demo{background:#fff3c4;color:#5a4500;text-align:center;font-size:13px;padding:6px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Autoservis U Lípy","address":{"@type":"PostalAddress","addressLocality":"Pardubice","addressCountry":"CZ"},"openingHours":"Mo-Fr 07:30-17:00","priceRange":"$$","areaServed":["Pardubice","Chrudim","Lázně Bohdaneč"]}</script>
+</head><body>
+<div class="demo">Ukázka webu v balíčku Plus od Webové dílny. Firma, adresa a ceny jsou smyšlené.</div>
+<header><div class="w"><b>Autoservis U Lípy</b><a href="#objednat">Objednat online</a></div></header>
+<main class="w">
+<section class="hero">
+<span class="tag">Pardubice · servis všech značek</span>
+<h1>Servis auta bez telefonování. Vyberte si čas, my se postaráme o zbytek.</h1>
+<p>Výměna oleje, brzdy, klimatizace, pneuservis a příprava na STK. Cenu běžných úkonů víte předem, o každé další opravě se nejdřív domluvíme po telefonu.</p>
+<p style="margin-top:16px"><a class="btn" href="#objednat">Objednat na konkrétní čas</a></p>
+</section>
+
+<h2>Ceník běžných úkonů</h2>
+<div class="grid">
+<div class="card"><b>Výměna oleje a filtru</b><span class="price">od 690 Kč</span> + olej podle typu motoru<br><small>do 45 minut, počkáte si u kávy</small></div>
+<div class="card"><b>Přezutí 4 kol</b><span class="price">od 600 Kč</span><br><small>včetně vyvážení, uskladnění 400 Kč za sezónu</small></div>
+<div class="card"><b>Brzdové destičky (náprava)</b><span class="price">od 900 Kč</span> + díly<br><small>kontrola kotoučů zdarma</small></div>
+<div class="card"><b>Příprava na STK</b><span class="price">990 Kč</span><br><small>prohlídka 40 bodů, seznam závad s cenou opravy</small></div>
+<div class="card"><b>Plnění klimatizace</b><span class="price">od 1 290 Kč</span><br><small>včetně dezinfekce</small></div>
+<div class="card"><b>Prohlídka před koupí ojetiny</b><span class="price">1 490 Kč</span><br><small>do 24 hodin, písemná zpráva</small></div>
+</div>
+
+<section id="objednat">
+<h2>Objednat online</h2>
+<div class="two">
+<form id="f" novalidate>
+<div><label for="svc">Služba</label><select id="svc" required>
+<option value="">Vyberte službu</option><option data-min="45">Výměna oleje a filtru</option><option data-min="60">Přezutí 4 kol</option><option data-min="90">Brzdové destičky</option><option data-min="60">Příprava na STK</option><option data-min="60">Plnění klimatizace</option><option data-min="90">Prohlídka před koupí ojetiny</option><option data-min="60">Jiná závada (popíšu)</option></select></div>
+<div><label for="day">Den</label><input type="date" id="day" required></div>
+<div><label>Volný čas</label><div class="slots" id="slots"><small>Nejdřív vyberte den.</small></div></div>
+<div><label for="spz">SPZ nebo model auta</label><input id="spz" placeholder="např. Octavia 2016" required></div>
+<div><label for="tel">Telefon</label><input id="tel" type="tel" placeholder="777 123 456" required></div>
+<button class="btn" type="submit">Odeslat objednávku</button>
+<p id="err" style="color:#b3261e;display:none">Vyplňte prosím službu, den, čas, auto a telefon.</p>
+</form>
+<div>
+<div class="ok" id="ok"></div>
+<div class="card"><b>Jak to probíhá</b><ol style="margin:6px 0 0;padding-left:18px"><li>Vyberete službu a čas.</li><li>Do hodiny potvrdíme SMS.</li><li>Přijedete, klíče necháte na příjmu.</li><li>Když najdeme další závadu, nejdřív zavoláme s cenou.</li></ol></div>
+</div></div>
+</section>
+
+<h2>Kde nás najdete</h2>
+<div class="two">
+<div class="card"><b>Autoservis U Lípy</b>Pardubice (ukázková adresa)<br>Po–Pá 7:30–17:00<br>Parkování přímo u dílny<br><br><a class="btn" href="https://mapy.com/" target="_blank" rel="noopener">Navigovat</a></div>
+<div class="card"><b>Hodnocení zákazníků</b>Zde se ve skutečném webu zobrazují hodnocení z profilu firmy na mapách, s odkazem na všechna hodnocení. Ukázka žádná hodnocení nevymýšlí.<br><br><b>Jezdíme pro vás</b>Pardubice, Chrudim, Lázně Bohdaneč: odvoz a přivezení auta za 290 Kč.</div>
+</div>
+
+<h2>Časté dotazy</h2>
+<details><summary>Opravujete i starší auta?</summary><p>Ano, většina našich zákazníků jezdí auty staršími 10 let. Díly umíme sehnat originální i levnější alternativní, vždy s cenou předem.</p></details>
+<details><summary>Dáte mi náhradní auto?</summary><p>U oprav nad 1 den ano, po domluvě. U běžného servisu počkáte do hodiny.</p></details>
+<details><summary>Jak dlouho trvá příprava na STK?</summary><p>Prohlídka hodinu. Dostanete seznam závad s cenou opravy a vy rozhodnete, co opravíme.</p></details>
+<details><summary>Můžu platit kartou?</summary><p>Ano, kartou i převodem na fakturu.</p></details>
+
+<section>
+<h2>Servis aut v Pardubicích</h2>
+<p>Autoservis U Lípy opravuje osobní auta a dodávky všech značek. Zákazníci k nám jezdí z Pardubic, Chrudimi a Lázní Bohdaneč hlavně na pravidelný servis, výměnu oleje, brzdy, přezutí a přípravu na technickou kontrolu. Před koupí ojetého auta uděláme prohlídku do 24 hodin, ať víte, co kupujete.</p>
+</section>
+</main>
+<footer><div class="w">Ukázkový web v balíčku Plus: web s online objednávkou, profil firmy na mapách, texty pro místní vyhledávání, strukturovaná data pro vyhledávače. Webová dílna · 16 900 Kč · správa od 390 Kč měsíčně.</div></footer>
+<script>
+const day=document.getElementById("day"),slots=document.getElementById("slots");let chosen=null;
+const t=new Date();t.setDate(t.getDate()+1);day.min=t.toISOString().slice(0,10);
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+day.addEventListener("change",()=>{chosen=null;const d=new Date(day.value+"T00:00");slots.innerHTML="";
+ if(d.getDay()===0||d.getDay()===6){slots.innerHTML="<small>O víkendu máme zavřeno, vyberte všední den.</small>";return}
+ const h=seed(day.value);["7:30","8:30","9:30","10:30","11:30","13:00","14:00","15:00","16:00"].forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x;b.setAttribute("aria-pressed","false");
+  if((h>>i)&1&&i%3)b.disabled=true;b.onclick=()=>{slots.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");chosen=x};slots.appendChild(b)})});
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const svc=document.getElementById("svc"),spz=document.getElementById("spz").value.trim(),tel=document.getElementById("tel").value.trim();
+ const err=document.getElementById("err");if(!svc.value||!day.value||!chosen||!spz||tel.replace(/\D/g,"").length<9){err.style.display="block";return}err.style.display="none";
+ const d=new Date(day.value+"T00:00").toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"numeric"});const ok=document.getElementById("ok");
+ ok.innerHTML="<b>Objednávka přijata (ukázka).</b><br>"+svc.value+", "+d+" v "+chosen+".<br>Auto: "+spz.replace(/[<>&]/g,"")+". Potvrzení přijde SMS na "+tel.replace(/[<>&]/g,"")+".";ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"})});
+</script>
+</body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webová dílna · týden 01</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}code{font-size:14px;background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 4px;border-radius:4px;word-break:break-word}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}ol li,ul li{margin:3px 0}
+.slide{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}.slide .k{font-size:12px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #1 Webová dílna · odevzdávka týdne 01 (6. 12. 2026)</p>
+<h1>Seznam 20 firem, ukázka Plus a veřejný ceník</h1>
+<p>Hotové: seznam 20 firem v Pardubicích bez vlastního webu, ověřený podle hodnocení na mapách a vyhledávání názvu; nová ukázka webu v balíčku Plus (autoservis s online objednávkou na konkrétní čas, sekcí map, texty pro místní vyhledávání a strukturovanými daty) a stránka s ceníkem, na kterou vede odkaz v e-mailu. Přibyla Správa Plus za 830 Kč měsíčně. Tím je výroba hotová kromě spuštění u tebe.</p>
+
+<h2>1. Ukázka Plus a ceník</h2>
+<div class="box">
+<p><a href="ukazka-autoservis-plus.html"><b>Autoservis U Lípy, verze Plus</b></a>: ceník šesti běžných úkonů s cenou „od“, objednávka na konkrétní volný čas (služba, den, čas, auto, telefon, potvrzení), sekce „Kde nás najdete“ s navigací, místo pro skutečná hodnocení z map (ukázka žádná nevymýšlí), časté dotazy a odstavec pro vyhledávání „servis aut Pardubice“. Ve zdrojovém kódu jsou strukturovaná data typu AutoRepair, která vyhledávačům řeknou obor, město a otevírací dobu.</p>
+<p><a href="cenik.html"><b>Ceník Webové dílny</b></a>: Start 11 900 Kč, Plus 16 900 Kč, Správa 390 Kč a nově Správa Plus 830 Kč měsíčně, postup ve 4 krocích a časté dotazy (komu patří doména, co když už web mám).</p>
+</div>
+
+<h2>2. Seznam 20 firem: Pardubice</h2>
+<p>Podle pravidel soutěže se sem ukládá jen obor, město a počet. Jména firem jsou dohledatelná stejným postupem za 10 minut a do e-mailů se doplní až při odesílání.</p>
+<div class="scroll"><table><thead><tr><th>Obor</th><th>Město</th><th class="n">Počet</th><th class="n">Hodnocení na mapách</th><th>Ukázka do e-mailu</th></tr></thead><tbody>
+<tr><td>Kadeřnictví a barbershopy</td><td>Pardubice</td><td class="n">8</td><td class="n">11–154</td><td>Salon Vlnka</td></tr>
+<tr><td>Truhláři, podlaháři, malíři, údržba</td><td>Pardubice a Sezemice</td><td class="n">7</td><td class="n">12–38</td><td>Truhlářství Ořech</td></tr>
+<tr><td>Autoservisy a pneuservisy</td><td>Pardubice a Starý Mateřov</td><td class="n">5</td><td class="n">26–341</td><td>Autoservis U Lípy Plus</td></tr>
+<tr><td><b>Celkem</b></td><td></td><td class="n"><b>20</b></td><td></td><td></td></tr>
+</tbody></table></div>
+<div class="box"><b>Jak byl seznam ověřen</b>
+<ol><li>Hledání na mapách v 9 dotazech (kadeřnictví, barbershop, Polabiny, truhlářství, podlahář, malíř, autoservis, pneuservis).</li>
+<li>Do seznamu jen provozovny s aspoň 10 hodnoceními: fungují a mají zákazníky, kteří web uvidí.</li>
+<li>Vyřazeny řetězce a provozovny v obchodních centrech; firmy s 1–7 hodnoceními odloženy do druhé vlny.</li>
+<li>Každý název vyhledán na webu: ani u jedné z 20 firem vyhledávání nevrátilo vlastní web, jen katalogy, slevové portály a rejstříky.</li>
+<li>Před odesláním e-mailu ještě otevřít profil firmy na mapách (2 minuty): když tam web je, firmu přeskočit nebo nabídnout jen Plus s profilem.</li></ol>
+<p class="src">Druhá vlna: 3 velké barbershopy (200–340 hodnocení) a 6 menších řemeslníků; u nich vyhledávání web neověřovalo.</p></div>
+
+<h2>3. Páka tohoto týdne: Správa Plus</h2>
+<div class="box">
+<p>Firmy bez webu mají často profil na mapách bez fotek a bez odpovědí na hodnocení. Péči o profil platí malé firmy měsíčně: mikrofirmy (1–10 lidí) za místní vyhledávání a profil na mapách dávají 100–500 USD měsíčně, tedy zhruba 2 300–11 500 Kč (<a href="https://beancount.io/sk/blog/2026/07/26/local-seo-google-business-profile-budget-benchmarks-by-industry-guide">Beancount: rozpočty na místní SEO 2026</a>). Správa Plus za 830 Kč je pod spodní hranicí, proto se dá nabídnout každému klientovi Plus.</p>
+<p><b>Model:</b> průměrná správa 390 → 500 Kč měsíčně (+28 %), počítá se čtvrtinou klientů ve Správě Plus (0,75 × 390 + 0,25 × 830 = 500 Kč).</p>
+</div>
+
+<h2>4. Doplněk k e-mailu A a B (neodesílat)</h2>
+<div class="box"><div class="mail">P.S. Kromě webu vám můžeme vést i profil na mapách: odpovídat na hodnocení a dvakrát měsíčně přidat novinku nebo akci. Stojí to 830 Kč měsíčně a lidé, kteří vás hledají v Pardubicích, uvidí živou firmu, ne jen telefon.</div></div>
+</div></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Vlnka · ukázka webu</title>
+<style>
+:root{--bg:#fbf7f4;--s:#fff;--ink:#2a2220;--mu:#7a6b66;--ac:#b4536a;--line:#eaded8}
+@media (prefers-color-scheme:dark){:root{--bg:#171312;--s:#211b19;--ink:#f1e9e6;--mu:#b3a39e;--ac:#e48aa0;--line:#3a302d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+.w{max-width:980px;margin:0 auto;padding:0 16px}
+.demo{background:#222;color:#fff;font:13px system-ui,sans-serif;text-align:center;padding:6px}
+header{padding:48px 0 32px}h1{font-size:clamp(38px,8vw,64px);margin:0;font-weight:400;letter-spacing:.02em}
+.lead{font-size:19px;color:var(--mu);max-width:34em}.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:16px 8px 0 0}
+.btn.o{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+section{padding:28px 0;border-top:1px solid var(--line)}h2{font-weight:400;font-size:28px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-family:system-ui,sans-serif;font-size:15px}
+.row b{font-weight:600;white-space:nowrap}
+form{display:grid;gap:12px;font-family:system-ui,sans-serif}label{font-size:14px;color:var(--mu);display:grid;gap:4px}
+select,input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--s);color:var(--ink);width:100%}
+.slots{display:flex;flex-wrap:wrap;gap:8px}.slots button{font:14px system-ui,sans-serif;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--s);color:var(--ink);cursor:pointer}
+.slots button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+#ok{display:none;background:var(--s);border:2px solid var(--ac);border-radius:12px;padding:14px;font-family:system-ui,sans-serif}
+.hours td{padding:4px 14px 4px 0;font-family:system-ui,sans-serif}
+.map{display:block;height:180px;border-radius:12px;background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 14px);border:1px solid var(--line);position:relative;text-decoration:none;color:var(--ink)}
+.map span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--s);padding:8px 14px;border-radius:99px;font:600 14px system-ui,sans-serif}
+footer{padding:26px 0 40px;color:var(--mu);font:14px system-ui,sans-serif}
+.call{position:fixed;right:14px;bottom:14px;display:none}@media (max-width:640px){.call{display:inline-block}}
+</style></head><body>
+<div class="demo">Ukázka webu od Webové dílny · smyšlená firma, data se nikam neodesílají</div>
+<div class="w">
+<header>
+<p style="font:600 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)">Kadeřnictví · Pardubice, centrum</p>
+<h1>Salon Vlnka</h1>
+<p class="lead">Střihy, barvení a péče o vlasy bez spěchu. Objednejte se online i večer, kdy nám nemůžete zavolat.</p>
+<a class="btn" href="#rezervace">Objednat se online</a><a class="btn o" href="#cenik">Ceník</a>
+</header>
+<section id="cenik"><h2>Ceník</h2><div class="grid">
+<div class="card"><h3 style="margin:0 0 6px;font-weight:400">Dámské</h3>
+<div class="row"><span>Střih a foukaná, krátké vlasy</span><b>590 Kč</b></div>
+<div class="row"><span>Střih a foukaná, dlouhé vlasy</span><b>790 Kč</b></div>
+<div class="row"><span>Barvení odrostu</span><b>od 990 Kč</b></div>
+<div class="row"><span>Melír, balayage</span><b>od 1 890 Kč</b></div></div>
+<div class="card"><h3 style="margin:0 0 6px;font-weight:400">Pánské a dětské</h3>
+<div class="row"><span>Pánský střih</span><b>390 Kč</b></div>
+<div class="row"><span>Střih a úprava vousů</span><b>520 Kč</b></div>
+<div class="row"><span>Dětský střih do 12 let</span><b>290 Kč</b></div>
+<div class="row"><span>Regenerační kúra</span><b>350 Kč</b></div></div>
+</div></section>
+<section id="rezervace"><h2>Online rezervace</h2>
+<div class="grid"><form id="f" class="card" novalidate>
+<label>Služba<select id="svc" required>
+<option value="">Vyberte službu</option><option data-min="60">Dámský střih a foukaná</option><option data-min="120">Barvení odrostu</option><option data-min="180">Melír, balayage</option><option data-min="30">Pánský střih</option><option data-min="45">Střih a úprava vousů</option><option data-min="30">Dětský střih</option></select></label>
+<label>Den<input type="date" id="day" required></label>
+<div><div style="font-size:14px;color:var(--mu);margin-bottom:4px">Volný čas</div><div class="slots" id="slots"><span style="color:var(--mu);font-size:14px">Nejdřív vyberte den.</span></div></div>
+<label>Jméno<input id="nm" required autocomplete="name"></label>
+<label>Telefon<input id="ph" type="tel" required autocomplete="tel" placeholder="+420"></label>
+<button class="btn" type="submit" style="justify-self:start;margin:0">Rezervovat</button>
+<p id="err" style="color:var(--ac);margin:0;font-size:14px"></p>
+</form>
+<div><div id="ok"></div><div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px;font-weight:400">Otevírací doba</h3>
+<table class="hours"><tr><td>Po–Čt</td><td>9:00–19:00</td></tr><tr><td>Pátek</td><td>9:00–17:00</td></tr><tr><td>Sobota</td><td>8:00–12:00 (jen na objednání)</td></tr><tr><td>Neděle</td><td>zavřeno</td></tr></table></div></div></div>
+</section>
+<section><h2>Kde nás najdete</h2>
+<a class="map" href="https://mapy.com/?q=Pardubice" target="_blank" rel="noopener"><span>Otevřít mapu · Pardubice, centrum</span></a>
+<p style="font-family:system-ui,sans-serif">Parkování ve dvoře, 2 minuty pěšky od zastávky MHD.</p></section>
+<footer>Salon Vlnka · Pardubice · tel. [telefon salonu] · ukázka vytvořená Webovou dílnou</footer>
+</div>
+<a class="btn call" href="tel:+420000000000">Zavolat</a>
+<script>
+(function(){
+const day=document.getElementById('day'),slots=document.getElementById('slots'),svc=document.getElementById('svc');let pick=null;
+const t=new Date();day.min=t.toISOString().slice(0,10);
+function render(){pick=null;slots.innerHTML='';if(!day.value){slots.innerHTML='<span style="color:var(--mu);font-size:14px">Nejdřív vyberte den.</span>';return;}
+const d=new Date(day.value+'T12:00'),wd=d.getDay();if(wd===0){slots.innerHTML='<span style="color:var(--mu);font-size:14px">V neděli je zavřeno.</span>';return;}
+const end=wd===6?12:wd===5?17:19,start=wd===6?8:9;let seed=d.getDate()*7+wd;
+for(let h=start;h<end;h++)for(const m of[0,30]){const b=document.createElement('button');b.type='button';b.textContent=h+':'+(m?'30':'00');seed=(seed*31+7)%97;if(seed%4===0)b.disabled=true;b.setAttribute('aria-pressed','false');
+b.onclick=()=>{slots.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick=b.textContent;};slots.appendChild(b);}}
+day.addEventListener('change',render);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err');
+const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+if(!svc.value||!day.value||!pick||!nm||ph.replace(/\D/g,'').length<9){err.textContent='Vyplňte službu, den, čas, jméno a telefon.';return;}
+err.textContent='';const ok=document.getElementById('ok');ok.style.display='block';
+ok.innerHTML='<b>Hotovo, rezervace přijata.</b><br>'+svc.value+', '+new Date(day.value+'T12:00').toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'})+' v '+pick+'.<br><span style="color:var(--mu)">Ve skutečném webu teď salonu přijde e-mail a vám SMS s potvrzením.</span>';e.target.reset();render();});
+})();
+</script>
+</body></html>

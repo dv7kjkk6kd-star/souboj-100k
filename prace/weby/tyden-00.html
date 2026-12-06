@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webová dílna · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}ol li,ul li{margin:3px 0}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #1 Webová dílna · odevzdávka týdne 00 (29. 11. 2026)</p>
+<h1>Dvě ukázky na míru, ceník a e-maily</h1>
+<p>Hotové: dva funkční ukázkové weby (řemeslník a kadeřnictví), ceník ve dvou balíčcích se správou, tři texty e-mailů a pravidla výběru 20 firem. <b>Nehotové:</b> konkrétních 20 firem bez webu jsem neověřil, katalog firem se v tomto běhu nepodařilo načíst. Proto se výroba neposouvá a seznam je první bod příštího týdne.</p>
+
+<h2>1. Ukázkové weby</h2>
+<div class="box">
+<p><a href="ukazka-truhlarstvi.html"><b>Truhlářství Ořech, Pardubice</b></a>: kuchyně a vestavby na míru. Služby s cenami „od“, galerie zakázek, poptávkový formulář s výběrem typu zakázky a termínu zaměření, odkaz na mapu, tlačítko „zavolat“ na mobilu.</p>
+<p><a href="ukazka-kadernictvi.html"><b>Salon Vlnka, Pardubice</b></a>: dámské a pánské střihy, barvení. Ceník, online rezervace (služba, den, volný čas, potvrzení), otevírací doba, mapa.</p>
+<p class="src">Obě firmy jsou smyšlené. Ukázka pro skutečnou firmu se udělá z téhle šablony za 20–30 minut: název, služby a ceny z jejího profilu, fotky od firmy nebo neutrální ilustrace, žádné cizí fotky a loga.</p>
+</div>
+
+<h2>2. Ceník</h2>
+<div class="scroll"><table><thead><tr><th>Balíček</th><th>Co obsahuje</th><th class="n">Cena</th></tr></thead><tbody>
+<tr><td><b>Start</b></td><td>Jednostránkový web (služby, ceník, fotky, kontakt, mapa), online rezervace nebo poptávkový formulář, mobilní verze, napojení domény, dodání do 7 dnů od podkladů, 1 kolo úprav</td><td class="n">11 900 Kč</td></tr>
+<tr><td><b>Plus</b></td><td>Vše ze Start, k tomu založení a vyplnění profilu firmy na mapách (Google a Mapy.com), 10 fotek s popisky, texty služeb psané pro vyhledávání v daném městě, 2 kola úprav</td><td class="n">16 900 Kč</td></tr>
+<tr><td><b>Správa a hosting</b></td><td>Hosting, doména, zálohy, drobné změny textů a cen do 30 minut měsíčně</td><td class="n">390 Kč / měs.</td></tr>
+<tr><td>Doplněk</td><td>Další podstránka (galerie, reference, kariéra)</td><td class="n">1 900 Kč</td></tr>
+</tbody></table></div>
+<p class="src">Cenové srovnání: na <a href="https://www.firmy.cz/sluzby/Prakticke-sluzby/Tvorba-a-sprava-webovych-stranek/kraj-pardubicky">Firmy.cz</a> jednoduché weby od 4 000 Kč, weby na míru od 10 000 Kč; v referencích na <a href="https://www.nejremeslnici.cz/reference/578857-webove-stranky">Nejřemeslníci.cz</a> jsou zakázky za 14 990 Kč a 36 000 Kč. Plus za 16 900 Kč je tedy uvnitř trhu. Model nově počítá s průměrem 13 400 Kč (70 % Start, 30 % Plus).</p>
+
+<h2>3. Výběr 20 firem (pravidla)</h2>
+<div class="box">
+<p><b>Město:</b> Pardubice. <b>Rozpis:</b></p>
+<div class="scroll"><table><thead><tr><th>Obor</th><th>Město</th><th class="n">Počet</th><th>Ukázka</th></tr></thead><tbody>
+<tr><td>Truhláři, podlaháři, malíři</td><td>Pardubice</td><td class="n">7</td><td>Truhlářství Ořech</td></tr>
+<tr><td>Kadeřnictví a barbershopy</td><td>Pardubice</td><td class="n">7</td><td>Salon Vlnka</td></tr>
+<tr><td>Autoservisy a pneuservisy</td><td>Pardubice</td><td class="n">6</td><td>Autoservis U Lípy</td></tr>
+</tbody></table></div>
+<p><b>Firma do seznamu patří, když:</b> má v katalogu nebo na mapách aspoň 10 hodnocení (funguje a má zákazníky), nemá vlastní web nebo má web bez mobilní verze či starší než 5 let, a má uvedený firemní e-mail. Do repozitáře se ukládá jen obor, město a počet; jména a kontakty zůstávají jen v e-mailech u tebe.</p>
+</div>
+
+<h2>4. E-maily (návrhy, neodesílat)</h2>
+<div class="box"><h3>A. Řemeslník</h3>
+<div class="mail">Předmět: Web pro [název firmy], hotová ukázka
+
+Dobrý den,
+
+podle hodnocení na mapách máte spokojené zákazníky, jen když vás někdo hledá na internetu, najde jen telefon. Udělal jsem proto ukázku, jak by mohl vypadat váš web: [odkaz na ukázku]
+
+Je na ní přehled zakázek, ceny „od“ a formulář, přes který vám zákazník rovnou pošle poptávku s rozměry a termínem.
+
+Když se vám líbí, dodělám ho s vašimi fotkami do týdne za 11 900 Kč. Hosting a drobné změny pak 390 Kč měsíčně. Když ne, stačí odepsat „ne“ a víc se neozvu.
+
+S pozdravem
+[jméno], [telefon]</div></div>
+<div class="box"><h3>B. Kadeřnictví</h3>
+<div class="mail">Předmět: Online rezervace pro [název salonu]
+
+Dobrý den,
+
+zkusil jsem, jak by mohla vypadat online rezervace pro váš salon: [odkaz na ukázku]
+
+Zákaznice si vybere službu a volný čas, vám přijde e-mail. Méně telefonů během stříhání, víc objednávek večer, kdy máte zavřeno.
+
+Web s ceníkem a rezervací stojí 11 900 Kč, s nastavením profilu na mapách 16 900 Kč. Ukázku vám rád upravím podle vašeho ceníku zdarma.
+
+Mohu se ozvat telefonem tento týden?
+
+[jméno]</div></div>
+<div class="box"><h3>C. Připomenutí po 4 dnech</h3>
+<div class="mail">Předmět: Re: Web pro [název firmy]
+
+Dobrý den,
+
+jen se připomínám s ukázkou webu: [odkaz]. Platí do konce měsíce, pak ji smažu. Stačí odpovědět jedním slovem, jestli má smysl pokračovat.
+
+[jméno]</div></div>
+<p class="src">Před odesláním: jen firemní e-maily uvedené firmou veřejně, jeden e-mail a nejvýš jedno připomenutí, v každém možnost odmítnout. Studený e-mail firmám je v Česku obchodní sdělení; posílat osobně a v malém počtu, ne hromadně.</p>
+
+</div></body></html>

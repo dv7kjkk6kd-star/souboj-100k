@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workshopy · týden 01</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}code{font-size:14px;background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 4px;border-radius:4px;word-break:break-word}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}ol li,ul li{margin:3px 0}
+.slide{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}.slide .k{font-size:12px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #11 AI workshopy · odevzdávka týdne 01 (6. 12. 2026)</p>
+<h1>Prezentace 20 snímků, záznamový list, pravidla AI a oslovení účetních</h1>
+<p>Hotové: obsah všech 20 snímků prezentace s poznámkami pro lektora, záznamový list o školení AI gramotnosti, vzor interních pravidel používání AI na jednu stranu a tři texty oslovení účetních kanceláří (neodesláno). Tím je workshop připravený k prodeji. Nově zapracováno: návrh evropského „AI omnibusu“ povinnost AI gramotnosti zmírňuje, ale neruší, proto nabídka nestraší pokutami a staví na doložitelném opatření.</p>
+
+<h2>1. Prezentace: 20 snímků</h2>
+<p class="mu">Formát: nadpis snímku, co je na něm, poznámka pro lektora. Snímky odpovídají osnově z týdne 00 (3 hodiny, až 12 lidí).</p>
+<div class="slide"><span class="k">Snímek 1 · 0:00</span><h3>AI v naší kanceláři: rychleji a bez rizika</h3>Název firmy klienta, datum, jméno lektora. <i>Lektor: představit se jednou větou, říct, co si lidé odnesou (knihovna promptů, pravidla, záznam).</i></div>
+<div class="slide"><span class="k">Snímek 2</span><h3>Co dnes s AI děláte?</h3>Výsledky anonymní ankety (3 otázky, vyplní se na začátku z mobilu). <i>Lektor: ukázat, kolik lidí AI už používá; obvykle víc, než ví vedení.</i></div>
+<div class="slide"><span class="k">Snímek 3</span><h3>Plán na dnešek</h3>Jak AI funguje → pravidla → dobrý prompt → práce v oboru → kontrola výstupu → závěr.</div>
+<div class="slide"><span class="k">Snímek 4 · 0:15</span><h3>Jazykový model jednou větou</h3>„Předpovídá, jaké slovo má nejspíš následovat, podle obrovského množství textů.“ Nezná fakta, zná pravděpodobnosti.</div>
+<div class="slide"><span class="k">Snímek 5</span><h3>Proč si AI vymýšlí</h3>Ukázka: dotaz na konkrétní paragraf a sazbu, odpověď zní jistě a je chybná. <i>Lektor: ukázat naživo, vybrat dotaz z oboru klienta.</i></div>
+<div class="slide"><span class="k">Snímek 6</span><h3>Kdy AI věřit a kdy ne</h3>Dobře: přeformulovat, shrnout, navrhnout strukturu, napsat první verzi. Špatně: čísla, paragrafy, termíny, citace bez ověření.</div>
+<div class="slide"><span class="k">Snímek 7 · 0:40</span><h3>Co do AI nikdy nevkládáme</h3>Rodná čísla, čísla účtů, hesla, celé smlouvy a výpisy klientů, zdravotní údaje. Místo toho: anonymizovat („klient A, s.r.o., obrat 12 mil.“).</div>
+<div class="slide"><span class="k">Snímek 8</span><h3>Placený a bezplatný účet</h3>U bezplatných verzí může poskytovatel vstupy použít ke zlepšování modelu; firemní účty to obvykle vylučují. Ověřit v podmínkách konkrétního nástroje. Kancelář určí, který nástroj se smí používat.</div>
+<div class="slide"><span class="k">Snímek 9</span><h3>Kdo odpovídá za výstup</h3>Vždy člověk, který text nebo výpočet odeslal. AI je asistent, ne autor. Tohle je jádro interních pravidel (příloha).</div>
+<div class="slide"><span class="k">Snímek 10 · 0:55</span><h3>Dobrý prompt má 5 částí</h3>Role · úkol · podklady · formát výstupu · co nedělat. Příklad špatného a dobrého promptu na stejný úkol vedle sebe.</div>
+<div class="slide"><span class="k">Snímek 11</span><h3>Cvičení: přepište svůj úkol</h3>Každý vezme jeden skutečný úkol z minulého týdne a napíše ho jako prompt v 5 částech. Porovnat výsledek s prvním pokusem. <i>Lektor: 20 minut, obejít všechny.</i></div>
+<div class="slide"><span class="k">Snímek 12</span><h3>Tři triky, které fungují</h3>„Zeptej se mě na chybějící údaje, než začneš.“ · „Dej mi 3 varianty.“ · „Označ, čím si nejsi jistý.“</div>
+<div class="slide"><span class="k">Snímek 13 · 1:30</span><h3>Přestávka</h3>10 minut.</div>
+<div class="slide"><span class="k">Snímek 14 · 1:40</span><h3>Knihovna promptů pro váš obor</h3>Přehled 30 promptů ve 4 skupinách (u účetních: komunikace s klienty, podklady a kontrola, interní práce, vzdělávání). Každý dostane soubor.</div>
+<div class="slide"><span class="k">Snímek 15</span><h3>Práce ve dvojicích: 3 typické úlohy</h3>U účetních: upomínka klientovi na doklady, shrnutí změn pro klienty na 1 stranu, kontrolní seznam k uzávěrce. Dvojice vyzkouší prompty z knihovny a upraví je.</div>
+<div class="slide"><span class="k">Snímek 16 · 2:25</span><h3>Kontrolní seznam výstupu</h3>Čísla · data a lhůty · paragrafy a zdroje · tón a oslovení · osobní údaje. Pět otázek před každým odesláním.</div>
+<div class="slide"><span class="k">Snímek 17</span><h3>Cvičení: najdi 3 chyby</h3>Odpověď AI na dotaz klienta se 3 schovanými chybami (špatné datum, vymyšlený paragraf, příslib, který kancelář nedává). Kdo najde všechny za 5 minut.</div>
+<div class="slide"><span class="k">Snímek 18</span><h3>Naše pravidla používání AI</h3>Jednostránkový vzor (příloha), doplněný o nástroj, který kancelář povolila, a o kontakt na odpovědnou osobu.</div>
+<div class="slide"><span class="k">Snímek 19 · 2:45</span><h3>Od zítřka</h3>Každý si zapíše 2 úlohy, které příští týden udělá s AI, a odhad ušetřeného času. Po měsíci krátké vyhodnocení (nabídka navazující konzultace).</div>
+<div class="slide"><span class="k">Snímek 20</span><h3>Záznam o školení</h3>Vyplnění záznamového listu, podpisy, předání materiálů. Kontakt na lektora pro dotazy do 30 dnů.</div>
+
+<h2>2. Záznamový list o školení AI gramotnosti</h2>
+<div class="box"><div class="mail"><b>Záznam o školení: používání nástrojů umělé inteligence</b>
+
+Organizace: ______________________   IČO: __________
+Datum a místo školení: ______________________   Délka: 3 hodiny
+Lektor: ______________________
+Používané nástroje AI v organizaci: ______________________
+
+Obsah školení:
+☐ jak fungují jazykové modely a proč chybují
+☐ rizika: nepřesné výstupy, ochrana osobních údajů, důvěrné informace
+☐ interní pravidla používání AI v organizaci (předána písemně)
+☐ praktické použití v práci organizace (knihovna promptů)
+☐ kontrola výstupů před použitím
+
+Účastníci:
+| Jméno | Pozice | Používá AI v práci (ano/ne) | Podpis |
+| | | | |
+
+Materiály předány: knihovna promptů, kontrolní seznam, interní pravidla.
+Doporučené opakování: do 12 měsíců nebo při zavedení nového nástroje.
+
+Podpis lektora: __________   Podpis za organizaci: __________</div>
+<p class="src">Proč záznam: čl. 4 AI Actu ukládá firmám, které AI používají, přijmout opatření k AI gramotnosti zaměstnanců; Evropská komise doporučuje vést o školeních interní záznam (<a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">EK: AI literacy Q&amp;A</a>). Kompromisní text „AI omnibusu“ z 13. 5. 2026 povinnost zmírňuje na „přijmout opatření na podporu“ AI gramotnosti a výslovně nevyžaduje určitou úroveň u každého; povinnost ale zůstává (<a href="https://www.epravo.cz/top/clanky/ai-omnibus-121249.html?pdf=1">epravo.cz: AI omnibus</a>). Záznamový list je doklad takového opatření, ne certifikát.</p></div>
+
+<h2>3. Vzor interních pravidel používání AI (1 strana)</h2>
+<div class="box"><div class="mail"><b>Pravidla používání umělé inteligence v [název kanceláře]</b>  platná od [datum]
+
+1. Povolené nástroje: [název nástroje a typ účtu]. Jiné nástroje jen se souhlasem [odpovědná osoba].
+2. Do AI nevkládáme: rodná čísla, čísla účtů, hesla, zdravotní údaje, celé smlouvy, výpisy a doklady klientů. Údaje o klientech vkládáme jen anonymizované.
+3. Výstup AI je návrh. Za každý text, výpočet nebo radu, která odejde klientovi, odpovídá zaměstnanec, který ji odeslal.
+4. Čísla, lhůty, sazby a paragrafy vždy ověřujeme v primárním zdroji (zákon, Finanční správa, smlouva).
+5. Klientům nesdělujeme, že odpověď je „od AI“, jako omluvu chyby. Chyba je naše a opravíme ji.
+6. AI nepoužíváme k rozhodování o lidech (výběr zaměstnanců, hodnocení) bez souhlasu vedení.
+7. Nové užitečné prompty ukládáme do společné knihovny [umístění].
+8. Nejasnosti a incidenty (vložený citlivý údaj, chybný výstup odeslaný klientovi) hlásíme hned [odpovědná osoba].
+9. Školení: každý nový zaměstnanec do 1 měsíce od nástupu; opakování jednou ročně.
+
+Seznámil(a) jsem se: jméno, datum, podpis</div></div>
+
+<h2>4. Oslovení účetních kanceláří (návrhy, neodesílat)</h2>
+<div class="box"><h3>A. První e-mail</h3><div class="mail">Předmět: AI v kanceláři: 3hodinový workshop pro váš tým
+
+Dobrý den,
+
+většina účetních kanceláří, se kterými mluvím, už AI používá, jen každý jinak a bez pravidel. Pro kanceláře jako vaše dělám 3hodinový workshop přímo u vás nebo online:
+
+• knihovna 30 promptů pro účetní práci (upomínky na doklady, shrnutí změn pro klienty, kontrolní seznamy)
+• jednostránková pravidla, co do AI nepatří
+• záznam o školení do vaší dokumentace (čl. 4 AI Actu ukládá firmám, které AI používají, přijmout opatření k AI gramotnosti)
+
+Pro celý tým do 12 lidí 9 900 Kč. Ukázku promptů vám rád pošlu předem.
+
+Hodilo by se 15 minut na telefonu příští týden?
+
+[jméno], [telefon]</div></div>
+<div class="box"><h3>B. Připomenutí po 5 dnech</h3><div class="mail">Předmět: Re: AI v kanceláři
+
+Dobrý den,
+
+posílám slíbenou ukázku: 5 promptů z knihovny pro účetní, které můžete vyzkoušet hned: [odkaz]
+
+Kdyby se workshop hodil v lednu nebo únoru, mám ještě volné termíny. Stačí odpovědět jedním slovem.
+
+[jméno]</div></div>
+<div class="box"><h3>C. Kanceláři, která už AI školení řeší</h3><div class="mail">Předmět: Navazující workshop: AI na konkrétní práci účetních
+
+Dobrý den,
+
+pokud už máte za sebou obecné školení AI, nabízím navazující 3 hodiny jen o praxi účetní kanceláře: tým si přinese vlastní úlohy a odejde s prompty, které ve vaší kanceláři fungují, a s kontrolním seznamem výstupů. Cena 9 900 Kč za tým, termín podle vás.
+
+Mám vám poslat program?
+
+[jméno], [telefon]</div>
+<p class="src">Před odesláním: jen firemní e-maily, které kancelář sama zveřejnila; jeden e-mail a jedno připomenutí, v každém možnost odmítnout; posílat osobně, ne hromadně.</p></div>
+</div></body></html>

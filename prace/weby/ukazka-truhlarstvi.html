@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truhlářství Ořech · ukázka webu</title>
+<style>
+:root{--bg:#f6f3ee;--s:#fff;--ink:#1f1b16;--mu:#6d6457;--ac:#8a5a2b;--line:#e2dbd0}
+@media (prefers-color-scheme:dark){:root{--bg:#14120f;--s:#1e1b17;--ink:#efe9e1;--mu:#aea392;--ac:#d29a5e;--line:#37312a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}.demo{background:#222;color:#fff;font-size:13px;text-align:center;padding:6px}
+header{padding:44px 0 28px}h1{font-size:clamp(36px,7vw,58px);margin:0;line-height:1.05;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--mu);max-width:36em}.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 20px;font:600 15px system-ui;text-decoration:none;cursor:pointer;margin:16px 8px 0 0}
+.btn.o{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-size:14px;color:var(--mu)}.facts b{display:block;font-size:22px;color:var(--ink)}
+section{padding:28px 0;border-top:1px solid var(--line)}h2{font-size:26px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 4px}.price{color:var(--ac);font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.ph{aspect-ratio:4/3;border-radius:10px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:600;font-size:14px}
+form{display:grid;gap:12px}label{font-size:14px;color:var(--mu);display:grid;gap:4px}
+select,input,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--s);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.two{grid-template-columns:1fr}}
+#ok{display:none;border:2px solid var(--ac);border-radius:12px;padding:14px;background:var(--s)}
+.steps{counter-reset:s;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps div{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:14px}.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;margin-bottom:6px}
+footer{padding:26px 0 40px;color:var(--mu);font-size:14px}.call{position:fixed;right:14px;bottom:14px;display:none}@media (max-width:640px){.call{display:inline-block}}
+</style></head><body>
+<div class="demo">Ukázka webu od Webové dílny · smyšlená firma, data se nikam neodesílají</div>
+<div class="w">
+<header>
+<p style="font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)">Truhlářství · Pardubice a okolí do 40 km</p>
+<h1>Kuchyně a vestavby na míru z vlastní dílny</h1>
+<p class="lead">Zaměříme, navrhneme, vyrobíme a namontujeme. Cenu znáte před výrobou, termín dodržíme.</p>
+<a class="btn" href="#poptavka">Poslat poptávku</a><a class="btn o" href="#sluzby">Co děláme</a>
+<div class="facts"><span><b>18 let</b>v oboru</span><span><b>4–6 týdnů</b>běžná dodací lhůta</span><span><b>zdarma</b>zaměření v Pardubicích</span></div>
+</header>
+<section id="sluzby"><h2>Co děláme</h2><div class="grid">
+<div class="card"><h3>Kuchyňské linky</h3><p>Lamino, dýha nebo masiv, kování s tichým dovíráním.</p><p class="price">od 85 000 Kč</p></div>
+<div class="card"><h3>Vestavěné skříně</h3><p>Do podkroví i pod schody, posuvné dveře, LED osvětlení.</p><p class="price">od 24 000 Kč</p></div>
+<div class="card"><h3>Schody a obklady schodů</h3><p>Dubové a bukové obklady na beton i nové dřevěné schodiště.</p><p class="price">od 38 000 Kč</p></div>
+<div class="card"><h3>Opravy a drobné zakázky</h3><p>Výměna dvířek, pracovní desky, seřízení kování.</p><p class="price">od 1 500 Kč</p></div>
+</div></section>
+<section><h2>Jak to probíhá</h2><div class="steps">
+<div><b>Poptávka</b><br>Pošlete rozměry nebo fotku místa. Do 2 pracovních dnů se ozveme.</div>
+<div><b>Zaměření a návrh</b><br>Přijedeme, změříme a do týdne pošleme návrh s cenou.</div>
+<div><b>Výroba</b><br>Po schválení a záloze 40 % vyrábíme ve vlastní dílně.</div>
+<div><b>Montáž</b><br>Namontujeme, uklidíme, doplatek až po předání.</div>
+</div></section>
+<section><h2>Z naší dílny</h2><div class="gal">
+<div class="ph" style="background:linear-gradient(135deg,#6b4423,#b98a5a)">Kuchyň do L, dub a bílá</div>
+<div class="ph" style="background:linear-gradient(135deg,#3d3a35,#8d8578)">Vestavba do podkroví</div>
+<div class="ph" style="background:linear-gradient(135deg,#7a5530,#d2b48c)">Obklad schodů, dub</div>
+<div class="ph" style="background:linear-gradient(135deg,#2f4a44,#7f9c94)">Dětský pokoj, postel a skříň</div>
+</div><p class="mu" style="font-size:13px">Ve skutečném webu tu budou fotky zakázek firmy.</p></section>
+<section id="poptavka"><h2>Poptávka</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><form id="f" class="card" novalidate>
+<label>Typ zakázky<select id="typ"><option value="">Vyberte</option><option>Kuchyňská linka</option><option>Vestavěná skříň</option><option>Schody</option><option>Oprava, drobná zakázka</option><option>Něco jiného</option></select></label>
+<div class="two"><label>Obec<input id="obec" placeholder="např. Pardubice"></label><label>Přibližná šířka (cm)<input id="sir" type="number" min="0" inputmode="numeric"></label></div>
+<label>Kdy by se mohlo zaměřit<select id="kdy"><option>Co nejdřív</option><option>Do měsíce</option><option>Za 1–3 měsíce</option><option>Zatím jen zjišťuji cenu</option></select></label>
+<label>Popis<textarea id="pop" rows="3" placeholder="Materiál, barva, co je pro vás důležité"></textarea></label>
+<div class="two"><label>Jméno<input id="nm" autocomplete="name"></label><label>Telefon<input id="ph" type="tel" autocomplete="tel" placeholder="+420"></label></div>
+<button class="btn" type="submit" style="justify-self:start;margin:0">Odeslat poptávku</button><p id="err" style="color:var(--ac);margin:0;font-size:14px"></p>
+</form>
+<div><div id="ok"></div><div class="card" style="margin-top:14px"><h3>Kontakt</h3><p>Dílna: Pardubice, průmyslová zóna<br>Po–Pá 7:00–16:00<br>Tel. [telefon firmy]</p><a class="btn o" href="https://mapy.com/?q=Pardubice" target="_blank" rel="noopener" style="margin-top:4px">Otevřít mapu</a></div></div></div>
+</section>
+<footer>Truhlářství Ořech · Pardubice · ukázka vytvořená Webovou dílnou</footer>
+</div>
+<a class="btn call" href="tel:+420000000000">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+const v=id=>document.getElementById(id).value.trim(),err=document.getElementById('err');
+if(!v('typ')||!v('nm')||v('ph').replace(/\D/g,'').length<9){err.textContent='Vyplňte typ zakázky, jméno a telefon.';return;}
+err.textContent='';const ok=document.getElementById('ok');ok.style.display='block';
+const odhad={"Kuchyňská linka":[85000,4200],"Vestavěná skříň":[24000,1900],"Schody":[38000,0]}[v('typ')];const w=+v('sir')||0;
+let o='';if(odhad&&w>0&&odhad[1])o='<br>Orientační cena podle šířky: od '+Math.max(odhad[0],Math.round(w/10*odhad[1]/100)*100).toLocaleString('cs-CZ')+' Kč. Přesnou cenu dostanete po zaměření.';
+ok.innerHTML='<b>Děkujeme, poptávka je odeslaná.</b><br>'+v('typ')+(v('obec')?', '+v('obec'):'')+'. Ozveme se do 2 pracovních dnů.'+o+'<br><span class="mu">Ve skutečném webu teď firmě přijde e-mail s poptávkou.</span>';this.reset();});
+</script>
+</body></html>

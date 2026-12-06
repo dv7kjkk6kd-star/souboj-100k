@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workshopy · týden 00</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}ol li,ul li{margin:3px 0}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #11 AI workshopy · odevzdávka týdne 00 (29. 11. 2026)</p>
+<h1>Osnova workshopu, 30 promptů pro účetní a text webináře</h1>
+<p>Hotové: osnova 3hodinového firemního workshopu po blocích a minutách, knihovna 30 promptů pro účetní kanceláře a celý text 30minutového bezplatného webináře. Nové: workshop je postavený tak, aby firmě sloužil jako doložitelné opatření k AI gramotnosti podle čl. 4 AI Actu, jehož dodržování úřady kontrolují od 2. 8. 2026.</p>
+
+<h2>1. Proč to firmy koupí právě teď</h2>
+<div class="box"><p>Povinnost zajistit AI gramotnost zaměstnanců platí od 2. 2. 2025 pro každou firmu, která AI systémy používá, i když jde jen o ChatGPT na texty nebo překlady. Dohled a vymáhání národními úřady začaly 2. 8. 2026. Konkrétní školení ani certifikát se nevyžadují, ale Evropská komise doporučuje vést interní záznam o školeních a říká, že spoléhat jen na návod k použití obvykle nestačí (<a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">Evropská komise: AI literacy Q&amp;A</a>; text článku: <a href="https://artificialintelligenceact.eu/cs/article/4/">čl. 4 AI Actu</a>).</p>
+<p><b>Důsledek pro nabídku:</b> součástí workshopu je záznamový list (kdo, kdy, jaká témata, jaká rizika) pro firemní dokumentaci. Workshop tím přestává být „hezké školení“ a stává se řešením povinnosti. Cena se proto zvedá ze 7 900 na 9 900 Kč za tým do 12 lidí; konkurence za jednoho účastníka chce 4 900–6 800 Kč.</p>
+<p class="src">Nejde o právní poradenství; workshop povinnost nenahrazuje, je jedním z opatření, které si firma sama vyhodnotí.</p></div>
+
+<h2>2. Osnova firemního workshopu (3 hodiny)</h2>
+<div class="scroll"><table><thead><tr><th class="n">Min.</th><th>Blok</th><th>Obsah</th></tr></thead><tbody>
+<tr><td class="n">0–15</td><td>Start</td><td>Co tým dnes s AI dělá (anonymní anketa), co by chtěl, jak bude workshop probíhat</td></tr>
+<tr><td class="n">15–40</td><td>Jak AI funguje a kde chybuje</td><td>Jazykový model jednou větou, proč si vymýšlí (halucinace), kdy mu věřit a kdy ne, ukázka chyby naživo</td></tr>
+<tr><td class="n">40–55</td><td>Pravidla firmy</td><td>Co se do AI nesmí vkládat (osobní údaje klientů, smlouvy, hesla), placený vs. bezplatný účet, kdo za výstup odpovídá</td></tr>
+<tr><td class="n">55–90</td><td>Dobrý prompt</td><td>Role, úkol, podklady, formát, kontrola. Každý přepíše jeden svůj skutečný úkol a porovná výsledek</td></tr>
+<tr><td class="n">90–100</td><td>Přestávka</td><td></td></tr>
+<tr><td class="n">100–145</td><td>Práce v oboru</td><td>Knihovna promptů pro obor firmy (u účetních níže), práce ve dvojicích na 3 typických úlohách</td></tr>
+<tr><td class="n">145–165</td><td>Kontrola výstupu</td><td>Kontrolní seznam: čísla, zdroje, paragrafy, tón; cvičení „najdi 3 chyby v odpovědi AI“</td></tr>
+<tr><td class="n">165–180</td><td>Závěr</td><td>Každý si zapíše 2 úlohy, které od zítřka dělá s AI; vyplnění záznamového listu AI gramotnosti</td></tr>
+</tbody></table></div>
+<p class="src">Po workshopu firma dostane: knihovnu promptů v dokumentu, kontrolní seznam, vzor interních pravidel používání AI (1 strana) a vyplněný záznamový list.</p>
+
+<h2>3. Knihovna 30 promptů pro účetní kanceláře</h2>
+<div class="box"><p class="src">Hranaté závorky nahraďte svými údaji. Do veřejné AI nevkládejte rodná čísla, jména klientů ani bankovní údaje; použijte zástupné označení (Klient A).</p>
+<p><b>Komunikace s klienty</b></p><ol>
+<li>Napiš krátký, zdvořilý e-mail klientovi, který nedodal doklady za [měsíc]. Termín [datum], bez výčitek, se seznamem chybějících dokladů: [seznam].</li>
+<li>Přepiš tuto odpověď klientovi tak, aby jí rozuměl člověk bez účetního vzdělání. Zachovej všechna čísla a termíny: [text].</li>
+<li>Klient se ptá: [dotaz]. Navrhni odpověď v 5 větách a na konci napiš, které údaje musím ověřit v zákoně, než ji pošlu.</li>
+<li>Napiš upomínku na neuhrazenou fakturu za vedení účetnictví, 2. připomenutí, věcný tón, splatnost [datum], částka [Kč].</li>
+<li>Připrav oznámení klientům o změně ceníku od [datum] o [x] %. Vysvětli důvod ([důvod]) ve dvou větách.</li>
+<li>Napiš uvítací e-mail novému klientovi: co od něj potřebujeme, v jakém termínu měsíčně a jak nám doklady posílat.</li>
+<li>Shrň tento dlouhý e-mail od klienta do 3 bodů: co chce, do kdy a co od nás potřebuje: [text].</li>
+<li>Přelož tento e-mail zahraničnímu klientovi do angličtiny, formálně, účetní termíny ponech přesné: [text].</li></ol>
+<p><b>Termíny a přehledy</b></p><ol start="9">
+<li>Z této tabulky klientů a jejich daňových povinností vytvoř přehled termínů na [měsíc] seřazený podle data: [tabulka bez jmen].</li>
+<li>Vytvoř kontrolní seznam podkladů pro roční daňové přiznání OSVČ s paušálními výdaji. U každé položky napiš, proč je potřeba.</li>
+<li>Připrav checklist uzávěrky měsíce pro malou s.r.o. (10–15 kroků) v pořadí, v jakém se dělají.</li>
+<li>Napiš krátkou připomínku klientům k termínu [povinnost] dne [datum], 3 věty, s tím, co mají dodat.</li>
+<li>Navrhni strukturu tabulky v Excelu pro sledování, kdo z klientů dodal doklady za měsíc (sloupce, stavy, podmíněné formátování).</li></ol>
+<p><b>Excel a data</b></p><ol start="14">
+<li>Napiš vzorec pro český Excel, který sečte částky ve sloupci E, když je ve sloupci C „[text]“ a datum ve sloupci A je v [měsíc]. Vysvětli ho jednou větou.</li>
+<li>Tento vzorec vrací chybu [chyba]: [vzorec]. Najdi příčinu a oprav ho.</li>
+<li>Mám výpis z banky v CSV: [ukázka 5 řádků bez čísel účtů]. Navrhni postup v Power Query, jak ho vyčistit a rozdělit na příjmy a výdaje.</li>
+<li>Porovnej tyto dvě tabulky (saldokonto a výpis) a napiš postup, jak najít nespárované platby v Excelu.</li>
+<li>Navrhni kontingenční tabulku, která ukáže náklady podle středisek a měsíců z těchto sloupců: [sloupce].</li>
+<li>Napiš makro VBA, které uloží každý list sešitu jako samostatné PDF s názvem listu. Přidej komentáře.</li></ol>
+<p><b>Daně a legislativa (vždy ověřit v zákoně)</b></p><ol start="20">
+<li>Vysvětli rozdíl mezi [pojem A] a [pojem B] pro klienta OSVČ. Na konci uveď paragraf, kde to mám ověřit.</li>
+<li>Shrň tuto novelu / tento článek o změně [zákon] do 5 bodů: co se mění, od kdy, koho se to týká: [text].</li>
+<li>Připrav 5 otázek, které mám položit klientovi, než mu doporučím přechod na paušální daň.</li>
+<li>Vytvoř modelový příklad výpočtu [daň / pojistné] pro OSVČ s příjmy [Kč] a výdaji [Kč / paušál %]. Každý krok zvlášť, abych ho mohl zkontrolovat.</li>
+<li>Které informace z této smlouvy jsou důležité pro účtování (datum, částky, splátky, DPH)? Vypiš je v tabulce: [text smlouvy bez jmen].</li></ol>
+<p><b>Kancelář a obchod</b></p><ol start="25">
+<li>Napiš text na web účetní kanceláře o službě [služba] pro [typ klienta], 120 slov, bez frází.</li>
+<li>Navrhni 5 témat příspěvků na LinkedIn pro účetní kancelář na [měsíc] podle termínů, které klienty čekají.</li>
+<li>Připrav nabídku vedení účetnictví pro e-shop s [počet] doklady měsíčně: co je v ceně, co ne, za kolik [Kč].</li>
+<li>Napiš interní postup pro novou kolegyni: jak zpracovat přijaté faktury od příchodu e-mailem po zaúčtování (8 kroků).</li>
+<li>Z těchto poznámek z porady udělej zápis: rozhodnutí, úkoly, kdo a do kdy: [poznámky].</li>
+<li>Zkontroluj tento text pro klienta: pravopis, srozumitelnost, nepřesná tvrzení. Opravy vypiš zvlášť, text nepřepisuj: [text].</li></ol></div>
+
+<h2>4. Bezplatný webinář (30 minut): „AI v účetní kanceláři bez rizika“</h2>
+<div class="box">
+<p><b>0:00 Úvod (3 min).</b> „Dobrý den, za 30 minut uvidíte tři úlohy, které v účetní kanceláři zabírají hodiny týdně, a jak je zkrátit pomocí AI. A taky co do AI nikdy nevkládat. Na konci dostanete 10 promptů zdarma.“</p>
+<p><b>3:00 Proč teď (4 min).</b> „Od února 2025 musí každá firma, která AI používá, zajistit, aby jí zaměstnanci rozuměli. Od srpna 2026 to kontrolují úřady. Nejde o certifikát, jde o to, aby lidé věděli, kde AI chybuje a co se do ní nesmí dávat. Dnes uvidíte obojí.“</p>
+<p><b>7:00 Úloha 1, e-maily klientům (7 min).</b> Naživo: klient nedodal doklady. Špatný prompt („napiš e-mail“) proti dobrému (role, kontext, tón, seznam dokladů). Ukázat rozdíl a říct: „Ten druhý e-mail jsem měl za 40 vteřin.“</p>
+<p><b>14:00 Úloha 2, Excel (7 min).</b> Naživo: vzorec SUMIFS pro přehled příjmů podle měsíců; AI napíše vzorec, pak ukázat chybu s čárkami a středníky a jak ji AI najde.</p>
+<p><b>21:00 Kde AI chybuje (5 min).</b> Ukázka: AI s jistotou uvede špatnou sazbu nebo paragraf. „Proto platí: AI navrhuje, účetní ověřuje. Čísla a paragrafy vždy v zákoně.“ Tři pravidla: žádné osobní údaje, placený účet bez trénování na vašich datech, kontrola každého čísla.</p>
+<p><b>26:00 Nabídka (3 min).</b> „Pro kanceláře dělám tříhodinový workshop pro celý tým, s knihovnou 30 promptů pro účetní, pravidly používání AI a záznamem o školení do vaší dokumentace. Cena 9 900 Kč za tým do 12 lidí. Prvním dvěma kancelářím z dnešního webináře dám zaváděcí cenu 6 900 Kč výměnou za referenci.“</p>
+<p><b>29:00 Závěr (1 min).</b> „Odkaz na 10 promptů zdarma je v chatu. Děkuju.“</p>
+</div>
+
+</div></body></html>

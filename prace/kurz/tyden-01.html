@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurz Excel + AI · týden 01</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}code{font-size:14px;background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 4px;border-radius:4px;word-break:break-word}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}ol li,ul li{margin:3px 0}
+.slide{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}.slide .k{font-size:12px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #4 Kurz Excel + AI · odevzdávka týdne 01 (6. 12. 2026)</p>
+<h1>Lekce 2 a 3 a prodejní stránka</h1>
+<p>Hotové: celý text lekce 2 (faktura, která se vyplní sama) s cvičným souborem <a href="lekce-02-odberatele.csv">lekce-02-odberatele.csv</a> a řešením, celý text lekce 3 (AI na nabídky, upomínky a odpovědi zákazníkům) s pěti hotovými prompty a kontrolním seznamem a <a href="prodejni-stranka.html">prodejní stránka kurzu</a> s nabídkou bezplatné lekce 1. Vzorce lekce 2 byly sestaveny v sešitu a přepočteny v LibreOffice: faktura č. 2027-012, splatnost 22. 1. 2027, celkem 6 200 Kč. Výroba: 2 z 4 týdnů hotovo.</p>
+<p class="src">Novinka proti lekci 1: vzorce jsou uvedené s českými názvy funkcí, jak je zobrazuje český Excel, a anglický název je v závorce.</p>
+
+<h2>Lekce 2: Faktura, která se vyplní sama</h2>
+<div class="box">
+<p><b>Co si odnesete:</b> šablonu faktury, do které napíšete kód odběratele a položky; číslo faktury, jméno odběratele, splatnost a součet se doplní samy. Ruční přepisování adres a počítání splatnosti v kalendáři končí.</p>
+<h3 style="margin-top:12px">Úkol 1: tabulka odběratelů</h3>
+<p>Otevřete <a href="lekce-02-odberatele.csv">lekce-02-odberatele.csv</a> a list přejmenujte na <b>Odberatele</b>. Každý odběratel má kód (K01–K05) a počet dní splatnosti, který jste si s ním domluvili. Nový odběratel = nový řádek, nic dalšího se neupravuje.</p>
+<h3 style="margin-top:12px">Úkol 2: číslo faktury</h3>
+<p>Založte list <b>Faktura</b>. Do A1 napište „Pořadí“, do B1 pořadové číslo faktury v roce (12). Do B2 číslo faktury:</p>
+<p><code>="2027-"&amp;HODNOTA.NA.TEXT(B1;"000")</code> (anglicky TEXT)</p>
+<p>Výsledek: <b>2027-012</b>. Formát „000“ doplní nuly zleva, takže se faktury v seznamu řadí správně (2027-009 před 2027-010).</p>
+<h3 style="margin-top:12px">Úkol 3: odběratel podle kódu</h3>
+<p>Do B3 datum vystavení (8. 1. 2027), do B4 kód odběratele K03. Do B5 jméno odběratele:</p>
+<p><code>=XLOOKUP(B4;Odberatele!A:A;Odberatele!B:B;"neznámý kód")</code></p>
+<p>Výsledek: <b>Salon Vlnka</b>. Když kód napíšete špatně, uvidíte „neznámý kód“ místo chyby. Starší Excel bez funkce XLOOKUP: <code>=SVYHLEDAT(B4;Odberatele!A:D;2;NEPRAVDA)</code> (anglicky VLOOKUP).</p>
+<h3 style="margin-top:12px">Úkol 4: splatnost</h3>
+<p>Do B6:</p>
+<p><code>=B3+XLOOKUP(B4;Odberatele!A:A;Odberatele!D:D;14)</code></p>
+<p>Datum plus číslo je v Excelu datum o tolik dní později. Výsledek: <b>22. 1. 2027</b> (K03 má splatnost 14 dní). Když odběratel v tabulce chybí, použije se 14 dní.</p>
+<h3 style="margin-top:12px">Úkol 5: položky a součet</h3>
+<p>Od řádku 8 tabulka: Položka, Množství, Cena za jednotku, Celkem. Do D9 <code>=B9*C9</code> a stáhnout dolů. Položky: Správa sítí prosinec 1 × 4 900 Kč; Grafika plakátu 2 hodiny × 650 Kč. Do D13:</p>
+<p><code>=SUMA(D9:D12)</code> (anglicky SUM)</p>
+<p>Výsledek: <b>6 200 Kč</b>. Pod součet napište „Nejsem plátce DPH.“, pokud nejste.</p>
+<h3 style="margin-top:12px">Úkol 6: hlídání splatnosti</h3>
+<p>Do D14 vzorec, který řekne, jestli je faktura po splatnosti:</p>
+<p><code>=KDYŽ(DNES()&gt;B6;"po splatnosti";"v termínu")</code> (anglicky IF a TODAY)</p>
+<p>Na zkoušku nahraďte DNES() pevným datem <code>DATUM(2027;2;1)</code>: výsledek „po splatnosti“. Takový sloupec použijete v lekci 4 pro seznam k upomínce.</p>
+<h3 style="margin-top:12px">Co na faktuře nesmí chybět</h3>
+<ul><li>Vaše jméno, adresa sídla a IČO; u odběratele název a IČO.</li><li>Číslo faktury, datum vystavení a datum splatnosti.</li><li>Co se dodalo a za kolik; u neplátce DPH věta, že nejste plátce.</li><li>Číslo účtu, nejlépe s QR platbou.</li></ul>
+<p class="src">Tento seznam je pro přehled, ne daňové poradenství. Náležitosti dokladu si u svého oboru ověřte.</p>
+<h3 style="margin-top:12px">S AI rychleji</h3>
+<p>Prompt: „V českém Excelu mám na listu Odberatele v A kód a v D počet dní splatnosti. Na listu Faktura je v B3 datum a v B4 kód. Napiš vzorec do B6, který vrátí datum splatnosti, a když kód neexistuje, použije 14 dní. Použij české názvy funkcí a středníky.“ Výsledek porovnejte s úkolem 4.</p>
+</div>
+
+<h2>Lekce 3: AI na nabídky, upomínky a odpovědi</h2>
+<div class="box">
+<p><b>Co si odnesete:</b> pět hotových promptů, které vložíte do ChatGPT nebo Clauda, doplníte hranaté závorky a dostanete text, který po kontrole odešlete. A kontrolní seznam, aby AI nenapsala nic, co neplatí.</p>
+<h3 style="margin-top:12px">Pravidlo na začátek</h3>
+<p>Do AI nevkládejte rodná čísla, čísla účtů klientů, hesla ani celé smlouvy. Jméno firmy a obsah zakázky stačí. Za každý odeslaný text odpovídáte vy, ne AI.</p>
+<h3 style="margin-top:12px">Prompt 1: cenová nabídka</h3>
+<p><code>Jsi [obor, např. truhlář] v [město]. Napiš cenovou nabídku pro [typ zákazníka] na [zakázka]. Položky a ceny: [seznam]. Termín: [termín]. Platnost nabídky 14 dní. Tón: věcný, přátelský, vykání. Délka max. 150 slov. Na konec jednu větu, co má zákazník udělat, když souhlasí. Nevymýšlej žádné ceny ani slevy, které nejsou v zadání.</code></p>
+<h3 style="margin-top:12px">Prompt 2: první upomínka</h3>
+<p><code>Napiš krátký e-mail odběrateli [firma], že faktura [číslo] na [částka] Kč byla splatná [datum] a zatím jsme platbu neviděli. Tón: zdvořilý, bez výčitek, předpokládej, že jde o přehlédnutí. Přidej větu, že pokud už zaplatili, ať e-mail ignorují. Max. 80 slov.</code></p>
+<h3 style="margin-top:12px">Prompt 3: druhá upomínka</h3>
+<p><code>Napiš druhou upomínku k faktuře [číslo] na [částka] Kč, splatné [datum], první upomínka odešla [datum]. Tón: pevný, ale slušný. Uveď nový termín úhrady [datum] a že po něm budeme postupovat podle smlouvy. Nevyhrožuj ničím, co není ve smlouvě. Max. 100 slov.</code></p>
+<h3 style="margin-top:12px">Prompt 4: odpověď na reklamaci</h3>
+<p><code>Zákazník píše: „[vložte text bez osobních údajů]“. Jsme [obor]. Napiš odpověď: poděkuj za zprávu, shrň jednou větou, co se stalo, navrhni řešení [naše řešení] a termín. Nepřiznávej vinu tam, kde ji nevíme, a neslibuj nic navíc. Max. 120 slov.</code></p>
+<h3 style="margin-top:12px">Prompt 5: odpověď na poptávku, která nám nesedí</h3>
+<p><code>Přišla poptávka na [zakázka], kterou neděláme nebo nestihneme do [termín]. Napiš zdvořilé odmítnutí, nabídni [alternativa: jiný termín / doporučení]. Max. 70 slov.</code></p>
+<h3 style="margin-top:12px">Kontrolní seznam před odesláním</h3>
+<ol><li>Sedí všechna čísla, data a částky s fakturou nebo nabídkou?</li><li>Nepřidala AI slevu, záruku nebo termín, který jste nezadali?</li><li>Je oslovení a podpis správně (vykání, jméno, firma)?</li><li>Nezní text jako reklama? Přečtěte ho nahlas.</li><li>Neobsahuje osobní údaje, které tam nepatří?</li></ol>
+<h3 style="margin-top:12px">Cvičení</h3>
+<p>Vezměte fakturu 2027-012 z lekce 2 a nechte AI napsat první upomínku k datu 1. 2. 2027. Pak v textu najděte a opravte aspoň jednu věc podle kontrolního seznamu. Typicky AI doplní „rádi vám poskytneme slevu“ nebo změní datum splatnosti.</p>
+</div>
+
+<h2>Ověření trhu a páka</h2>
+<div class="box"><p>Obecné základy podnikání nabízí iDoklad zdarma jako 8hodinový videokurz pro začínající (<a href="https://www.idoklad.cz/blog/zaklady-podnikani-za-8-hodin-online-kurz-podnikani-od-odborniku-z-praxe">iDoklad: Základy podnikání za 8 hodin</a>) a obecné kurzy Excelu jdou na Slevomatu za 499 Kč. Kurz za 790 Kč proto musí prodávat hotové soubory, ne výklad: prodejní stránka staví na tom, co si OSVČ odnese (evidence, faktura, upomínky, kalkulace), a nabízí firemní licenci pro účetní kanceláře, které ji mohou dát klientům. Parametry modelu beze změny.</p></div>
+</div></body></html>

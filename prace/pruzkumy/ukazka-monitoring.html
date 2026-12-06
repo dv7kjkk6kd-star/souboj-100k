@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring konkurence · ukázka · prosinec 2026</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1;--up:#b3261e;--down:#1b7a46}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0;--up:#ff8a80;--down:#6fd39b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:30px 0 10px}
+.mu{color:var(--mu)}.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.kpi div{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:26px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}td.n{text-align:right;white-space:nowrap}.up{color:var(--up)}.down{color:var(--down)}
+.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}.note{background:#fff3c4;color:#5a4500;padding:8px 12px;border-radius:8px;font-size:14px}
+</style></head><body><div class="w">
+<p class="note">Ukázka služby. Klient i konkurenti jsou smyšlení, čísla jsou ilustrační. Skutečný monitoring sleduje veřejné ceníky, nabídky a profily konkurentů klienta.</p>
+<p class="mu">Měsíční monitoring konkurence · klient: kavárna v krajském městě · období 1.–30. 11. 2026</p>
+<h1>Co se u konkurence změnilo v listopadu</h1>
+<div class="kpi">
+<div><span class="mu">Sledovaní konkurenti</span><b>10</b></div>
+<div><span class="mu">Zdražili</span><b>3</b></div>
+<div><span class="mu">Nová nabídka</span><b>4</b></div>
+<div><span class="mu">Průměrné cappuccino</span><b>74 Kč</b><span class="up">+3 Kč za měsíc</span></div>
+</div>
+
+<h2>Tři věci, na které reagovat</h2>
+<div class="box"><ol>
+<li><b>Dva konkurenti v centru zdražili cappuccino na 79 Kč.</b> Vaše cena 69 Kč je teď nejnižší v centru. Prostor zvednout cenu o 5 Kč bez ztráty pozice.</li>
+<li><b>Konkurent C spustil snídaně o víkendu do 12:00.</b> Snídaně jsou nejrychleji rostoucí část nabídky kaváren ve městě (3 z 10 je zavedly od září).</li>
+<li><b>Konkurent F má nově rozvoz přes platformu.</b> Zatím jen káva a dorty; sledovat hodnocení v prosinci.</li></ol></div>
+
+<h2>Ceny vybraných položek</h2>
+<div class="scroll"><table><thead><tr><th>Konkurent</th><th>Typ</th><th class="n">Espresso</th><th class="n">Cappuccino</th><th class="n">Dort</th><th>Změna za měsíc</th></tr></thead><tbody>
+<tr><td>Vaše kavárna</td><td>centrum</td><td class="n">52 Kč</td><td class="n">69 Kč</td><td class="n">95 Kč</td><td>beze změny</td></tr>
+<tr><td>Konkurent A</td><td>centrum, výběrová káva</td><td class="n">59 Kč</td><td class="n">79 Kč</td><td class="n">110 Kč</td><td class="up">cappuccino +6 Kč</td></tr>
+<tr><td>Konkurent B</td><td>centrum, řetězec</td><td class="n">55 Kč</td><td class="n">79 Kč</td><td class="n">99 Kč</td><td class="up">cappuccino +4 Kč</td></tr>
+<tr><td>Konkurent C</td><td>sídliště</td><td class="n">49 Kč</td><td class="n">65 Kč</td><td class="n">85 Kč</td><td>nové víkendové snídaně</td></tr>
+<tr><td>Konkurent D</td><td>u nádraží</td><td class="n">45 Kč</td><td class="n">62 Kč</td><td class="n">79 Kč</td><td class="down">akce 2 kávy za 99 Kč</td></tr>
+<tr><td>Konkurent F</td><td>centrum, cukrárna</td><td class="n">50 Kč</td><td class="n">72 Kč</td><td class="n">89 Kč</td><td>nový rozvoz</td></tr>
+</tbody></table></div>
+<p class="mu" style="font-size:14px">V plné verzi všech 10 konkurentů, 12 položek a odkazy na zdroj každé ceny (ceník na webu, profil na mapách, menu na sociálních sítích) s datem kontroly.</p>
+
+<h2>Hodnocení na mapách</h2>
+<div class="scroll"><table><thead><tr><th>Konkurent</th><th class="n">Průměr</th><th class="n">Nová hodnocení</th><th>Co zákazníci chválí / kritizují</th></tr></thead><tbody>
+<tr><td>Vaše kavárna</td><td class="n">4,6</td><td class="n">+7</td><td>obsluha, dorty / málo míst o víkendu</td></tr>
+<tr><td>Konkurent A</td><td class="n">4,8</td><td class="n">+12</td><td>káva, prostředí / ceny</td></tr>
+<tr><td>Konkurent C</td><td class="n">4,4</td><td class="n">+9</td><td>snídaně / čekání</td></tr>
+</tbody></table></div>
+
+<h2>Doporučení na prosinec</h2>
+<div class="box"><ul><li>Zvednout cappuccino na 74 Kč (stále pod centrem).</li><li>Otestovat sobotní snídaně 2 víkendy, měřit tržbu do 12:00.</li><li>Odpovědět na 3 nová kritická hodnocení do týdne.</li></ul></div>
+<p class="mu" style="font-size:14px">Monitoring 79 USD / 1 490 Kč měsíčně · report vždy do 5. dne měsíce · Průzkumy trhu</p>
+</div></body></html>

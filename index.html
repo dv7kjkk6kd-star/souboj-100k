@@ -203,11 +203,11 @@ const DATA = {
     "deadline": "2027-06-30",
     "target": 100000,
     "maxContestants": 15,
-    "week": 0,
-    "updated": "25. 11. 2026",
-    "nextA": "neděle 29. 11. 2026 večer",
+    "week": 2,
+    "updated": "6. 12. 2026",
+    "nextA": "neděle 13. 12. 2026 večer",
     "nextB": "středa 2. 12. 2026 večer",
-    "status": "Běh B odevzdal práci za všech 7 jezdců skupiny B a přidal #14 UGC videa do skupiny A. V realistickém scénáři vede Webová dílna s 100 000 Kč 9. 6. 2027, ze skupiny B je nejvýš TikTok pro komunitu na 6. místě."
+    "status": "Běh A (týden 01) odevzdal práci za všech 7 jezdců skupiny A; Webová dílna má hotový seznam 20 firem a ukázku Plus, AI workshopy dokončily výrobu. V realistickém scénáři vedou AI workshopy s 100 000 Kč 28. 5. 2027, Webová dílna je druhá o den později (29. 5. 2027)."
   },
   "scenarios": {
     "pes": {
@@ -236,15 +236,15 @@ const DATA = {
       "tag": "Weby pro malé firmy. Ukázkový web na míru dřív, než firmu vůbec oslovíš.",
       "plan": {
         "zakaznik": "Živnostníci a malé provozovny bez webu nebo se zastaralým webem: autoservisy, řemeslníci, kadeřnictví, kosmetika.",
-        "nabidka": "Jednostránkový web s online rezervací a mapou za 11 900 Kč. Správa a hosting 390 Kč měsíčně. Ukázka na míru zdarma předem.",
+        "nabidka": "Dva balíčky: Start (web s rezervací nebo poptávkou a mapou) za 11 900 Kč a Plus (k tomu profil firmy na mapách, fotky a texty pro místní vyhledávání) za 16 900 Kč. Správa a hosting 390 Kč měsíčně, Správa Plus s péčí o profil na mapách 830 Kč měsíčně. Ukázka na míru zdarma předem.",
         "kanal": "Osobní e-mail s odkazem na hotovou ukázku webu té konkrétní firmy, 40 týdně, jeden obor v jednom městě.",
         "prvni": "Ukázky pro 20 firem v jednom městě, připomenutí po 4 dnech. První zakázka do 3 týdnů od spuštění.",
-        "ekonomika": "11 900 Kč za zakázku bez přímých nákladů. Správa 390 Kč měsíčně je opakovaný příjem; hosting a doména se platí z ní."
+        "ekonomika": "Průměrná zakázka 13 400 Kč (70 % Start, 30 % Plus) bez přímých nákladů. Správa v průměru 500 Kč měsíčně (čtvrtina klientů ve Správě Plus za 830 Kč) je opakovaný příjem; hosting a doména se platí z ní."
       },
       "levers": [
-        "Vyšší balíček: web, profil firmy na mapách a rezervace za 16 900 Kč",
-        "Jeden obor a jedno město: ukázky jdou použít znovu a doporučení se šíří",
-        "Sleva na správu za každého doporučeného klienta"
+        "Správa Plus za 830 Kč měsíčně s péčí o profil na mapách: průměrná správa 390 → 500 Kč",
+        "Balíček Plus za 16 900 Kč zvedá průměrnou zakázku na 13 400 Kč",
+        "Jeden obor a jedno město: ukázky jdou použít znovu a doporučení se šíří"
       ],
       "claude": [
         "Najde firmy bez webu nebo se zastaralým webem",
@@ -261,31 +261,31 @@ const DATA = {
       "autonomy": 70,
       "build": {
         "weeks": 2,
-        "progress": 30
+        "progress": 80
       },
       "setup": 1,
       "sale": {
         "unit": "zakázka",
-        "price": 11900,
+        "price": 13400,
         "fee": 0,
         "fix": 0,
         "peak": 0.35,
         "ramp": 6
       },
       "rec": {
-        "price": 390,
+        "price": 500,
         "attach": 0.8,
         "churn": 0.03,
         "label": "správa a hosting / měs."
       },
       "costWeek": 80,
-      "why": "Na Firmy.cz se jednoduché weby nabízejí od 4 000 Kč a firemní weby na míru od 10 000 Kč, takže 11 900 Kč je střed trhu. Model počítá se 40 e-maily týdně a 4 % odpovědí (průměr trhu je 3,4 %, cílené kampaně 5–10 %). Každá pátá odpověď objedná, což dává 0,35 zakázky týdně po náběhu.",
+      "why": "Na Firmy.cz se jednoduché weby nabízejí od 4 000 Kč a weby na míru od 10 000 Kč, v referencích na Nejřemeslníci.cz jsou zakázky za 14 990 a 36 000 Kč. Start za 11 900 Kč a Plus za 16 900 Kč jsou uvnitř trhu, průměr počítá se třetinou zakázek v Plus. Model počítá se 40 e-maily týdně a 4 % odpovědí (průměr trhu je 3,4 %, cílené kampaně 5–10 %). Každá pátá odpověď objedná, což dává 0,35 zakázky týdně po náběhu. Péči o profil na mapách a místní vyhledávání platí mikrofirmy 100–500 USD měsíčně; Správa Plus za 830 Kč je pod spodní hranicí, model počítá se čtvrtinou klientů v ní.",
       "risks": [
         "Bez hovoru s člověkem se web neprodá, tvůj čas je tu nejvyšší",
         "Studené e-maily musí být osobní, jinak padají do spamu",
         "Soustavný příjem 100 000 Kč znamená živnostenský list"
       ],
-      "next": "Najít 20 firem bez webu ve vybraném městě, postavit 2 ukázky na míru (řemeslník, kadeřnictví), napsat ceník a první sadu e-mailů.",
+      "next": "Ukázkový web pro čtvrtý obor (kosmetika a nehtová studia), šablona měsíčního přehledu Správy Plus pro klienta (hledání, volání, navigace) a postup spuštění webu u klienta (doména, profil na mapách, předání) jako kontrolní seznam.",
       "sources": [
         {
           "t": "Firmy.cz: ceny tvorby webů",
@@ -302,12 +302,30 @@ const DATA = {
         {
           "t": "Tvoje ukázka: Autoservis U Lípy",
           "u": "https://claude.ai/artifact/GTyp7vkfr8XCSLirkKSCfu"
+        },
+        {
+          "t": "Nejřemeslníci.cz: reference webů (14 990 a 36 000 Kč)",
+          "u": "https://www.nejremeslnici.cz/reference/578857-webove-stranky"
+        },
+        {
+          "t": "Beancount: rozpočty na místní SEO a profil na mapách 2026",
+          "u": "https://beancount.io/sk/blog/2026/07/26/local-seo-google-business-profile-budget-benchmarks-by-industry-guide"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Výchozí stav: hotová ukázka Autoservis U Lípy s rezervací, SMS a chatem a návod Weby pro malé podniky. Chybí ceník, další ukázky a šablona oslovení."
+        },
+        {
+          "w": 0,
+          "text": "Dva funkční ukázkové weby (truhlářství s poptávkou, kadeřnictví s online rezervací), ceník Start 11 900 / Plus 16 900 Kč a tři e-maily (neodeslané). Seznam 20 konkrétních firem chybí, katalog se nepodařilo načíst, proto výroba zůstává na 30 %.",
+          "file": "prace/weby/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Seznam 20 firem v Pardubicích bez vlastního webu (8 kadeřnictví a barbershopů, 7 řemeslníků, 5 autoservisů; ověřeno hodnocením na mapách a vyhledáním názvu), nová ukázka Autoservis U Lípy v balíčku Plus s objednávkou na čas a veřejný ceník se Správou Plus 830 Kč.",
+          "file": "prace/weby/tyden-01.html"
         }
       ],
       "real": {}
@@ -324,12 +342,12 @@ const DATA = {
         "nabidka": "Tři balíčky: CV na konkrétní inzerát 990 Kč, CV a motivační dopis 1 490 Kč, k tomu příprava na pohovor 2 490 Kč.",
         "kanal": "Vlastní stránka s ukázkou CV před a po, profil na Fiverru, studentské skupiny.",
         "prvni": "Prvních 5 zakázek se slevou výměnou za hodnocení. Hodnocení pak táhne další objednávky.",
-        "ekonomika": "Průměrná objednávka 1 490 Kč. Poplatky 0–20 % podle kanálu, v průměru 8 %."
+        "ekonomika": "Průměrná objednávka 1 790 Kč (víc balíčků s pohovorem a doplněk v cizím jazyce +690 Kč). Poplatky 0–20 % podle kanálu, v průměru 8 %."
       },
       "levers": [
-        "Balíček s přípravou na pohovor zvedá průměrnou objednávku",
-        "Sezóna: nábory na stáže v bankách na podzim, nástupy v lednu",
-        "CV v němčině je vzácnější a dá se prodat dráž"
+        "Profil na Fiverru v USD (45 / 75 / 120 USD): trh platí za CV pro začínající 100–250 USD",
+        "Doplněk v němčině nebo angličtině a balíček s pohovorem zvedají průměr na 1 790 Kč",
+        "Sezóna: lednové nástupy a jarní nábory absolventů"
       ],
       "claude": [
         "Přepíše CV na konkrétní inzerát",
@@ -346,12 +364,12 @@ const DATA = {
       "autonomy": 55,
       "build": {
         "weeks": 1,
-        "progress": 20
+        "progress": 100
       },
       "setup": 1,
       "sale": {
         "unit": "objednávka",
-        "price": 1490,
+        "price": 1790,
         "fee": 0.08,
         "fix": 0,
         "peak": 2,
@@ -359,13 +377,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Kariérní poradci si účtují zhruba 1 000–3 000 Kč za hodinu a CV od odborníka vyjde na jednotky tisíc. 1 490 Kč je pod trhem. Model počítá se dvěma objednávkami týdně po náběhu 10 týdnů, protože nový profil bez hodnocení se prosazuje pomalu.",
+      "why": "V zahraničí stojí CV pro začínající 120–350 USD a přepis s LinkedInem kolem 475 USD, v Česku CV od odborníka vyjde na jednotky tisíc. Balíčky 990 / 1 490 / 2 490 Kč jsou pod trhem; průměr 1 790 Kč počítá s doplňkem v cizím jazyce u části objednávek. Model počítá se dvěma objednávkami týdně po náběhu 10 týdnů, protože nový profil bez hodnocení se prosazuje pomalu.",
       "risks": [
         "Nový profil bez hodnocení se obtížně prosazuje",
         "Každou objednávku musí někdo převzít a předat",
         "Kvalitu rozhoduje znalost oboru klienta"
       ],
-      "next": "Ceník ve 3 balíčcích, vstupní dotazník a ukázka CV před a po.",
+      "next": "Stránka pro jarní nábory absolventů 2027 (10 typů programů s termíny přihlášek a zdroji), doplněk LinkedIn profil za 490 Kč s ukázkou před a po a 3 krátké příspěvky pro studentské skupiny (neodesílat).",
       "sources": [
         {
           "t": "Welcome to the Jungle: kolik stojí CV od odborníka",
@@ -374,12 +392,30 @@ const DATA = {
         {
           "t": "Tvoje podklady: Příprava na HireVue",
           "u": "https://claude.ai/artifact/FznasARYUDGZCi9oS6vUQU"
+        },
+        {
+          "t": "MyCVcreator: ceny profesionálního CV",
+          "u": "https://www.mycvcreator.com/blog/cost-to-hire-professional-cv-writer"
+        },
+        {
+          "t": "Fiverr: kolik stojí psaní CV",
+          "u": "https://block.fiverr.com/resources/guides/writing-and-copywriting/resume-service-cost"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Výchozí stav: hotové podklady k HireVue pro J.P. Morgan a BlackRock, postup přípravy CV. Chybí ceník a vstupní formulář."
+        },
+        {
+          "w": 0,
+          "text": "Ceník 990 / 1 490 / 2 490 Kč s doplňky, vstupní dotazník o 10 otázkách a ukázka CV před a po na pozici junior analytika. Výroba hotová.",
+          "file": "prace/cv/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Anglický profil služby na Fiverr (45 / 75 / 120 USD, doplňky, otázky pro kupujícího), ukázkové CV v němčině (Lebenslauf) a šablona motivačního dopisu na inzerát s vyplněným příkladem.",
+          "file": "prace/cv/tyden-01.html"
         }
       ],
       "real": {}
@@ -393,15 +429,15 @@ const DATA = {
       "tag": "Lokalizace českých e-shopů do němčiny, slovenštiny a angličtiny: popisky, kategorie, SEO.",
       "plan": {
         "zakaznik": "Malé a střední české e-shopy, které prodávají nebo chtějí prodávat do Německa, Rakouska a na Slovensko.",
-        "nabidka": "Lokalizace 100 produktů (popisky, kategorie, SEO klíčová slova) za 6 900 Kč, korektura rodilým mluvčím v ceně.",
+        "nabidka": "Lokalizace 100 produktů (název, popis, meta popis, klíčová slova, kategorie) za 8 900 Kč, korektura rodilým mluvčím v ceně, 3 produkty ukázkou zdarma. Měsíční paušál za nové produkty 1 490 Kč.",
         "kanal": "Příchozí poptávky: poptávkové portály a freelance tržiště. Nepoužívá studené e-maily, aby se nepřekrýval s Webovou dílnou.",
         "prvni": "Profil s ukázkovou lokalizací 10 produktů a garancí opravy zdarma.",
-        "ekonomika": "6 900 Kč, z toho asi 15 % na korekturu, zbývá asi 5 900 Kč."
+        "ekonomika": "8 900 Kč, z toho asi 15 % na korekturu, zbývá asi 7 565 Kč."
       },
       "levers": [
-        "Měsíční paušál za lokalizaci nových produktů",
-        "Přidat slovenštinu a polštinu",
-        "Spolupráce s agenturami, které e-shopy staví"
+        "Měsíční paušál 1 490 Kč za nové produkty: nabízet každému klientovi po dodání Start DE",
+        "Profil na freelance tržišti v USD (390 USD za 100 produktů): obecný překlad stojí 0,05–0,15 USD za slovo",
+        "Přidat slovenštinu a polštinu"
       ],
       "claude": [
         "Najde poptávky po lokalizaci",
@@ -418,12 +454,12 @@ const DATA = {
       "autonomy": 65,
       "build": {
         "weeks": 1,
-        "progress": 0
+        "progress": 100
       },
       "setup": 1,
       "sale": {
         "unit": "balíček",
-        "price": 6900,
+        "price": 8900,
         "fee": 0.15,
         "fix": 0,
         "peak": 0.5,
@@ -431,13 +467,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Běžné překlady mezi slovenštinou a němčinou stojí 20–30 eur za normostranu. 100 popisků je asi 30 normostran, tedy přes 10 000 Kč, takže 6 900 Kč je pod trhem. V Česku je kolem 50 000 e-shopů a objednávek z Německa a Rakouska přibývá. Model počítá s půl zakázky týdně po náběhu.",
+      "why": "Překladatel bere za běžný překlad z češtiny do angličtiny 800 Kč za normostranu a 400 Kč za korekturu, mezi slovenštinou a němčinou se platí 20–30 eur. 100 popisků je asi 30 normostran, tedy u překladatele kolem 24 000 Kč, takže 8 900 Kč je stále hluboko pod trhem. V Česku je kolem 50 000 e-shopů a objednávek z Německa a Rakouska přibývá. Model počítá s půl zakázky týdně po náběhu. Lidský překlad stojí podle Translayte 0,05–0,15 USD za slovo, lokalizace webu 0,10–0,50 USD; 100 popisků je asi 10 000 slov, tedy 500–1 500 USD, proti 390 USD (8 900 Kč).",
       "risks": [
         "Za chybu v překladu ručí dodavatel",
         "E-shopy často chtějí rodilého mluvčího",
         "Příchozí poptávky jsou zpočátku řídké"
       ],
-      "next": "Ukázková lokalizace 10 produktů jednoho veřejného e-shopu, popis služby a ceník.",
+      "next": "Ukázková lokalizace 5 produktů do slovenštiny a polštiny s ceníkem SK/PL a nabídka spolupráce pro agentury, které e-shopy stavějí (10 typů agentur, text nabídky a provize za doporučení; neodesílat).",
       "sources": [
         {
           "t": "TASR: ceny překladů za normostranu",
@@ -450,12 +486,30 @@ const DATA = {
         {
           "t": "BusinessInfo: export e-shopů do DE a AT",
           "u": "https://www.businessinfo.cz/clanky/export-ceskych-e-shopu-roste-rekordne-pribyva-objednavek-z-nemecka-a-rakouska/"
+        },
+        {
+          "t": "Ceník překladatele: 800 Kč za normostranu",
+          "u": "https://www.expats.cz/directory/listing/martin-lauer-translator-interpreter/download-attachment/price-list-wpdhn.pdf"
+        },
+        {
+          "t": "Translayte: ceny překladů 2026",
+          "u": "https://translayte.com/de/blog/wie-viel-kostet-ein-ubersetzer-im-jahr-2024"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Lokalizace 10 produktů smyšleného e-shopu do němčiny s klíčovými slovy a meta popisy, popis služby a ceník (Start DE 8 900 Kč). Výroba hotová.",
+          "file": "prace/preklady/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Podmínky měsíčního paušálu (1 490 / 2 990 Kč) s ukázkovou smlouvou, texty profilu pro český poptávkový portál a pro freelance tržiště a německá klíčová slova pro 3 kategorie s ukázkovým textem kategorie.",
+          "file": "prace/preklady/tyden-01.html"
         }
       ],
       "real": {}
@@ -475,9 +529,9 @@ const DATA = {
         "ekonomika": "790 Kč minus poplatky Gumroadu, zbývá asi 670 Kč."
       },
       "levers": [
-        "Firemní licence pro celý tým",
-        "Balíček se Šablonami pro OSVČ",
-        "Prodej přes slevové portály ve velkém objemu"
+        "Úzký kurz s hotovými soubory pro OSVČ: obecné základy dává iDoklad zdarma, obecné kurzy Excelu jdou za 499 Kč",
+        "Licence pro účetní kanceláře za 4 900 Kč, prodávat spolu s AI workshopy",
+        "Bezplatná lekce 1 za e-mail jako vstup do prodeje"
       ],
       "claude": [
         "Napíše osnovu a 8 lekcí",
@@ -494,7 +548,7 @@ const DATA = {
       "autonomy": 85,
       "build": {
         "weeks": 4,
-        "progress": 0
+        "progress": 50
       },
       "setup": 1,
       "sale": {
@@ -507,13 +561,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Obecné online kurzy Excelu se v Česku prodávají levně, například videokurz za 499 Kč nebo akce na Slevomatu. Prezenční kurzy stojí až 9 900 Kč. Úzký kurz pro OSVČ za 790 Kč je mezi nimi. Gumroad si bere 10 % + 0,50 USD, platba kartou dalších 2,9 % + 0,30 USD. Model počítá se 3 prodeji týdně po náběhu.",
+      "why": "Obecné online kurzy Excelu se v Česku prodávají levně, například videokurz za 499 Kč nebo akce na Slevomatu. Prezenční kurzy stojí až 9 900 Kč. Úzký kurz pro OSVČ za 790 Kč je mezi nimi. Gumroad si bere 10 % + 0,50 USD, platba kartou dalších 2,9 % + 0,30 USD. Model počítá se 3 prodeji týdně po náběhu. Obecné kurzy Excelu na Slevomatu stojí 499 Kč místo 1 490 Kč a mají přes 400 hodnocení, proto kurz musí stát na souborech, které OSVČ rovnou použije.",
       "risks": [
         "Nemáš publikum, prodej stojí na sdílení a vyhledávání",
         "Levných kurzů Excelu je hodně",
         "Delší výroba než u ostatních produktů"
       ],
-      "next": "Osnova 8 lekcí a lekce 1 s cvičným souborem (evidence příjmů OSVČ).",
+      "next": "Lekce 4 (kdo mi dluží: přehled pohledávek a seznam k upomínce) a lekce 5 (výdaje a skutečný zisk proti paušálním výdajům) s cvičnými soubory a řešením ověřeným přepočtem.",
       "sources": [
         {
           "t": "Jenprace.cz: videokurz za 499 Kč",
@@ -526,12 +580,30 @@ const DATA = {
         {
           "t": "Gumroad poplatky 2026",
           "u": "https://swell.is/content/gumroad-pricing"
+        },
+        {
+          "t": "Slevomat: kurzy Excelu za 499 Kč",
+          "u": "https://www.slevomat.cz/podnik/116942-easy-excel"
+        },
+        {
+          "t": "iDoklad: Základy podnikání za 8 hodin (zdarma)",
+          "u": "https://www.idoklad.cz/blog/zaklady-podnikani-za-8-hodin-online-kurz-podnikani-od-odborniku-z-praxe"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Osnova 8 lekcí, celý text lekce 1 (evidence příjmů s hlídáním limitu paušálu) s řešením vzorců a cvičná data v CSV; vzorce přepočtené a ověřené v Excelu.",
+          "file": "prace/kurz/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Lekce 2 (faktura, která se vyplní sama; vzorce ověřené přepočtem: 2027-012, splatnost 22. 1. 2027, 6 200 Kč) s cvičným souborem, lekce 3 (5 promptů na nabídky a upomínky, kontrolní seznam) a prodejní stránka s lekcí 1 zdarma a licencí pro kanceláře.",
+          "file": "prace/kurz/tyden-01.html"
         }
       ],
       "real": {}
@@ -545,15 +617,15 @@ const DATA = {
       "tag": "Průzkumy trhu a konkurence na zakázku pro malé firmy a startupy, česky i anglicky.",
       "plan": {
         "zakaznik": "Malé firmy, startupy a studenti podnikání, kteří potřebují rychlý přehled trhu, konkurence nebo cen.",
-        "nabidka": "Report na 10–15 stran se zdroji: velikost trhu, 10 konkurentů, ceny a doporučení. 2 900 Kč, dodání do 3 dnů.",
+        "nabidka": "Tři úrovně: Basic 59 USD / 1 490 Kč, Standard 129 USD / 2 900 Kč (10–15 stran, 10 konkurentů, ceny, doporučení), Premium 249 USD / 5 900 Kč. Měsíční monitoring konkurence 79 USD. Dodání do 3 dnů.",
         "kanal": "Fiverr a Upwork (globální poptávka), české poptávkové portály.",
         "prvni": "Dvě ukázkové analýzy ve veřejném portfoliu a nižší cena pro první 3 klienty.",
         "ekonomika": "2 900 Kč minus 20 % provize tržiště, zbývá asi 2 320 Kč."
       },
       "levers": [
-        "Měsíční monitoring konkurence jako předplatné",
-        "Specializace na jeden obor (e-commerce, gastro)",
-        "Hotové reporty o českých trzích jako produkt"
+        "Měsíční monitoring konkurence za 79 USD: nabídnout na konci každého reportu Standard a Premium",
+        "Úroveň Premium 249 USD s průzkumem poptávky zvedá průměr",
+        "Specializace na gastro, autoservisy a e-commerce, kde už jsou ukázky"
       ],
       "claude": [
         "Najde data o trhu, konkurenci a cenách",
@@ -570,7 +642,7 @@ const DATA = {
       "autonomy": 75,
       "build": {
         "weeks": 1,
-        "progress": 0
+        "progress": 100
       },
       "setup": 1,
       "sale": {
@@ -583,13 +655,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Průměrná zakázka v kategorii obchodního poradenství na Fiverru je kolem 87 USD a nejlepší prodejci začínají na 75–250 USD. Fiverr si od prodejce bere 20 %. Model počítá s 1,5 reportu týdně po třech měsících náběhu.",
+      "why": "Na Fiverru stojí základní balíčky průzkumu trhu 43–100 USD, střední 100–200 USD a rozsáhlé 200–400 USD. Standard za 129 USD (asi 2 900 Kč) je uprostřed středního pásma. Fiverr si od prodejce bere 20 %. Model počítá s 1,5 reportu týdně po třech měsících náběhu.",
       "risks": [
         "Nový profil na tržišti zpočátku nedostává zakázky",
         "Chyba v datech poškodí hodnocení",
         "Tržiště berou vysokou provizi"
       ],
-      "next": "Dvě ukázkové analýzy (český trh autoservisů a e-shopů s kosmetikou), popis služby a ceník.",
+      "next": "Ukázka reportu Premium: průzkum poptávky po jedné službě (vyhledávání, recenze, 3 scénáře vstupu), dotazník zadání pro klienta a česká verze nabídky monitoringu pro malé firmy.",
       "sources": [
         {
           "t": "GrabOn: průměrné ceny zakázek na Fiverru",
@@ -598,12 +670,30 @@ const DATA = {
         {
           "t": "Unil.ink: ceny zakázek na Fiverru 2026",
           "u": "https://unil.ink/ua/blog/best-fiverr-gigs-2026"
+        },
+        {
+          "t": "Fiverr: ceny průzkumníků trhu",
+          "u": "https://fiverr.com/resources/guides/costs/market-researcher"
+        },
+        {
+          "t": "Dotykačka: gastru klesají výdělky třetí rok",
+          "u": "https://dotykacka.cz/wp-content/uploads/2026/01/2026_01_22_Gastru_klesaji_vydelky_treti_rok_po_sobe.pdf"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Nový jezdec místo Playbooku do bank, který se překrýval s CV na klíč. Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Dva ukázkové reporty se zdroji (autoservisy: 7,0 mld. €, 30 190 firem, auta průměrně 16 let; kosmetika online: 1 607 mil. USD, růst 10–15 %), popis služby a ceník ve třech úrovních. Výroba hotová.",
+          "file": "prace/pruzkumy/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Texty nabídky na Fiverr ve třech balíčcích a profil na Upwork s ukázkovým návrhem, ukázková stránka měsíčního monitoringu konkurence a třetí report: kavárny a restaurace v Česku (tržby +2 %, kavárny +10 %, kluby −7 %, rozvoz má čtvrtina restaurací).",
+          "file": "prace/pruzkumy/tyden-01.html"
         }
       ],
       "real": {}
@@ -1041,15 +1131,15 @@ const DATA = {
       "tag": "Živé workshopy, jak používat AI v práci: pro malé firmy, týmy a jednotlivce, online i osobně.",
       "plan": {
         "zakaznik": "Malé firmy a týmy, které mají ChatGPT nebo Clauda, ale neumí je pořádně využít. Druhá skupina: jednotlivci na otevřených online workshopech.",
-        "nabidka": "Firemní workshop na míru (3 hodiny, až 12 lidí, knihovna promptů pro jejich obor) za 7 900 Kč. Otevřený online workshop za 690 Kč za osobu.",
+        "nabidka": "Firemní workshop na míru (3 hodiny, až 12 lidí, knihovna promptů pro obor, pravidla používání AI a záznam o školení AI gramotnosti do firemní dokumentace) za 9 900 Kč. Otevřený online workshop za 690 Kč za osobu.",
         "kanal": "Oslovení firem v oborech, kde AI šetří nejvíc času (účetní, realitky, e-shopy), LinkedIn a bezplatný 30minutový webinář jako vstup.",
         "prvni": "Dva workshopy za zaváděcí cenu výměnou za referenci, pak plná cena.",
-        "ekonomika": "7 900 Kč za workshop bez přímých nákladů. Konkurence za podobný workshop chce 4 900–6 800 Kč za osobu."
+        "ekonomika": "9 900 Kč za workshop bez přímých nákladů. Konkurence za podobný workshop chce 4 900–6 800 Kč za osobu."
       },
       "levers": [
-        "Prodávat celé týmy, ne jednotlivce: jedna zakázka stojí jako 10 vstupenek",
-        "Nahrávka workshopu se dá prodávat jako Kurz Excel + AI",
-        "Povinné školení AI gramotnosti podle AI Actu jako důvod k nákupu"
+        "Prodávat doložitelné opatření k AI gramotnosti (záznam a pravidla), ne strach z pokut: omnibus povinnost zmírňuje, neruší",
+        "Prodávat celé týmy, ne jednotlivce: jedna zakázka stojí jako 14 vstupenek",
+        "Licence kurzu Excel + AI jako navazující nabídka"
       ],
       "claude": [
         "Napíše osnovu, prezentaci a cvičení",
@@ -1066,12 +1156,12 @@ const DATA = {
       "autonomy": 50,
       "build": {
         "weeks": 2,
-        "progress": 0
+        "progress": 100
       },
       "setup": 1,
       "sale": {
         "unit": "workshop",
-        "price": 7900,
+        "price": 9900,
         "fee": 0,
         "fix": 0,
         "peak": 0.5,
@@ -1079,13 +1169,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Hospodářská komora prodává workshop AI v marketingu za 6 800 Kč bez DPH za osobu, VŠE půldenní workshop za 4 900 Kč a Gopas jednodenní kurz pro manažery za 8 900 Kč. Firemní workshop pro celý tým za 7 900 Kč je proti tomu levný. Model počítá s jedním workshopem za dva týdny po náběhu.",
+      "why": "Povinnost AI gramotnosti platí od 2. 2. 2025 pro každou firmu, která AI používá, a od 2. 8. 2026 ji kontrolují národní úřady; Evropská komise doporučuje vést záznam o školeních. Hospodářská komora prodává workshop AI v marketingu za 6 800 Kč za osobu, VŠE za 4 900 Kč, Gopas za 8 900 Kč. Firemní workshop pro celý tým za 9 900 Kč je proti tomu levný. Model počítá s jedním workshopem za dva týdny po náběhu. Kompromisní text AI omnibusu z 13. 5. 2026 povinnost zmírňuje na přijetí opatření na podporu AI gramotnosti; povinnost zůstává, proto workshop prodává doložitelné opatření.",
       "risks": [
         "Workshop musí odvést člověk naživo, tvůj čas je tu vysoký",
         "Bez referencí firmy váhají",
-        "Překrývá se s Kurzem Excel + AI; páka je prodat nahrávku jako kurz"
+        "AI omnibus povinnost AI gramotnosti zmírňuje; argument povinností slábne"
       ],
-      "next": "Osnova 3hodinového workshopu pro malé firmy, knihovna 30 promptů pro účetní kanceláře a text bezplatného webináře.",
+      "next": "Otevřený online workshop za 690 Kč na leden 2027: program, prodejní stránka a ukázka 5 promptů pro účetní zdarma (odkaz z připomínkového e-mailu).",
       "sources": [
         {
           "t": "BusinessInfo: workshop AI v marketingu, 6 800 Kč",
@@ -1098,12 +1188,30 @@ const DATA = {
         {
           "t": "Gopas: AI pro manažery, 8 900 Kč",
           "u": "https://www.gopas.cz/get-course-pdf-detail/11284346"
+        },
+        {
+          "t": "Evropská komise: AI gramotnost, otázky a odpovědi",
+          "u": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+        },
+        {
+          "t": "epravo.cz: AI omnibus a AI gramotnost",
+          "u": "https://www.epravo.cz/top/clanky/ai-omnibus-121249.html?pdf=1"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Nový jezdec podle nápadu uživatele. Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Osnova 3hodinového workshopu po minutách, knihovna 30 promptů pro účetní kanceláře a celý text 30minutového webináře. Nabídka postavená na povinnosti AI gramotnosti podle čl. 4 AI Actu.",
+          "file": "prace/aiworkshop/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Prezentace 20 snímků s poznámkami pro lektora, záznamový list o školení AI gramotnosti, vzor interních pravidel AI na 1 stranu a 3 oslovení účetních kanceláří (neodesláno). Výroba hotová.",
+          "file": "prace/aiworkshop/tyden-01.html"
         }
       ],
       "real": {}
@@ -1293,9 +1401,9 @@ const DATA = {
         "ekonomika": "2 200 Kč za video (asi 100 USD, cena začínajícího tvůrce; medián trhu 175 USD). Poplatek tržiště nebo platby počítán 5 %."
       },
       "levers": [
-        "Práva k reklamě za příplatek 30–50 % k ceně videa",
-        "Balíčky 3–5 videí na jednu značku",
-        "Opakované zakázky od značek, kterým video funguje v reklamě"
+        "Značky z DE a AT: 90 € za video je u spodní hranice německého trhu (od 83 €)",
+        "Příplatky: práva k reklamě +30 %, další háček 25 €, surový materiál +30 %",
+        "Balíček 3 videí za 5 900 Kč pro české e-shopy"
       ],
       "claude": [
         "Najde značky a kampaně, které UGC hledají",
@@ -1312,7 +1420,7 @@ const DATA = {
       "autonomy": 40,
       "build": {
         "weeks": 1,
-        "progress": 0
+        "progress": 100
       },
       "setup": 1,
       "sale": {
@@ -1325,13 +1433,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Průměrná cena UGC videa je 150–212 USD, medián asi 175 USD a začínající tvůrci začínají kolem 100 USD; práva k reklamě se platí 30–50 % navíc. V Česku je přes 4 000 ověřených UGC tvůrců na jednom tržišti, poptávka značek je tedy reálná, ale konkurence taky. Model počítá s jedním videem týdně po desetitýdenním náběhu.",
+      "why": "Průměrná cena UGC videa je 150–212 USD, medián asi 175 USD a začínající tvůrci začínají kolem 100 USD; u tvůrců z Česka je ale průměr 69 € za 30 s video a ukázkové profily berou 32–70 €. Cena 2 200 Kč (90 €) proto cílí na zahraniční značky, českým e-shopům se nabízí balíček. Práva k reklamě se platí 30–50 % navíc. Model počítá s jedním videem týdně po desetitýdenním náběhu.",
       "risks": [
         "Video musí natočit člověk, Claude jen připraví scénář",
         "Bez portfolia značky nevybírají",
         "Konkurence tisíců tvůrců tlačí cenu dolů"
       ],
-      "next": "Portfolio: scénáře 3 ukázkových videí s produkty z domácnosti, ceník a seznam 20 značek, které UGC hledají (obor, země, typ videa).",
+      "next": "Anglické scénáře 3 videí pro portfolio DE/AT, tabulka nabídky s příplatky pro rychlé odpovědi a 10 typů kampaní na UGC tržištích s rozpočty a požadavky.",
       "sources": [
         {
           "t": "Influee: sazby UGC 2026",
@@ -1340,12 +1448,30 @@ const DATA = {
         {
           "t": "Influee: značky hledající UGC tvůrce",
           "u": "https://influee.co/cz/blog/brands-looking-for-ugc-creators"
+        },
+        {
+          "t": "Influee: UGC tvůrci z Česka, průměr 69 €",
+          "u": "https://influee.co/cz/ugc-tvurce/zeme/cesko"
+        },
+        {
+          "t": "Influee: UGC Preise 2026 (Deutschland)",
+          "u": "https://influee.co/de/blog/ugc-price"
         }
       ],
       "work": [
         {
           "w": 0,
           "text": "Nový jezdec z běhu B. Start od nuly."
+        },
+        {
+          "w": 0,
+          "text": "Scénáře 3 portfoliových videí záběr po záběru, ceník (2 200 Kč, balíček 3 videí 5 900 Kč, práva +30 %) a 20 typů značek podle oboru, země a typu videa. Výroba hotová.",
+          "file": "prace/ugc/tyden-00.html"
+        },
+        {
+          "w": 1,
+          "text": "Natáčecí listy 3 portfoliových videí se 3 variantami háčku, rekvizity za do 850 Kč, anglický profil pro značky z DE a AT (90 € za video, příplatky) a 5 oslovení podle typu e-shopu (neodesláno).",
+          "file": "prace/ugc/tyden-01.html"
         }
       ],
       "real": {}
@@ -1371,6 +1497,14 @@ const DATA = {
     {
       "date": "25. 11. 2026",
       "text": "Běh B (týden 00): odevzdali všichni. Hlídač paušálu: výpočetní jádro a kalkulačka 2027, cena Pro 890 Kč. Šablony: průzkum, 6 produktů, hotová Evidence příjmů 2027 (xlsx). Investiční přehled: ukázkové číslo, přechod na Forendors (poplatek 15 %), odchody zpřesněny na 6,5 %. Srovnávací web: nika zážitky s auty (provize 194 Kč), 30 klíčových slov, struktura. Kanál o autech: plán, 5 scénářů, první video Miura, provize 156 Kč. Clipping: 5 kampaní za 2–3 USD, sazba v modelu 30 Kč. TikTok: cena 4 900 Kč pro místní podniky, 10 scénářů, oslovení (neodeslané). Nový jezdec #14 UGC videa (skupina A): podle modelu 52 tis. Kč k 30. 6., víc než nejslabší Kanál o autech; zdroj cen Influee. Pořadí: TikTok 9. → 6., Clipping 8. → 7., Hlídač paušálu 10. → 9., Investiční přehled 11. → 13. kvůli vyšším odchodům. GitHub: nástroje pro repozitář v tomto běhu nejsou k dispozici, krok přeskočen; SKUTECNOST.md proto nenačten, skutečné tržby žádné."
+    },
+    {
+      "date": "29. 11. 2026",
+      "text": "Běh A (týden 00): odevzdali všichni. Webová dílna: dvě funkční ukázky webů, ceník Start 11 900 / Plus 16 900 Kč, tři e-maily (neodeslané); seznam 20 firem nedokončen, výroba zůstává na 30 %. Páka: balíček Plus, průměrná zakázka 13 400 Kč. CV na klíč: ceník, dotazník, ukázka před a po; páka: doplněk v cizím jazyce, průměr 1 790 Kč. E-shopy do Německa: lokalizace 10 produktů smyšleného e-shopu, ceník; páka: cena 8 900 Kč podle ceníku překladatele (800 Kč za normostranu). Kurz Excel + AI: osnova, lekce 1 s řešením a cvičná data; parametry beze změny, obecné kurzy jdou na Slevomatu za 499 Kč. Průzkumy trhu: dva reporty se zdroji, tři úrovně podle cen Fiverru (Standard 129 USD odpovídá 2 900 Kč). AI workshopy: osnova, 30 promptů pro účetní, text webináře; páka: AI gramotnost podle čl. 4 AI Actu (kontrola od 2. 8. 2026), cena 9 900 Kč. UGC videa: 3 scénáře, ceník, 20 typů značek; průměr v Česku je jen 69 € za video, cílí se na zahraniční značky, parametry beze změny. Pořadí: AI workshopy 2. → 1., Webová dílna 1. → 2., E-shopy do Německa 4. → 3., Průzkumy trhu 3. → 4. Nový jezdec nepřibyl: prověřené nápady (titulky, přepisy, správa e-shopů) neměly zdroj pro cenu i poptávku nebo je pokrývají stávající jezdci. Nikdo nevyřazen. SKUTECNOST.md nenačten, skutečné tržby žádné."
+    },
+    {
+      "date": "6. 12. 2026",
+      "text": "Běh A (týden 01): odevzdali všichni. Webová dílna: seznam 20 firem v Pardubicích bez vlastního webu (ověřeno hodnocením na mapách a vyhledáním názvu), ukázka Autoservis U Lípy v balíčku Plus, veřejný ceník; výroba 30 → 80 %. Páka: Správa Plus 830 Kč měsíčně, průměrná správa 390 → 500 Kč. CV na klíč: profil na Fiverru (45 / 75 / 120 USD), německé CV, šablona dopisu; trh platí 100–250 USD. E-shopy do Německa: paušál se smlouvou, texty profilů, klíčová slova DE; cena 8 900 Kč potvrzena proti 0,05–0,15 USD za slovo. Kurz Excel + AI: lekce 2 a 3, prodejní stránka s licencí pro kanceláře 4 900 Kč; výroba 25 → 50 %. Průzkumy trhu: texty pro Fiverr a Upwork, ukázka monitoringu, report o gastru. AI workshopy: prezentace 20 snímků, záznamový list, pravidla AI, 3 oslovení; výroba 50 → 100 %; AI omnibus povinnost AI gramotnosti zmírňuje, nabídka proto stojí na doložitelném opatření. UGC videa: natáčecí listy, profil pro DE a AT (90 €, příplatky podle Influee), 5 oslovení. Pořadí: Webová dílna zkrátila odstup na 1 den (31. 5. → 29. 5. 2027), Kurz Excel + AI 10. → 9. před Hlídačem paušálu. Nový jezdec nepřibyl: příprava na přijímačky má silnou bezplatnou konkurenci (ČT, Deník) a placené kurzy jsou prezenční. Nikdo nevyřazen. SKUTECNOST.md nenačten, skutečné tržby žádné."
     }
   ],
   "modelChanges": [
@@ -1450,6 +1584,41 @@ const DATA = {
       "what": "Cena správy 3 900 → 4 900 Kč měsíčně (+26 %): základní balíček správy sítí pro malé firmy stojí 300–700 € měsíčně; cílí se hlavně na místní podniky, kluby jsou portfolio.",
       "src": "Kontentino: balíčky pro malé firmy",
       "u": "https://www.kontentino.com/sk/blog/baliky-spravy-socialnych-sieti-pre-male-firmy/"
+    },
+    {
+      "date": "29. 11. 2026",
+      "who": "Webová dílna",
+      "what": "Cena za zakázku 11 900 → 13 400 Kč (+13 %): přidán balíček Plus za 16 900 Kč, model počítá s 30 % zakázek v Plus; reference na trhu 14 990 a 36 000 Kč.",
+      "src": "Nejřemeslníci.cz: reference webů",
+      "u": "https://www.nejremeslnici.cz/reference/578857-webove-stranky"
+    },
+    {
+      "date": "29. 11. 2026",
+      "who": "CV na klíč",
+      "what": "Průměrná objednávka 1 490 → 1 790 Kč (+20 %): doplněk v angličtině nebo němčině +690 Kč a balíček s pohovorem; profesionální CV pro začínající stojí v zahraničí 120–350 USD.",
+      "src": "MyCVcreator: ceny CV",
+      "u": "https://www.mycvcreator.com/blog/cost-to-hire-professional-cv-writer"
+    },
+    {
+      "date": "29. 11. 2026",
+      "who": "E-shopy do Německa",
+      "what": "Cena 6 900 → 8 900 Kč za 100 produktů (+29 %): běžný překlad stojí u překladatele 800 Kč za normostranu, 100 popisků (asi 30 normostran) tedy kolem 24 000 Kč.",
+      "src": "Ceník překladatele",
+      "u": "https://www.expats.cz/directory/listing/martin-lauer-translator-interpreter/download-attachment/price-list-wpdhn.pdf"
+    },
+    {
+      "date": "29. 11. 2026",
+      "who": "AI workshopy",
+      "what": "Cena firemního workshopu 7 900 → 9 900 Kč (+25 %): od 2. 8. 2026 úřady kontrolují povinnost AI gramotnosti a workshop nově obsahuje záznam o školení; konkurence chce 4 900–6 800 Kč za osobu.",
+      "src": "Evropská komise: AI literacy Q&A",
+      "u": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+    },
+    {
+      "date": "6. 12. 2026",
+      "who": "Webová dílna",
+      "what": "Průměrná správa 390 → 500 Kč měsíčně (+28 %): nová Správa Plus za 830 Kč s péčí o profil na mapách, model počítá se čtvrtinou klientů v ní; mikrofirmy platí za místní SEO a profil 100–500 USD měsíčně.",
+      "src": "Beancount: rozpočty na místní SEO 2026",
+      "u": "https://beancount.io/sk/blog/2026/07/26/local-seo-google-business-profile-budget-benchmarks-by-industry-guide"
     }
   ]
 };
