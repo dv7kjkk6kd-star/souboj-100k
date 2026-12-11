@@ -36,7 +36,7 @@ Týdenní čistý výdělek = prodeje × (cena × (1 − poplatek) − pevný po
 
 ## Kde stránka žije a jak běží automat
 
-- **Stránka na claude.ai (artefakt):** slug `5b6c2b2c-092d-4ed9-b53a-e19bc9109c04`, https://claude.ai/artifact/CHn226M6Kje4G3w5s6pgaf. Poslední verze při předání: `1795634746-045f` (stav po běhu B, 25. 11. 2026). Tato složka je její přesná kopie.
+- **Stránka na claude.ai (artefakt):** slug `5b6c2b2c-092d-4ed9-b53a-e19bc9109c04`, https://claude.ai/artifact/CHn226M6Kje4G3w5s6pgaf. Poslední verze: `1796978737-20d1` (nový web podle skillu web-z-inspirace + data běhu B z 9. 12. 2026, publikováno 11. 12. 2026). Tato složka je její kopie. Písma z Fontshare artefakt blokuje (CSP), proto se v něm zobrazí náhradní písma; na GitHub Pages se načtou.
 - **Naplánované úlohy (běží v cloudu bez ptaní, automatické schvalování, po běhu přijde zpráva):**
   - `trig_0175ubFeXefngi9Nos7VYubK` **Běh B**, středa 20:13 (Europe/Berlin): jezdci se `group: "B"`.
   - `trig_01FXr9HpWsyxaMwvp2mzhR1n` **Běh A**, neděle 19:47: jezdci se `group: "A"`, zvyšuje `meta.week`, 4. 7. 2027 vyhlásí vítěze. První běh A je v neděli 29. 11. 2026.
