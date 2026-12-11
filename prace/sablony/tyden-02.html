@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šablony pro OSVČ · týden 02</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}ol,ul{padding-left:20px}li{margin:3px 0}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}article.box h2{margin-top:6px}
+video,img{max-width:100%;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #7 Šablony pro OSVČ · odevzdávka týdne 02 (9. 12. 2026)</p>
+<h1>Rodinný rozpočet 2027 (CZ) a Monthly Budget Spreadsheet 2027 (EN)</h1>
+<p>Hotové: dvě funkční tabulky v Excelu (fungují i v Google Sheets), popisky a klíčová slova pro Gumroad a Etsy. Vzorce jsou přepočtené v LibreOffice na ukázkových datech. Připraveno k nahrání do poloviny prosince.</p>
+<p class="mu">Soubory .xlsx jsou přiložené v konverzaci tohoto běhu; stránka artefaktu Excel hostovat neumí, proto jsou struktura a vzorce vypsané níže a tabulku jde podle nich postavit i v Google Sheets.</p>
+<div class="grid">
+<div class="box"><h3>Rodinný rozpočet 2027</h3><p>Gumroad, 249 Kč. Listy Plán, Výdaje, Přehled.</p><p>Soubor Rodinny-rozpocet-2027.xlsx</p></div>
+<div class="box"><h3>Monthly Budget Spreadsheet 2027</h3><p>Etsy, 12 USD. Sheets Plan, Transactions, Overview.</p><p>Soubor Monthly-Budget-2027.xlsx</p></div>
+</div>
+
+<h2>1. Jak tabulka funguje</h2>
+<div class="scroll"><table><thead><tr><th>List</th><th>Co v něm je</th><th>Klíčový vzorec</th></tr></thead><tbody>
+<tr><td>Plán</td><td>4 řádky příjmů, 14 kategorií výdajů, podíl každé kategorie z příjmů, „Zbývá k rozdělení“ červeně pod nulou</td><td><code>=B9-B26</code>, podíl <code>=IFERROR(B12/$B$9,0)</code></td></tr>
+<tr><td>Výdaje</td><td>1 000 řádků: datum, kategorie z rozbalovacího seznamu (bere se z listu Plán), popis, částka; měsíc se doplní sám</td><td><code>=IF(A2="","",MONTH(A2))</code></td></tr>
+<tr><td>Přehled</td><td>kategorie × 12 měsíců, rok celkem s datovým pruhem, plán za rok, rozdíl červeně při přečerpání</td><td><code>=SUMIFS('Výdaje'!$D:$D,'Výdaje'!$B:$B,$A2,'Výdaje'!$E:$E,1)</code></td></tr>
+</tbody></table></div>
+<p class="src">Kontrola přepočtem: příjmy 42 000 + 31 000 Kč dají 73 000 Kč; tři ukázkové výdaje v lednu (nájem 14 500, energie 2 100, potraviny 1 850 Kč) se v Přehledu správně rozpadnou do kategorií, rozdíl proti nulovému plánu u nájmu je −14 500 Kč.</p>
+
+<h2>2. Popisek pro Gumroad (CZ)</h2>
+<div class="box mail"><b>Rodinný rozpočet 2027 – tabulka, která počítá za vás</b>
+Naplánujte měsíc za 10 minut a pak jen zapisujte výdaje. Tabulka sama ukáže, kolik vám zbývá, kde přečerpáváte a jak vypadá celý rok.
+
+Co dostanete:
+• List Plán: příjmy, 14 kategorií výdajů a částka „zbývá k rozdělení“
+• List Výdaje: zápis s rozbalovacím seznamem kategorií
+• List Přehled: všech 12 měsíců, roční součty a porovnání s plánem
+• Excel i Google Sheets, v korunách a česky
+
+Vzorce a struktura jsou ručně ověřené. Digitální soubor ke stažení, nic se neposílá poštou.</div>
+<p><b>Klíčová slova:</b> rodinný rozpočet 2027, rozpočet tabulka Excel, domácí rozpočet šablona, výdaje domácnosti tabulka, měsíční rozpočet Google Sheets.</p>
+
+<h2>3. Etsy listing (EN)</h2>
+<div class="box mail"><b>Title:</b> 2027 Monthly Budget Spreadsheet | Google Sheets &amp; Excel Budget Planner | Expense Tracker | Paycheck Budget | Yearly Overview
+
+<b>Description:</b>
+Plan your month in 10 minutes, then just log what you spend. The spreadsheet shows what's left to budget, where you overspend and how the whole year looks.
+
+• Plan tab: income, 14 expense categories, % of income, "left to budget"
+• Transactions tab: dropdown categories, month fills in automatically
+• Overview tab: 12 months side by side, yearly totals vs. plan
+• Works in Google Sheets and Microsoft Excel
+
+Formulas and layout are built and checked by hand. Instant digital download; no physical item will be shipped.</div>
+<p><b>13 tagů:</b> budget spreadsheet, 2027 budget planner, google sheets budget, excel budget template, monthly budget, expense tracker, paycheck budget, budget template, personal finance, savings tracker, yearly budget, household budget, digital planner.</p>
+
+<h2>4. Páka: lednová sezóna a cena</h2>
+<div class="box">
+<p>Podle přehledu sezónnosti Etsy rostou v lednu prodeje rozpočtových a finančních plánovačů o 80–120 %, nové produkty pro novoroční předsevzetí se mají spouštět 1.–7. ledna a SEO změny se projeví za 4–8 týdnů. Rozpočtové plánovače se tam prodávají za 15–30 USD. Proto: oba soubory nahrát hned, ať mají v lednu za sebou první týdny indexace, a anglickou verzi dát za 12 USD místo 10 USD (pořád pod pásmem 15–30 USD).</p>
+<p class="src">Zdroj: <a href="https://www.insightagent.app/guides/etsy-sales-january-post-holiday-slump">InsightAgent: lednové prodeje na Etsy</a> (data k březnu 2026, příklady jsou ilustrativní). Model cenu 249 Kč nemění, protože počítá s průměrem české i anglické verze.</p>
+</div>
+<p><b>Výroba:</b> 3 ze 6 prvních produktů hotové (Evidence příjmů paušalisty, Rodinný rozpočet, Monthly Budget). Na řadě: Freelancer Income &amp; Expense Tracker, Debt Snowball Tracker, Balíček OSVČ za 490 Kč.</p>
+
+</div></body></html>

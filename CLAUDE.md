@@ -14,7 +14,10 @@ Vítěz se vyhlásí v neděli 4. 7. 2027: první v realistickém scénáři, p�
 
 | Soubor | Co v něm je |
 |---|---|
-| `index.html` | Celá stránka v jednom souboru. Nahoře `<script>` s objektem `DATA` (mezi `/* ===== DATA SOUBOJE` a `/* ===== KONEC DAT ===== */`), druhý `<script>` je model (čisté funkce `simulate`, `standings`), třetí vykresluje stránku. |
+| `index.html` | Úvodní stránka a data. Hned za `<body>` jsou dva `<script>` bez atributů: objekt `DATA` (mezi `/* ===== DATA SOUBOJE` a `/* ===== KONEC DAT ===== */`) a model (čisté funkce `simulate`, `standings`). Musí zůstat první a bez atributů (čte je check.js i podstránky). |
+| `poradi/`, `jezdci/`, `simulator/`, `pravidla/`, `denik/` | Podstránky (každé téma zvlášť). Model si načtou `fetch` z `../index.html`. |
+| `style.css`, `app.js` | Vzhled a interaktivita všech stránek (design podle skillu web-z-inspirace, 12/2026). Stránky se vybírají přes `body[data-page]`. Při změně zvyš `?v=` v odkazech. |
+| `404.html`, `icon.svg`, `favicon.png`, `apple-touch-icon.png`, `og.png` | Chybová stránka, ikony, náhled pro sdílení. |
 | `prace/<id>/tyden-NN.html` | Odevzdané práce jezdců (NN = číslo týdne, dvoumístné). Mohou tam být i videa a další soubory. |
 | `tools/check.js` | Kontrola: `node tools/check.js` vyhodnotí data a model a vypíše pořadí. Spusť po každé změně `DATA`. |
 | `AGENT.md` | Pracovní řád týdenních běhů (pravidla, co se nesmí). |

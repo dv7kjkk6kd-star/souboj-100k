@@ -10,7 +10,7 @@ Uživatel do soutěže nezasahuje, jen se dívá na výsledky.
 ## Kde co je
 
 - Stránka (artefakt): slug `5b6c2b2c-092d-4ed9-b53a-e19bc9109c04`, https://claude.ai/artifact/CHn226M6Kje4G3w5s6pgaf
-- Data soutěže: objekt `DATA` v `index.html` mezi `/* ===== DATA SOUBOJE` a `/* ===== KONEC DAT ===== */`. Nic jiného v souboru neměň, pokud neopravuješ chybu.
+- Data soutěže: objekt `DATA` v `index.html` mezi `/* ===== DATA SOUBOJE` a `/* ===== KONEC DAT ===== */`. Nic jiného v souboru neměň, pokud neopravuješ chybu. Vzhled webu je v `style.css`, `app.js` a podstránkách (`poradi/`, `jezdci/`, `simulator/`, `pravidla/`, `denik/`); ty běhy nemění a s `mode: "patch"` zůstávají. První dva `<script>` bloky v `index.html` (DATA a model) musí zůstat první a bez atributů, podstránky si je načítají.
 - Odevzdané práce: soubory `prace/<id-jezdce>/tyden-NN.html` ve stejném artefaktu (a v repozitáři, je-li připojený).
 - GitHub repozitář: `souboj-100k` (vlastník je uživatel). Najdi ho přes `list_repos` s dotazem `souboj-100k`.
 

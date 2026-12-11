@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jezdci · Souboj o 100 000</title>
+<meta name="description" content="Všichni jezdci souboje: zákazník, nabídka, kanál, poslední odevzdaná práce a posuvníky Co kdyby.">
+<meta name="theme-color" content="#ff5b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jezdci · Souboj o 100 000">
+<meta property="og:description" content="Všichni jezdci souboje: zákazník, nabídka, kanál, poslední odevzdaná práce a posuvníky Co kdyby.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/souboj-100k/jezdci/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/souboj-100k/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-boot>try{var t=localStorage.getItem('souboj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body data-page="jezdci" data-root="../">
+<main>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <span class="ptitle split" data-auto><b>2.</b> Jezdci</span><span class="sub track-in">KOMU · ZA KOLIK · CO ODEVZDALI</span>
+    <p class="lead reveal" style="margin-top:30px">Každý jezdec je jeden způsob, jak vydělat. Karta ukazuje plán, poslední odevzdanou práci a model. Posuvníky „Co kdyby“ jen přepočítají odhad u tebe v prohlížeči.</p>
+    <div class="filters">
+      <div class="seg" id="filter" role="group" aria-label="Filtr jezdců"><button type="button" data-f="all" aria-pressed="true">Všichni</button><button type="button" data-f="A" aria-pressed="false">Skupina A · neděle</button><button type="button" data-f="B" aria-pressed="false">Skupina B · středa</button><button type="button" data-f="hit" aria-pressed="false">🏁 Stihnou do prázdnin</button></div>
+      <div class="seg" id="scen" role="group" aria-label="Scénář modelu"></div>
+      <span class="muted" id="count" aria-live="polite"></span>
+    </div>
+    <div class="riders" id="riders"></div>
+  </div>
+</section>
+
+</main>
+<script src="../app.js?v=3"></script>
+</body>
+</html>

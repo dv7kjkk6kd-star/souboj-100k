@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tvůj jezdec · Souboj o 100 000</title>
+<meta name="description" content="Postav vlastního jezdce: nastav cenu, prodeje a náběh a zjisti, kdy bys měl 100 000 Kč čistého.">
+<meta name="theme-color" content="#ff5b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tvůj jezdec · Souboj o 100 000">
+<meta property="og:description" content="Postav vlastního jezdce: nastav cenu, prodeje a náběh a zjisti, kdy bys měl 100 000 Kč čistého.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/souboj-100k/simulator/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/souboj-100k/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-boot>try{var t=localStorage.getItem('souboj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body data-page="simulator" data-root="../">
+<main>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <span class="ptitle split" data-auto><b>3.</b> Tvůj jezdec</span><span class="sub track-in">CENA · PRODEJE · DATUM CÍLE</span>
+    <p class="caption reveal" style="margin-top:36px"><span class="g">Máš nápad, jak vydělat?</span> Pošli ho na trať a uvidíš, jestli <span class="hl">porazí lídra</span>.</p>
+  </div>
+</section>
+<section class="s-cobalt" style="padding-top:70px">
+  <div class="blob" data-speed=".1" style="width:420px;height:420px;background:var(--pink);right:-120px;top:40px"></div>
+  <div class="wrap sim">
+    <div class="panel reveal">
+      <div><label for="preset">Začni od jezdce</label><select id="preset"></select></div>
+      <div><span style="font:800 14px var(--head)">Scénář</span><div class="seg" id="sScen" role="group" aria-label="Scénář" style="margin-top:6px;display:flex"><button type="button" data-k="pes" aria-pressed="false">Opatrný</button><button type="button" data-k="real" aria-pressed="true">Realistický</button><button type="button" data-k="opt" aria-pressed="false">Optimistický</button></div></div>
+      <div class="ctl"><label for="sPrice">Cena za prodej</label><output id="oPrice"></output><input type="range" id="sPrice" min="100" max="30000" step="100" value="3900"></div>
+      <div class="ctl"><label for="sPeak">Prodejů týdně na špičce</label><output id="oPeak"></output><input type="range" id="sPeak" min="0.2" max="40" step="0.2" value="1.4"></div>
+      <div class="ctl"><label for="sRamp">Náběh na špičku</label><output id="oRamp"></output><input type="range" id="sRamp" min="1" max="26" step="1" value="8"></div>
+      <div class="ctl"><label for="sBuild">Týdnů práce před startem</label><output id="oBuild"></output><input type="range" id="sBuild" min="0" max="16" step="1" value="3"></div>
+      <div class="ctl"><label for="sFee">Poplatek platformy</label><output id="oFee"></output><input type="range" id="sFee" min="0" max="50" step="1" value="5"></div>
+      <div class="ctl"><label for="sCost">Náklady za týden</label><output id="oCost"></output><input type="range" id="sCost" min="0" max="3000" step="50" value="0"></div>
+    </div>
+    <div class="out reveal" aria-live="polite">
+      <span style="font:700 12px var(--mono);letter-spacing:.16em;color:#a7a5d9">100 000 KČ ČISTÉHO</span>
+      <div class="big num" id="big">–</div>
+      <p id="bigNote" style="margin:0"></p>
+      <div class="outgrid"><div><span>K 30. 6. 2027</span><b id="oDead" class="num"></b></div><div><span>Týden na špičce</span><b id="oWeek" class="num"></b></div><div><span>Pořadí</span><b id="oPos" class="neu"></b></div></div>
+      <div style="position:relative"><svg id="simChart" role="img" aria-label="Tvůj jezdec (zeleně) proti vedoucímu jezdci (modře přerušovaně)"></svg><div class="tip" id="simTip"></div></div>
+      <p class="small" style="color:#a7a5d9;margin:6px 0 0"><span style="color:#c8ff2e">━ tvůj jezdec</span> · <span style="color:#7fd6ff">┅ lídr</span> · <span id="oVs"></span></p>
+      <div class="meter" aria-hidden="true"><i class="g" id="mKeep"></i><i class="y" id="mFee"></i><i class="r" id="mCost"></i></div>
+      <p class="small" id="mLbl" style="color:#a7a5d9;margin:0"></p>
+      <p class="small" style="color:#a7a5d9">Stejný model jako u jezdců: start po výrobě + 1 týden na spuštění, prodeje rostou rovnoměrně po náběh. Je to odhad, ne slib.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../app.js?v=3"></script>
+</body>
+</html>

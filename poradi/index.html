@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pořadí · Souboj o 100 000</title>
+<meta name="description" content="Věž pořadí, graf cesty k cíli a závodní okruh: kdo z jezdců první vydělá 100 000 Kč.">
+<meta name="theme-color" content="#ff5b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pořadí · Souboj o 100 000">
+<meta property="og:description" content="Věž pořadí, graf cesty k cíli a závodní okruh: kdo z jezdců první vydělá 100 000 Kč.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/souboj-100k/poradi/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/souboj-100k/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-boot>try{var t=localStorage.getItem('souboj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body data-page="poradi" data-root="../">
+<main>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <span class="ptitle split" data-auto><b>1.</b> Pořadí</span><span class="sub track-in">VĚŽ · GRAF · OKRUH</span>
+    <div class="head" style="margin-top:40px;margin-bottom:24px"><p class="lead" style="margin:0">Řazeno podle data, kdy jezdec dosáhne 100 000 Kč čistého. Kdo to do 30. 6. 2027 nestihne, řadí se podle částky k tomu dni. Klikni na řádek a v grafu uvidíš jeho křivku.</p><div class="seg" id="scen" role="group" aria-label="Scénář modelu"></div></div>
+    <div class="scroll reveal"><table class="tower"><thead><tr><th>Poz.</th><th>Jezdec</th><th>Stav</th><th>100 000 Kč</th><th class="n">Odstup</th><th class="n">K 30. 6.</th><th>Dráha k cíli</th><th class="n">Autonomie</th><th class="n">Tvůj čas</th></tr></thead><tbody id="tower"></tbody></table></div>
+    <p class="small muted">Autonomie: podíl práce, který Claude udělá sám. Tvůj čas: hodiny týdně po spuštění. Dráha: kolik z cíle jezdec ujede do 30. 6.</p>
+  </div>
+</section>
+<section class="s-navy">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" style="color:var(--lime)"><i></i>Noční okruh</span><h2 class="split">Přetoč čas</h2></div><p>Posuvníkem projeď sezónu týden po týdnu. Každé auto je jeden jezdec, šachovnice vpravo je 100 000 Kč.</p></div>
+    <div class="track-box reveal">
+      <canvas id="race" aria-label="Závodní okruh: kumulativní výdělek jezdců v daném týdnu"></canvas>
+      <div class="scrub"><button type="button" class="btn lime" id="play">▶ Přehrát sezónu</button><button type="button" class="chip" id="today" style="color:#fff4e2">Dnes</button><label class="sr" for="wk">Týden sezóny</label><input type="range" id="wk" min="0" step="1"><output id="wkOut"></output><span id="wkDate" class="small" style="opacity:.75"></span></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head"><h2 class="split">Cesta k cíli</h2><p>Kumulativní čistý výdělek podle modelu. Vybraný jezdec svítí svou barvou, ostatní jsou bledí. Přejeď grafem pro hodnoty v týdnu.</p></div>
+    <div class="chartbox reveal" id="chartbox">
+      <div class="top2"><span id="selHint"></span><span class="legend"><span><i style="background:var(--orange)"></i>Cíl 100 000 Kč</span><span><i style="background:var(--ink)"></i>Prázdniny</span></span></div>
+      <svg id="chart" viewBox="0 0 1060 420" role="img" aria-label="Kumulativní výdělek jezdců v čase"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../app.js?v=3"></script>
+</body>
+</html>

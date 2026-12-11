@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulačka pásma paušální daně 2027 a rezervy do limitu</title>
+<meta name="description" content="Do kterého pásma paušální daně 2027 patříš a kolik ti zbývá do limitu? Kalkulačka s pravidly 75 % pro činnosti s paušálem 80 a 60 %. Přihláška do 11. 1. 2027.">
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1;--ok:#1b7a46;--warn:#a25a00;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0;--ok:#4cc38a;--warn:#e3a646;--bad:#f08a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:22px 16px 60px}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0 8px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 16px}
+label{display:block;font-weight:600;font-size:14px;margin:6px 0 3px}input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);width:100%}
+.res{font-size:20px;font-weight:700;margin:6px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n{text-align:right;white-space:nowrap}
+.cta{border:1px dashed var(--ac)}a{color:var(--ac)}.small{font-size:13.5px}
+</style></head><body><div class="w">
+<h1>Kalkulačka pásma paušální daně 2027</h1>
+<p class="mu">Zadej očekávané příjmy a mix činností. Zjistíš pásmo, měsíční platbu a kolik ti zbývá do limitu. Přihlásit se, odhlásit nebo změnit pásmo je nutné do <b>pondělí 11. 1. 2027</b>.</p>
+<div class="box">
+<div class="row">
+  <div><label for="inc">Očekávané příjmy 2027 (Kč)</label><input id="inc" type="number" min="0" step="10000" value="900000"></div>
+  <div><label for="p80">Činnosti s paušálem 80 % (%)</label><input id="p80" type="number" min="0" max="100" value="0"></div>
+  <div><label for="p60">Činnosti s paušálem 60 % (%)</label><input id="p60" type="number" min="0" max="100" value="100"></div>
+</div>
+<p class="small mu">Zbytek do 100 % jsou činnosti s paušálem 40 % (svobodná povolání, autorská činnost).</p>
+<div id="out"></div>
+</div>
+<div class="box cta"><b>Hlídej limit celý rok.</b> Verze Pro (890 Kč ročně) si pamatuje příjmy po měsících a upozorní tě na 80, 90 a 100 % limitu pásma. <a href="pro.html">Vyzkoušet ukázku Pro</a></div>
+<h2>Pásma a limity 2027</h2>
+<table><tbody>
+<tr><td>1. pásmo</td><td class="n">9 662 Kč/měs.</td><td>do 1 mil. Kč; do 1,5 mil., když ≥ 75 % příjmů je z činností s paušálem 80 nebo 60 %; do 2 mil., když ≥ 75 % je s paušálem 80 %</td></tr>
+<tr><td>2. pásmo</td><td class="n">16 745 Kč/měs.</td><td>do 1,5 mil. Kč; do 2 mil., když ≥ 75 % je s paušálem 80 nebo 60 %</td></tr>
+<tr><td>3. pásmo</td><td class="n">27 139 Kč/měs.</td><td>do 2 mil. Kč</td></tr>
+</tbody></table>
+<h2>Časté otázky</h2>
+<p><b>Co když během roku limit překročím?</b> Podmínky pásma se posuzují podle skutečných příjmů za celý rok. Pak se řeší doplatky přes daňové přiznání a přehledy, proto je dobré limit hlídat průběžně.</p>
+<p><b>Platí se v 1. pásmu přirážka za EET?</b> Jen při režimu EET OFF a příjmech do 1 mil. Kč: 1 400 Kč měsíčně navíc.</p>
+<p class="small mu">Zdroje: <a href="https://www.banky.cz/clanky/pausalni-dan-2027-prvni-pasmo-9-662-kc-druhe-a-treti-beze-zmeny/">Banky.cz: paušální daň 2027</a>, <a href="https://www.e15.cz/pausalni-dan-2027">E15: paušální daň 2027</a>, <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan/obecne-informace">Finanční správa</a>. Kalkulačka neřeší ostatní podmínky režimu (neplátce DPH, další příjmy). Nejde o daňové poradenství.</p>
+</div>
+<script>
+function bandLimit(b,a,c){const s=a+c;if(b===1)return a>=.75?2e6:s>=.75?1.5e6:1e6;if(b===2)return s>=.75?2e6:1.5e6;return 2e6;}
+function allowedBand(i,a,c){const s=a+c;if(i<=1e6||(i<=1.5e6&&s>=.75)||(i<=2e6&&a>=.75))return 1;if(i<=1.5e6||(i<=2e6&&s>=.75))return 2;if(i<=2e6)return 3;return null;}
+const M=[9662,16745,27139],$=id=>document.getElementById(id),kc=v=>Math.round(v).toLocaleString("cs-CZ")+" Kč";
+function calc(){const inc=+$("inc").value||0,a=Math.min(100,Math.max(0,+$("p80").value||0))/100,c=Math.min(1-a,Math.max(0,+$("p60").value||0)/100);
+const b=allowedBand(inc,a,c);if(!b){$("out").innerHTML='<p class="res bad">Nad 2 000 000 Kč ročně paušální režim použít nelze.</p>';return;}
+const lim=bandLimit(b,a,c);$("out").innerHTML=`<p class="res ok">${b}. pásmo: ${kc(M[b-1])} měsíčně, ${kc(M[b-1]*12)} ročně</p><p>Limit pro tvůj mix činností: <b>${kc(lim)}</b>. Rezerva do limitu: <b>${kc(lim-inc)}</b> (${Math.round((lim-inc)/lim*100)} %).</p>`;}
+["inc","p80","p60"].forEach(id=>$(id).addEventListener("input",calc));calc();
+</script>
+</body></html>

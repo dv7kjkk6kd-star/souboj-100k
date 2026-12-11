@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hlídač paušálu Pro · příjmy 2027</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1;--ok:#1b7a46;--warn:#a25a00;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0;--ok:#4cc38a;--warn:#e3a646;--bad:#f08a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:880px;margin:0 auto;padding:20px 16px 60px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:26px 0 8px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px}
+label{display:block;font-weight:600;font-size:14px;margin:6px 0 3px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input{max-width:150px;text-align:right}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;position:relative}
+.meter i{display:block;height:100%;background:var(--ok)}.meter.w80 i{background:var(--warn)}.meter.w100 i{background:var(--bad)}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.35}
+.alert{border-left:4px solid var(--warn);padding:8px 12px;background:var(--s);border-radius:6px;margin:6px 0}
+.alert.bad{border-color:var(--bad)}.alert.ok{border-color:var(--ok)}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ac)}.small{font-size:13.5px}
+</style></head><body><div class="w">
+<p class="mu small">Hlídač paušálu · verze Pro, část 1 (ukázka funkcí) · data zůstávají jen v tomto prohlížeči</p>
+<h1>Příjmy 2027 a limit tvého pásma</h1>
+
+<div class="box">
+<div class="row">
+  <div><label for="band">Přihlášené pásmo 2027</label><select id="band"><option value="1">1. pásmo (9 662 Kč/měs.)</option><option value="2">2. pásmo (16 745 Kč/měs.)</option><option value="3">3. pásmo (27 139 Kč/měs.)</option></select></div>
+  <div><label for="s80">Podíl činností s paušálem 80 % (%)</label><input id="s80" type="number" min="0" max="100" value="0"></div>
+  <div><label for="s60">Podíl činností s paušálem 60 % (%)</label><input id="s60" type="number" min="0" max="100" value="100"></div>
+</div>
+</div>
+
+<h2>Upozornění</h2>
+<div id="alerts"></div>
+
+<h2>Stav limitu</h2>
+<div class="box">
+  <div class="meter" id="meter"><i id="fill"></i><span class="tick" style="left:80%"></span><span class="tick" style="left:90%"></span></div>
+  <p id="sum" style="margin:8px 0 0"></p>
+</div>
+
+<h2>Příjmy po měsících</h2>
+<div class="box" style="overflow-x:auto">
+<table><thead><tr><th>Měsíc</th><th class="n">Příjmy (Kč)</th><th class="n">Od začátku roku</th><th class="n">% limitu</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="small mu">Zapisuj příjmy (přijaté platby) za každý ukončený měsíc. Ukládá se automaticky.</p>
+<p><button id="csv">Stáhnout CSV pro účetní</button> <button class="ghost" id="demo">Vyplnit ukázková data</button> <button class="ghost" id="clr">Vymazat</button></p>
+</div>
+<p class="small mu">Pravidla 2027: limit 1. pásma 1 mil. Kč (1,5 mil. při ≥ 75 % činností s paušálem 80 nebo 60 %, 2 mil. při ≥ 75 % s paušálem 80 %); 2. pásmo 1,5 mil. Kč (2 mil. při ≥ 75 % s paušálem 80 nebo 60 %); 3. pásmo 2 mil. Kč. Zdroj: Banky.cz, E15, Finanční správa. Nejde o daňové poradenství.</p>
+</div>
+<script>
+/* ===== JÁDRO 2027 (shodné s odevzdávkou týdne 00) ===== */
+const PD2027={bands:[{n:1,monthly:9662},{n:2,monthly:16745},{n:3,monthly:27139}]};
+function bandLimit(band,s80,s60){const s=s80+s60;if(band===1)return s80>=.75?2e6:s>=.75?1.5e6:1e6;if(band===2)return s>=.75?2e6:1.5e6;return 2e6;}
+function allowedBand(inc,s80,s60){const s=s80+s60;if(inc<=1e6||(inc<=1.5e6&&s>=.75)||(inc<=2e6&&s80>=.75))return 1;if(inc<=1.5e6||(inc<=2e6&&s>=.75))return 2;if(inc<=2e6)return 3;return null;}
+/* ===== HLÍDÁNÍ ===== */
+const LEVELS=[.8,.9,1];
+function evaluate(months,band,s80,s60){
+  const lim=bandLimit(band,s80,s60);let cum=0,filled=0;const rows=[];const crossed=[];
+  months.forEach((v,i)=>{const x=Number(v)||0;if(v!==""&&v!=null)filled=i+1;const before=cum;cum+=x;rows.push({m:i+1,v:x,cum,pct:cum/lim});
+    LEVELS.forEach(L=>{if(before<L*lim&&cum>=L*lim)crossed.push({level:L,month:i+1});});});
+  const proj=filled?cum/filled*12:0;const pb=allowedBand(proj,s80,s60);
+  return {lim,cum,rows,crossed,filled,proj,projBand:pb,reserve:lim-cum};
+}
+if(typeof module!=="undefined")module.exports={bandLimit,allowedBand,evaluate};
+if(typeof document!=="undefined")(function(){
+const $=id=>document.getElementById(id);const kc=v=>Math.round(v).toLocaleString("cs-CZ")+" Kč";
+const MN=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+const KEY="hlidac-pausalu-2027";let st={band:1,s80:0,s60:100,m:Array(12).fill("")};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.m&&s.m.length===12)st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+$("band").value=st.band;$("s80").value=st.s80;$("s60").value=st.s60;
+$("tb").innerHTML=MN.map((n,i)=>`<tr><td>${n}</td><td class="n"><input type="number" min="0" step="1000" data-i="${i}" value="${st.m[i]}" aria-label="Příjmy ${n}"></td><td class="n" id="c${i}"></td><td class="n" id="p${i}"></td></tr>`).join("");
+function render(){
+  const s80=Math.min(100,Math.max(0,+st.s80||0))/100,s60=Math.min(100-s80*100,Math.max(0,+st.s60||0))/100;
+  const r=evaluate(st.m,+st.band,s80,s60);
+  r.rows.forEach((x,i)=>{$("c"+i).textContent=i<r.filled?kc(x.cum):"";$("p"+i).textContent=i<r.filled?Math.round(x.pct*100)+" %":"";});
+  const pct=r.cum/r.lim;$("fill").style.width=Math.min(100,pct*100)+"%";
+  $("meter").className="meter"+(pct>=1?" w100":pct>=.8?" w80":"");
+  $("sum").innerHTML=`Vyčerpáno <b>${Math.round(pct*100)} %</b> limitu ${st.band}. pásma: ${kc(r.cum)} z ${kc(r.lim)}. Rezerva <b>${kc(Math.max(0,r.reserve))}</b>.`+(r.filled?` Při dosavadním tempu skončí rok na <b>${kc(r.proj)}</b>.`:"");
+  const a=[];
+  r.crossed.forEach(c=>a.push(`<div class="alert ${c.level>=1?"bad":""}">${MN[c.month-1]}: příjmy překročily <b>${Math.round(c.level*100)} %</b> limitu pásma.${c.level>=1?" Pro rok 2027 už podmínky pásma nesplňuješ; zkontroluj s účetní, co to znamená pro přehledy a doplatky.":c.level>=.9?" Zbývá méně než desetina limitu.":" Vyplatí se hlídat fakturaci do konce roku."}</div>`));
+  if(r.filled&&r.projBand&&r.projBand>+st.band)a.push(`<div class="alert">Odhad za rok (${kc(r.proj)}) odpovídá ${r.projBand}. pásmu. Do vyššího pásma se dá přejít jen do 10. ledna dalšího roku.</div>`);
+  if(r.filled&&!r.projBand)a.push(`<div class="alert bad">Odhad za rok je nad 2 mil. Kč, paušální režim by nešel použít.</div>`);
+  $("alerts").innerHTML=a.length?a.join(""):`<div class="alert ok">Zatím žádná hranice 80 / 90 / 100 % překročena nebyla.</div>`;
+}
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.i!=null)st.m[+t.dataset.i]=t.value;else if(["band","s80","s60"].includes(t.id))st[t.id]=t.value;save();render();});
+$("csv").onclick=()=>{const s80=(+st.s80||0)/100,s60=(+st.s60||0)/100;const r=evaluate(st.m,+st.band,s80,s60);
+  const lines=["mesic;prijmy_kc;kumulativne_kc;podil_limitu_procent"].concat(r.rows.slice(0,r.filled).map(x=>`2027-${String(x.m).padStart(2,"0")};${x.v};${x.cum};${(x.pct*100).toFixed(1).replace(".",",")}`));
+  const blob=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prijmy-2027.csv";a.click();};
+$("demo").onclick=()=>{st.m=[78000,82000,91000,64000,99000,88000,"","","","","",""];document.querySelectorAll("#tb input").forEach((x,i)=>x.value=st.m[i]);save();render();};
+$("clr").onclick=()=>{st.m=Array(12).fill("");document.querySelectorAll("#tb input").forEach(x=>x.value="");save();render();};
+render();
+})();
+</script>
+</body></html>

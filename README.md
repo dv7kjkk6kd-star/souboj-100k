@@ -4,7 +4,9 @@ Soutěž 10 způsobů online výdělku. Kdo z nich nejdřív vydělá 100 000 K�
 
 Práci dělá Claude: dvakrát týdně (středa skupina B, neděle skupina A) každý jezdec odevzdá konkrétní kus práce a hledá, jak vydělat víc, model se přepočítá a stránka se aktualizuje. Částky jsou modelové odhady, dokud se jezdec nespustí naostro.
 
-- `index.html`: celá stránka (data soutěže jsou v objektu `DATA` nahoře)
+- `index.html`: úvodní stránka a data soutěže (objekt `DATA` a model v prvních dvou `<script>` blocích)
+- `poradi/`, `jezdci/`, `simulator/`, `pravidla/`, `denik/`: podstránky, data si načítají z `index.html`
+- `style.css`, `app.js`: vzhled a interaktivita všech stránek; `404.html`, ikony, `og.png`
 - `AGENT.md`: pracovní řád týdenního běhu
 - `prace/`: odevzdané práce jezdců po týdnech
 - `CLAUDE.md`: předávací poznámky pro Claude Code (stav, struktura dat, jak běží automat)

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipping · týden 02</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}ol,ul{padding-left:20px}li{margin:3px 0}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}article.box h2{margin-top:6px}
+video,img{max-width:100%;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #12 Clipping · odevzdávka týdne 02 (9. 12. 2026)</p>
+<h1>Nový výběr kampaní, 10 zadání klipů a tabulka výplat</h1>
+<p>Hotové: výběr kampaní podle žebříčku z 5. 12. (stav pauz k 8. 12.), 10 zadání klipů pro účet AI a byznys a tabulka pro sledování zhlédnutí a výplat (ke stažení jako CSV, s výpočtem výplaty). Žebříček z 26. 11. už neplatí: dvě kampaně z minulého výběru se pozastavily.</p>
+
+<h2>1. Co se změnilo</h2>
+<div class="scroll"><table><thead><tr><th>Kampaň</th><th>Stav k 8. 12.</th><th>Rozhodnutí</th></tr></thead><tbody>
+<tr><td>Perplexity × Ecomm Cowboy</td><td>pozastavena 7. 12.</td><td>vyřadit, klipy nestříhat</td></tr>
+<tr><td>Tim Chao</td><td>pozastavena 6. 12. (předtím 3 USD)</td><td>vyřadit, hlídat obnovení</td></tr>
+<tr><td>Josh Fear</td><td>běží, jen Instagram, 10 000 USD</td><td>ponechat</td></tr>
+<tr><td>Mumford &amp; Sons / Chris Stapleton</td><td>běží, asi 9 500 USD</td><td>ponechat pro účet Živá hudba</td></tr>
+<tr><td>Jo Koy</td><td>v žebříčku z 5. 12. není</td><td>ověřit v katalogu před střihem</td></tr>
+</tbody></table></div>
+
+<h2>2. Nový výběr pro účet AI a byznys</h2>
+<div class="scroll"><table><thead><tr><th>Kampaň</th><th>Co se stříhá</th><th class="n">Sazba / 1 000</th><th>Platformy</th><th class="n">Zbývá</th><th class="n">Strop na klip</th></tr></thead><tbody>
+<tr><td>Samsung Galaxy Foldable</td><td>jen schválené záběry Samsungu</td><td class="n">2,00 USD</td><td>TikTok, Instagram</td><td class="n">asi 14 900 USD</td><td class="n">500 USD</td></tr>
+<tr><td>Reddit Reviews Launch Clips</td><td>nová funkce Reddit Reviews</td><td class="n">2,00 USD (IG 1,50)</td><td>TikTok, YouTube, Instagram</td><td class="n">asi 10 300 USD</td><td class="n">600 USD</td></tr>
+<tr><td>Josh Fear</td><td>jeho dlouhá videa převedená na shorts</td><td class="n">neuvedeno (dříve 2,00)</td><td>Instagram</td><td class="n">10 000 USD</td><td class="n">500 USD</td></tr>
+<tr><td>Stylit AI Outfit App</td><td>vlastní video o aplikaci (UGC)</td><td class="n">3,00 USD</td><td>neuvedeno</td><td class="n">asi 3 400 USD</td><td class="n">1 000 USD</td></tr>
+</tbody></table></div>
+<p class="src">Zdroj: <a href="https://contentrewards.com/articles/highest-paying-clipping-campaigns">Content Rewards: nejlépe placené kampaně</a>, sazby a rozpočty k 5. 12. 2026, pauzy k 8. 12. Stylit je pod pravidlem 5 000 USD; bere se jen proto, že platí 3 USD a jde o vlastní video, ne střih, a stačí 1–2 kusy. Před každým klipem ověřit stav v katalogu.</p>
+
+<h2>3. Deset zadání klipů</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>Kampaň</th><th>Háček (0–1,5 s)</th><th>Stavba a délka</th><th>Popisek</th></tr></thead><tbody>
+<tr><td>1</td><td>Samsung</td><td>„Telefon, který se složí do kapsy od džínů“</td><td>složení → rozložení → jedna funkce na velkém displeji; 20–25 s, jen schválené záběry</td><td>povinné tagy kampaně + „Složil bys ho?“</td></tr>
+<tr><td>2</td><td>Samsung</td><td>„Dva displeje, jeden telefon: k čemu to je?“</td><td>3 situace použití po 5 s (mapa, video, poznámky); 20 s</td><td>tagy + otázka na nejčastější použití</td></tr>
+<tr><td>3</td><td>Samsung</td><td>„Tohle je nejtenčí ohyb, co jsem viděl“ (jen pokud záběry ukazují detail pantu)</td><td>detail pantu → celé zařízení → titulek s jedním parametrem z podkladů; 15–20 s</td><td>tagy; žádná vlastní tvrzení o parametrech mimo podklady</td></tr>
+<tr><td>4</td><td>Reddit Reviews</td><td>„Recenze, které nenapsal marketing“</td><td>problém s falešnými recenzemi → ukázka funkce → výsledek; 25–30 s</td><td>tagy + „Věříš recenzím na e-shopech?“</td></tr>
+<tr><td>5</td><td>Reddit Reviews</td><td>„Než si koupíš sluchátka, podívej se sem“</td><td>hledání produktu → vlákno s recenzemi → rozhodnutí; 20–30 s</td><td>tagy, odkaz podle pravidel</td></tr>
+<tr><td>6</td><td>Reddit Reviews</td><td>„3 sekundy a víš, jestli produkt stojí za to“</td><td>rychlá ukázka funkce na 3 produktech; 15–20 s</td><td>tagy + výzva k vyzkoušení</td></tr>
+<tr><td>7</td><td>Josh Fear</td><td>nejsilnější věta z prvních 2 minut jeho videa</td><td>tvrzení → příklad → pointa; vystřihnout pauzy nad 0,3 s; 30–45 s</td><td>povinné tagy a odkaz na kanál</td></tr>
+<tr><td>8</td><td>Josh Fear</td><td>číslo nebo výsledek z videa jako první titulek</td><td>výsledek → jak k němu došel ve 2 krocích → otázka; 30–40 s</td><td>tagy + „Zkusil bys to?“</td></tr>
+<tr><td>9</td><td>Stylit (UGC)</td><td>„AI mi vybrala outfit na pohovor“</td><td>vlastní šatník → aplikace navrhne → výsledek na sobě; 20–30 s, natočit mobilem</td><td>tagy a odkaz podle briefu</td></tr>
+<tr><td>10</td><td>Stylit (UGC)</td><td>„Mám 12 triček a nevím, co na sebe“</td><td>problém → 3 kombinace z aplikace → nejlepší; 20–25 s</td><td>tagy a odkaz podle briefu</td></tr>
+</tbody></table></div>
+<p class="src">Ke všem: titulky 2–4 slova na řádek ve spodní třetině, konec střihnout hned po pointě (opakované přehrání), žádná hudba mimo povolenou knihovnu, žádné záběry mimo schválenou složku kampaně.</p>
+
+<h2>4. Tabulka zhlédnutí a výplat</h2>
+<div class="box">
+<p>Každý klip jeden řádek. Výplata = min(zhlédnutí / 1 000 × sazba, strop na klip). Kurz pro přepočet 22,5 Kč za USD (ČNB 9. 12.: 22,46).</p>
+<div class="scroll"><table id="t"><thead><tr><th>Datum</th><th>Kampaň</th><th>Účet</th><th class="n">Zhlédnutí</th><th class="n">Sazba USD</th><th class="n">Strop USD</th><th>Schváleno</th><th class="n">Výplata USD</th><th class="n">Kč</th></tr></thead><tbody></tbody>
+<tfoot><tr><td colspan="7"><b>Celkem schváleno</b></td><td class="n" id="su"></td><td class="n" id="sk"></td></tr></tfoot></table></div>
+<p><a href="sledovani-klipu.csv">Stáhnout prázdnou tabulku (CSV)</a> · řádky níže jsou příklad výpočtu, ne skutečné výsledky.</p>
+</div>
+<script>
+const R=[["2026-12-12","Samsung Galaxy Foldable","AI a byznys",42000,2,500,"ano"],["2026-12-13","Reddit Reviews","AI a byznys",18500,2,600,"ano"],["2026-12-14","Josh Fear","AI a byznys",9000,2,500,"čeká"]];
+let su=0;document.querySelector("#t tbody").innerHTML=R.map(r=>{const p=Math.min(r[3]/1000*r[4],r[5]);if(r[6]==="ano")su+=p;return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3].toLocaleString("cs-CZ")}</td><td class="n">${r[4].toFixed(2)}</td><td class="n">${r[5]}</td><td>${r[6]}</td><td class="n">${p.toFixed(2)}</td><td class="n">${Math.round(p*22.5).toLocaleString("cs-CZ")}</td></tr>`}).join("");
+document.getElementById("su").textContent=su.toFixed(2);document.getElementById("sk").textContent=Math.round(su*22.5).toLocaleString("cs-CZ")+" Kč";
+</script>
+
+<h2>5. Páka: sazby za listopad</h2>
+<div class="box">
+<p>K 30. 11. měl index 705 kampaní medián 1,35 USD (10. 11.: 1,09), ale u 440 kampaní, které běžely v obou měřeních, zůstal medián 1,50 USD; růst je hlavně jiným složením kampaní. Technologie mají medián 2,00 USD, finance 1,50, hudba 1,00. Kampaně typu UGC bez střihu mají medián 2,00 USD proti 1,40 u čistého clippingu a velké kampaně utratí asi o čtvrtinu méně, než je katalogová sazba.</p>
+<p><b>Rozhodnutí:</b> účet AI a byznys bere technologické kampaně a k nim 1–2 vlastní UGC videa týdně (Stylit a podobné), kde je sazba vyšší. Model zůstává na 30 Kč za 1 000 zhlédnutí, protože skutečně vyplácené sazby jsou pod katalogem.</p>
+<p class="src"><a href="https://contentrewards.com/articles/clipping-cpm-rates-november-2026.md">Content Rewards: sazby k 30. 11. 2026, 705 kampaní</a> · <a href="https://contentrewards.com/c/discover/high-paying.md">Content Rewards: kampaně nad 2 USD, 9. 12. 2026 (195 otevřených, medián nejvyšší sazby 2,00 USD)</a></p>
+</div>
+
+</div></body></html>

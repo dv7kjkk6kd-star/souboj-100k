@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hlídač paušálu · týden 02</title>
+<style>
+:root{--bg:#f4f5f6;--s:#fff;--ink:#14181c;--mu:#5b646d;--line:#d5dadf;--ac:#1f6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1114;--s:#171b20;--ink:#e7eaee;--mu:#9aa3ad;--line:#2b323a;--ac:#5aa0f0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}h1{font-size:30px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:0 0 6px}
+.mu{color:var(--mu)}.box{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--s)}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.src{font-size:13px;color:var(--mu)}a{color:var(--ac)}ol,ul{padding-left:20px}li{margin:3px 0}
+.mail{white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}article.box h2{margin-top:6px}
+video,img{max-width:100%;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+</style></head><body><div class="w">
+<p class="mu">Souboj o 100 000 · jezdec #6 Hlídač paušálu · odevzdávka týdne 02 (9. 12. 2026)</p>
+<h1>Verze Pro, část 1, a veřejná kalkulačka</h1>
+<p>Hotové: funkční <b>verze Pro, část 1</b> (měsíční zápis příjmů, ukládání v prohlížeči, upozornění na 80 / 90 / 100 % limitu pásma, odhad za rok a export CSV pro účetní) a <b>kalkulačka pásma jako samostatná veřejná stránka</b> s popisem pro vyhledávače a odkazem na Pro.</p>
+<div class="grid">
+<div class="box"><h3>Verze Pro, část 1</h3><p>Otevři a klikni na „Vyplnit ukázková data“. Při příjmech 502 000 Kč za půl roku a mixu 100 % činností s paušálem 60 % ukáže limit 1,5 mil. Kč a odhad za rok 1 004 000 Kč.</p><p><a href="pro.html">Otevřít ukázku Pro</a></p></div>
+<div class="box"><h3>Veřejná kalkulačka</h3><p>Samostatná stránka s titulkem a popisem pro vyhledávání „kalkulačka pásma paušální daně 2027“, tabulkou limitů, častými otázkami a odkazem na Pro.</p><p><a href="kalkulacka.html">Otevřít kalkulačku</a></p></div>
+</div>
+
+<h2>1. Co Pro část 1 umí</h2>
+<div class="scroll"><table><thead><tr><th>Funkce</th><th>Stav</th><th>Jak ověřeno</th></tr></thead><tbody>
+<tr><td>Zápis příjmů po měsících, kumulativně, % limitu</td><td>hotovo</td><td>přepočet v Node: 6 měsíců, 502 000 Kč, limit 1 500 000 Kč</td></tr>
+<tr><td>Limit podle pásma a mixu činností (pravidla 75 %)</td><td>hotovo</td><td>stejné jádro jako kalkulačka z týdne 00</td></tr>
+<tr><td>Upozornění na 80 / 90 / 100 % s měsícem překročení</td><td>hotovo</td><td>test: 950 000 Kč v 1. pásmu, 80 % v březnu, 90 % v dubnu</td></tr>
+<tr><td>Odhad za rok a varování na vyšší pásmo nebo konec režimu</td><td>hotovo</td><td>tempo 950 000 Kč za 4 měsíce vede nad 2 mil. Kč, režim nelze</td></tr>
+<tr><td>Uložení v prohlížeči (bez účtu)</td><td>hotovo</td><td>localStorage, při zákazu ukládání stránka funguje bez paměti</td></tr>
+<tr><td>Export CSV pro účetní (středníky, UTF-8 s BOM pro Excel)</td><td>hotovo</td><td>soubor prijmy-2027.csv</td></tr>
+<tr><td>E-mailová upozornění, faktury s QR</td><td>část 2 a 3</td><td>vyžaduje server a platební bránu</td></tr>
+</tbody></table></div>
+
+<h2>2. Ověření trhu: bezplatných kalkulaček je dost</h2>
+<div class="box">
+<p>Kalkulačku paušální daně pro rok 2027 už zdarma nabízí <a href="https://www.fakturoid.cz/kalkulacky/pausalni-dan">Fakturoid</a>, srovnání paušálu a výdajového paušálu pro 2026 a 2027 má <a href="https://norman.finance/cz/kalkulacky/pausalni-dan-kalkulacka">Norman</a> a kalkulačky vydávají i <a href="https://www.e15.cz/kalkulacky/kalkulacka-pausalni-dan-vs-zalohy-1429931">E15</a> a <a href="https://www.kurzy.cz/kalkulacka/pausalni-dan/">Kurzy.cz</a>. Nová doména se s nimi do 11. 1. 2027 ve vyhledávání neprosadí.</p>
+<p><b>Důsledek:</b> kalkulačka zůstává jako bezplatný vstup, ale nemá nést prodej. Prodej nese to, co bezplatné kalkulačky nedělají: <b>hlídání limitu během roku</b>. Nejvíc ho potřebují paušalisté blízko limitu a jejich účetní, kteří mají klientů desítky.</p>
+<p><b>Páka na příští týden:</b> licence pro účetní kanceláře (jeden přehled limitů všech klientů paušalistů). Cena 890 Kč pro OSVČ zůstává; parametry modelu se nemění, dokud nebude zdroj pro poptávku kanceláří.</p>
+</div>
+
+<h2>3. Co zbývá do spuštění</h2>
+<ol>
+<li>Týden 03: přehled více klientů pro účetní (import CSV, seřazení podle % limitu), ceník licence pro kanceláře.</li>
+<li>Týden 04: faktury s QR platbou (SPAYD), návody.</li>
+<li>Týden 05: testy, stránka a spuštění; ty jednou založíš platební bránu a doménu.</li>
+</ol>
+<p class="src">Zdroje pravidel: <a href="https://www.banky.cz/clanky/pausalni-dan-2027-prvni-pasmo-9-662-kc-druhe-a-treti-beze-zmeny/">Banky.cz</a> · <a href="https://www.e15.cz/pausalni-dan-2027">E15</a>. Nejde o daňové poradenství.</p>
+
+</div></body></html>

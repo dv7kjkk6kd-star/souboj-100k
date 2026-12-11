@@ -1,200 +1,30 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Souboj o 100 000</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-/* Layout: závodní časomíra. Nahoře tmavá tabule s lídrem a odpočtem, pod ní věž pořadí (timing tower),
-   graf kumulativního výdělku k cílové čáře 100 000 Kč, karty jezdců, pravidla, metodika a deník. */
-:root{
-  --bg:#eceef0; --surface:#ffffff; --ink:#101317; --muted:#59626c; --line:#d2d7dd;
-  --accent:#c8231a; --sel:#2a78d6; --trace:#bcc3ca;
-  --good:#1b7a46; --warn:#9a5c00;
-  --board:#121519; --board-ink:#f1f3f5; --board-dim:#9aa4ae; --led:#ffb81c;
-  --f-display:"Saira Condensed","Arial Narrow",Impact,sans-serif;
-  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0d1013; --surface:#161a1f; --ink:#e8ebee; --muted:#9aa4ae; --line:#2a3139;
-    --accent:#ff5d52; --sel:#3987e5; --trace:#3a434c;
-    --good:#4cc38a; --warn:#e3a646;
-    --board:#06080a; --board-ink:#f1f3f5; --board-dim:#8f99a3; --led:#ffb81c;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0d1013; --surface:#161a1f; --ink:#e8ebee; --muted:#9aa4ae; --line:#2a3139;
-  --accent:#ff5d52; --sel:#3987e5; --trace:#3a434c;
-  --good:#4cc38a; --warn:#e3a646;
-  --board:#06080a; --board-ink:#f1f3f5; --board-dim:#8f99a3; --led:#ffb81c;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.6vw,46px);font-weight:800}
-h3{font-size:22px;font-weight:700}
-p{margin:0}
-a{color:var(--sel)}
-.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-.small{font-size:14px;line-height:1.45}
-:focus-visible{outline:3px solid var(--led);outline-offset:2px}
-button{font:inherit;cursor:pointer}
-
-/* hlavička a tabule */
-header{padding:26px 0 0}
-.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(48px,10vw,120px);font-weight:800;letter-spacing:-.01em;margin:4px 0 16px}
-h1 em{font-style:normal;color:var(--accent)}
-.board{background:var(--board);color:var(--board-ink);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:0;border:1px solid var(--line)}
-.board > div{padding:4px 18px;border-left:1px solid #252b31;display:flex;flex-direction:column;gap:4px;min-width:0}
-.board > div:first-child{border-left:0;padding-left:0}
-.board .k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--board-dim)}
-.board .v{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3.4vw,38px);line-height:1;text-transform:uppercase}
-.board .v.led{font-family:var(--f-mono);font-weight:600;color:var(--led);font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
-.board .s{font-size:13px;color:var(--board-dim)}
-.lights{display:flex;gap:6px;margin-bottom:4px}
-.lights i{width:12px;height:12px;border-radius:50%;background:#2a2f35;display:block}
-.lights i.on{background:var(--accent)}
-.lede{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
-.lede p.big{font-size:20px;line-height:1.45;max-width:38em}
-.truth{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface);border-radius:8px;padding:14px 16px;display:grid;gap:6px}
-.truth b{font-family:var(--f-display);text-transform:uppercase;font-size:19px;letter-spacing:.02em}
-.truth .real{font-family:var(--f-mono);font-size:26px;font-weight:600}
-
-/* lepkavá lišta */
-nav.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-top:26px}
-nav.bar .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-nav.bar .links{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto}
-nav.bar .links a{flex:none;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px}
-nav.bar .links a:hover{color:var(--ink);background:var(--surface)}
-.scen{display:flex;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden;flex:none}
-.scen button{border:0;background:transparent;color:var(--ink);padding:6px 11px;font-weight:600;font-size:14px}
-.scen button + button{border-left:1.5px solid var(--ink)}
-.scen button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-
-section{padding:52px 0 0}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:end;margin-bottom:20px}
-.head p{color:var(--muted);max-width:40em}
-
-/* věž pořadí */
-.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
-td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-tbody tr{cursor:pointer}
-tbody tr:hover td{background:color-mix(in srgb,var(--sel) 6%,transparent)}
-tbody tr.is-sel td{background:color-mix(in srgb,var(--sel) 12%,transparent)}
-.pos{font-family:var(--f-display);font-weight:800;font-size:24px;width:44px}
-tr.p1 .pos{color:var(--accent)}
-.who{display:flex;gap:10px;align-items:center;min-width:200px}
-.bib{font-family:var(--f-mono);font-size:12px;font-weight:600;border:1.5px solid currentColor;border-radius:4px;padding:1px 5px;color:var(--muted);flex:none;min-width:36px;text-align:center}
-.who b{font-weight:600;display:block;line-height:1.2}
-.who span{font-size:13px;color:var(--muted);display:block;line-height:1.3}
-.pill{display:inline-flex;gap:5px;align-items:center;font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
-.pill.build{color:var(--warn)} .pill.wait{color:var(--muted)} .pill.sell{color:var(--good)} .pill.real{color:var(--accent)}
-.finish{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
-.finish.ok{color:var(--good)} .finish.no{color:var(--muted);font-weight:500}
-.lane{position:relative;height:12px;min-width:120px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px;overflow:hidden}
-.lane .fill{position:absolute;left:0;top:0;bottom:0;background:var(--trace);border-radius:3px}
-tr.p1 .lane .fill,tr.is-sel .lane .fill{background:var(--sel)}
-.lane .flag{position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(0deg,var(--ink) 0 3px,var(--surface) 3px 6px);opacity:.55}
-
-/* graf */
-.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;position:relative}
-.chartbox .top{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
-.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-#chart{width:100%;height:auto;display:block}
-#chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
-#chart .lbl{font-family:var(--f-body);font-weight:600;font-size:13px;fill:var(--ink)}
-.tip{position:absolute;pointer-events:none;background:var(--board);color:var(--board-ink);border-radius:8px;padding:10px 12px;font-size:13px;min-width:220px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none;z-index:3}
-.tip .d{font-family:var(--f-mono);font-size:11.5px;color:var(--board-dim);margin-bottom:4px}
-.tip .r{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px}
-.tip .r.s{color:#7fb6ff;font-weight:600}
-.sel-hint{font-size:13.5px;color:var(--muted)}
-
-/* karty jezdců */
-.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;align-content:start}
-.card.is-sel{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}
-.card .t{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.card h3{font-size:24px}
-.card .tag{color:var(--muted);font-size:15px}
-.card .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.card .mini div{padding:8px 8px 8px 0}
-.card .mini span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.card .mini b{font-family:var(--f-mono);font-size:15px;font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lab{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-ul.tight{margin:0;padding-left:17px;display:grid;gap:3px;font-size:14.5px}
-.bar{height:8px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--warn)}
-.bar.done i{background:var(--good)}
-.work{border-left:3px solid var(--sel);padding:2px 0 2px 10px;font-size:14.5px}
-.plan{display:grid;grid-template-columns:1fr;gap:2px;margin:0;font-size:14.5px;line-height:1.45;padding:10px 12px;background:color-mix(in srgb,var(--line) 25%,transparent);border-radius:8px}
-.plan dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:8px}
-.plan dt:first-child{padding-top:0}
-.plan dd{margin:0}
-.levers li::marker{content:"↑ ";color:var(--good)}
-
-details{border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:600;font-size:14.5px}
-summary::marker{color:var(--muted)}
-.params{width:100%;font-size:13.5px;margin-top:8px}
-.params td{padding:5px 0;border-bottom:1px dashed var(--line)}
-.params td:last-child{text-align:right;font-family:var(--f-mono)}
-.whatif{display:grid;gap:10px;margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:8px}
-.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;font-size:14px}
-.ctl output{font-family:var(--f-mono);font-size:13px;font-weight:600}
-.ctl input{grid-column:1/-1;width:100%;accent-color:var(--sel)}
-.whatif .res{font-family:var(--f-mono);font-size:14px;font-weight:600}
-.src{font-size:13px;color:var(--muted)}
-.src a{color:var(--muted)}
-
-/* pravidla, metodika, deník */
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
-.rules div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:6px;align-content:start}
-.rules b{font-family:var(--f-display);text-transform:uppercase;font-size:19px;font-weight:700}
-.rules .no{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
-.prose{max-width:70ch;display:grid;gap:12px}
-.formula{font-family:var(--f-mono);font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre}
-.log{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.log div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.log div:last-child{border-bottom:0}
-.log time{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 48px;color:var(--muted);font-size:13.5px}
-footer .wrap{display:grid;gap:6px}
-
-@media (max-width:820px){
-  .board{grid-template-columns:1fr 1fr}
-  .board > div:nth-child(3){border-left:0;padding-left:0}
-  .board > div:nth-child(n+3){margin-top:12px}
-  .lede,.head{grid-template-columns:1fr}
-}
-@media (max-width:480px){
-  .two{grid-template-columns:1fr}
-  .log div{grid-template-columns:1fr;gap:2px}
-  .cards{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
-</style>
+<meta name="description" content="Čtrnáct způsobů online výdělku, jeden cíl: kdo první vydělá 100 000 Kč čistého do prázdnin 2027. Práci odvádí Claude, ty se díváš.">
+<meta name="theme-color" content="#ff5b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Souboj o 100 000">
+<meta property="og:description" content="Čtrnáct způsobů online výdělku, jeden cíl: kdo první vydělá 100 000 Kč čistého do prázdnin 2027. Práci odvádí Claude, ty se díváš.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/souboj-100k/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/souboj-100k/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-boot>try{var t=localStorage.getItem('souboj-theme');if(t)document.documentElement.dataset.theme=t;if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
-
+<body data-page="home" data-root="">
 <script>
 /* ===== DATA SOUBOJE: týdenní běhy Clauda přepisují jen tento objekt (viz AGENT.md) ===== */
 const DATA = {
@@ -204,10 +34,10 @@ const DATA = {
     "target": 100000,
     "maxContestants": 15,
     "week": 2,
-    "updated": "6. 12. 2026",
+    "updated": "9. 12. 2026",
     "nextA": "neděle 13. 12. 2026 večer",
-    "nextB": "středa 2. 12. 2026 večer",
-    "status": "Běh A (týden 01) odevzdal práci za všech 7 jezdců skupiny A; Webová dílna má hotový seznam 20 firem a ukázku Plus, AI workshopy dokončily výrobu. V realistickém scénáři vedou AI workshopy s 100 000 Kč 28. 5. 2027, Webová dílna je druhá o den později (29. 5. 2027)."
+    "nextB": "středa 16. 12. 2026 večer",
+    "status": "Běh B (týden 02) odevzdal práci za všech 7 jezdců skupiny B; Hlídač paušálu má funkční verzi Pro, část 1, a Kanál o autech tři hotová videa. V realistickém scénáři dál vedou AI workshopy s 100 000 Kč 28. 5. 2027, Webová dílna je druhá (29. 5. 2027)."
   },
   "scenarios": {
     "pes": {
@@ -708,14 +538,14 @@ const DATA = {
       "plan": {
         "zakaznik": "OSVČ v paušálním režimu a ti, kdo o něm uvažují (limity pásem 1 / 1,5 / 2 mil. Kč).",
         "nabidka": "Kalkulačka pásma zdarma. Verze Pro za 890 Kč ročně: měsíční zápis příjmů a hlídání limitu pásma, upozornění na 80/90/100 %, faktury s QR platbou, export pro účetní.",
-        "kanal": "Vyhledávání (paušální daň 2027, limity pásem), bezplatná kalkulačka jako vstup.",
+        "kanal": "Bezplatná kalkulačka jako vstup (konkurují jí kalkulačky Fakturoidu, Normanu a E15), prodej přes hlídání limitu během roku a přes účetní kanceláře.",
         "prvni": "Kalkulačku spustit do 28. 12. 2026, dva týdny před termínem přihlášek 11. 1. 2027, kdy lidé pásma řeší.",
         "ekonomika": "890 Kč minus 6 % a 12 Kč, zbývá asi 825 Kč. Hosting a doména 60 Kč týdně."
       },
       "levers": [
-        "Termín 11. 1. 2027: kalkulačka musí být venku do 28. 12.",
-        "Cena 890 Kč ročně je pod polovinou nejlevnějšího Fakturoidu",
-        "Licence pro účetní kanceláře a provize za doporučení"
+        "Platí se jen za hlídání limitu během roku: bezplatné kalkulačky 2027 už mají Fakturoid, Norman i E15",
+        "Licence pro účetní kanceláře: jeden přehled limitů všech klientů paušalistů",
+        "Cena 890 Kč ročně je pod polovinou nejlevnějšího Fakturoidu"
       ],
       "claude": [
         "Napíše aplikaci a výpočetní jádro",
@@ -732,7 +562,7 @@ const DATA = {
       "autonomy": 80,
       "build": {
         "weeks": 5,
-        "progress": 20
+        "progress": 40
       },
       "setup": 1,
       "sale": {
@@ -745,13 +575,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 60,
-      "why": "Paušální daň 2027 je 9 662 / 16 745 / 27 139 Kč měsíčně podle pásma, přihlásit se nebo změnit pásmo je nutné do 11. 1. 2027. Nejlevnější placený Fakturoid stojí 182–199 Kč měsíčně, úzký nástroj pro paušalisty za 890 Kč ročně je pod polovinou. Model počítá se 3 licencemi týdně po čtyřech měsících náběhu.",
+      "why": "Paušální daň 2027 je 9 662 / 16 745 / 27 139 Kč měsíčně podle pásma, přihlásit se nebo změnit pásmo je nutné do 11. 1. 2027. Nejlevnější placený Fakturoid stojí 182–199 Kč měsíčně, úzký nástroj pro paušalisty za 890 Kč ročně je pod polovinou. Model počítá se 3 licencemi týdně po čtyřech měsících náběhu. Bezplatné kalkulačky paušální daně 2027 už nabízí Fakturoid, Norman, E15 i Kurzy.cz, proto prodej nese až hlídání limitu během roku, ne kalkulačka.",
       "risks": [
         "Silná konkurence fakturačních aplikací",
         "Chyba ve výpočtu daně poškodí důvěru",
         "Nejdelší výroba ze všech"
       ],
-      "next": "Verze Pro, část 1: měsíční zápis příjmů, uložení v prohlížeči, upozornění na 80/90/100 % limitu a export CSV. Kalkulačka jako samostatná veřejná stránka.",
+      "next": "Přehled více klientů pro účetní kanceláře (import CSV, řazení podle % limitu, upozornění), ceník licence pro kanceláře a podklady pro faktury s QR platbou (formát SPAYD).",
       "sources": [
         {
           "t": "E15: paušální daň 2027",
@@ -768,6 +598,10 @@ const DATA = {
         {
           "t": "Fakturoid ceník",
           "u": "https://fakturoid.cz/cenik"
+        },
+        {
+          "t": "Fakturoid: bezplatná kalkulačka paušální daně 2027",
+          "u": "https://www.fakturoid.cz/kalkulacky/pausalni-dan"
         }
       ],
       "work": [
@@ -779,6 +613,11 @@ const DATA = {
           "w": 0,
           "text": "Hotové výpočetní jádro paušální daně 2027 (pásma 9 662 / 16 745 / 27 139 Kč, limity 1 / 1,5 / 2 mil. Kč, přirážka EET OFF), funkční kalkulačka pásma s hlídáním rezervy a specifikace verze Pro.",
           "file": "prace/saas/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "Funkční verze Pro, část 1 (měsíční zápis příjmů v prohlížeči, upozornění na 80/90/100 % limitu, odhad za rok, export CSV; logika ověřená v Node) a kalkulačka pásma jako samostatná veřejná stránka.",
+          "file": "prace/saas/tyden-02.html"
         }
       ],
       "real": {}
@@ -792,15 +631,15 @@ const DATA = {
       "tag": "Tabulky a šablony: evidence příjmů, rozpočet, faktury, plánovač. Česky na Gumroadu, anglicky na Etsy.",
       "plan": {
         "zakaznik": "Čeští OSVČ (evidence příjmů, paušál) a zahraniční kupci na Etsy (rozpočet, plánovač).",
-        "nabidka": "Nejdřív 6 šablon pro Google Sheets a Excel, pak 30 a víc. Česky za 249 Kč na Gumroadu, anglicky za 10 USD na Etsy.",
+        "nabidka": "Nejdřív 6 šablon pro Google Sheets a Excel, pak 30 a víc. Česky za 249 Kč na Gumroadu, anglicky za 12 USD na Etsy.",
         "kanal": "Vyhledávání na Etsy (anglicky), Gumroad a odkaz z Hlídače paušálu (česky).",
         "prvni": "Leden: rozpočtové šablony mají nejvyšší poptávku na začátku roku.",
         "ekonomika": "249 Kč minus asi 13 % a 19 Kč, zbývá asi 198 Kč."
       },
       "levers": [
-        "Nahrát rozpočtové šablony do poloviny prosince, 6–8 týdnů před lednovou sezónou",
-        "Balíček OSVČ za 490 Kč zvyšuje průměrnou objednávku",
-        "Česká verze nemá konkurenci anglických šablon"
+        "Lednová sezóna: rozpočtové plánovače na Etsy v lednu +80–120 %, nahrát ještě v prosinci",
+        "Anglická verze za 12 USD: rozpočtové plánovače se na Etsy prodávají za 15–30 USD",
+        "Balíček OSVČ za 490 Kč zvyšuje průměrnou objednávku"
       ],
       "claude": [
         "Udělá 6–30 šablon",
@@ -817,7 +656,7 @@ const DATA = {
       "autonomy": 90,
       "build": {
         "weeks": 3,
-        "progress": 34
+        "progress": 67
       },
       "setup": 1,
       "sale": {
@@ -836,7 +675,7 @@ const DATA = {
         "Etsy od 22. 10. 2026 zakázal vzory a návody vytvořené AI, pravidla je nutné hlídat",
         "Bez recenzí Etsy nový obchod skoro neukazuje"
       ],
-      "next": "Šablony Rodinný rozpočet 2027 (CZ) a Monthly Budget Spreadsheet 2027 (EN pro Etsy) s popisky a klíčovými slovy, připravené k nahrání do poloviny prosince.",
+      "next": "Freelancer Income & Expense Tracker a Debt Snowball Tracker (EN pro Etsy) a Balíček OSVČ za 490 Kč (faktura s QR platbou, kalkulace zakázky) s popisky a klíčovými slovy.",
       "sources": [
         {
           "t": "InsightAgent: prodeje digitálních produktů na Etsy",
@@ -853,6 +692,10 @@ const DATA = {
         {
           "t": "Etsy poplatky 2026",
           "u": "https://checkoutpage.com/blog/etsy-fees"
+        },
+        {
+          "t": "InsightAgent: lednové prodeje na Etsy",
+          "u": "https://www.insightagent.app/guides/etsy-sales-january-post-holiday-slump"
         }
       ],
       "work": [
@@ -864,6 +707,11 @@ const DATA = {
           "w": 0,
           "text": "Průzkum kategorií na Etsy, 30 kandidátů, výběr 6 produktů a hotová šablona Evidence příjmů paušalisty 2027 (Excel se vzorci a hlídáním limitu pásma; vzorce jsou na stránce práce).",
           "file": "prace/sablony/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "Hotové tabulky Rodinný rozpočet 2027 (CZ) a Monthly Budget Spreadsheet 2027 (EN) v Excelu s plánem, zápisem výdajů a ročním přehledem (vzorce přepočtené v LibreOffice), popisky a klíčová slova pro Gumroad a Etsy.",
+          "file": "prace/sablony/tyden-02.html"
         }
       ],
       "real": {}
@@ -883,9 +731,9 @@ const DATA = {
         "ekonomika": "149 Kč minus 15 % Forendors (včetně DPH), zbývá asi 127 Kč za předplatitele měsíčně."
       },
       "levers": [
-        "Forendors místo Substacku: nižší poplatek a platba v korunách",
-        "Roční předplatné se slevou snižuje odchody",
-        "Sponzor z oboru (aukční dům, prodejce zlata)"
+        "Roční předplatné jako výchozí volba: investiční newslettery mají medián odchodů 11,7 % měsíčně",
+        "Sponzor z oboru (aukční dům, prodejce zlata)",
+        "Forendors: poplatek 15 % a platby v korunách"
       ],
       "claude": [
         "Každý týden sbírá data a píše číslo",
@@ -916,17 +764,17 @@ const DATA = {
       "rec": {
         "price": 149,
         "peak": 3,
-        "churn": 0.065,
+        "churn": 0.0845,
         "label": "předplatné / měs."
       },
       "costWeek": 0,
-      "why": "Forendors si bere 15 % včetně DPH, Substack s poplatky Stripe u 149 Kč asi 18 %. Čeští předplatitelé obsahu platí v průměru 159 Kč měsíčně a u tvůrce vydrží v průměru 362 dní. Model počítá se třemi novými platícími týdně po čtyřech měsících a 6,5 % odchodů měsíčně.",
+      "why": "Forendors si bere 15 % včetně DPH, Substack s poplatky Stripe u 149 Kč asi 18 %. Čeští předplatitelé obsahu platí v průměru 159 Kč měsíčně a u tvůrce vydrží v průměru 362 dní. Investiční newslettery mají podle beehiiv medián odchodů 11,7 % měsíčně a převádějí na placené 0,84 % čtenářů; model proto posunul odchody na 8,45 % (strop změny 30 %). Tři noví platící týdně po čtyřech měsících znamenají asi 360 nových bezplatných čtenářů týdně, což je odhad Clauda.",
       "risks": [
         "Placené newslettery v češtině mají malý trh",
         "Nesmí to být investiční doporučení",
         "Výnos přijde až s velkou základnou"
       ],
-      "next": "Vstupní stránka předplatného (úrovně, roční plán, časté dotazy) a 2. bezplatné číslo s aktuálními daty včetně rozhodnutí ČNB o limitech hypoték z 26. 11.",
+      "next": "3. bezplatné číslo (výsledky 64. eAukce mincí Aurea, hypotéky za listopad, kalendář na leden) a nabídka pro sponzora z oboru (formáty, ceny, text oslovení; neodesílat).",
       "sources": [
         {
           "t": "Substack: poplatky za placené předplatné",
@@ -943,6 +791,10 @@ const DATA = {
         {
           "t": "MediaGuru: průměrná platba 159 Kč",
           "u": "https://www.mediaguru.cz/forendors-za-podcasty-lide-v-prumeru-plati-159-kc-mesicne"
+        },
+        {
+          "t": "beehiiv: State of Paid Newsletters 2026",
+          "u": "https://www.beehiiv.com/blog/the-state-of-paid-newsletters-2026.md"
         }
       ],
       "work": [
@@ -954,6 +806,11 @@ const DATA = {
           "w": 0,
           "text": "Bezplatná ukázka čísla (hypotéky, ČNB, zlato, kalendář aukcí, vše se zdroji), popis předplatného a plán rubrik. Doporučen přechod na Forendors.",
           "file": "prace/newsletter/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "2. bezplatné číslo (ČNB 25. 11. nechala LTV 80 % a vypnuté DTI, sazba nových hypoték 5,15 %, zlato 84 285 Kč, kalendář aukcí a burz do 20. 12.) a vstupní stránka předplatného s úrovněmi, ročním plánem a častými dotazy.",
+          "file": "prace/newsletter/tyden-02.html"
         }
       ],
       "real": {}
@@ -973,9 +830,9 @@ const DATA = {
         "ekonomika": "Provize asi 194 Kč za nákup (6 % z 3 288 Kč). Doména a hosting 60 Kč týdně."
       },
       "levers": [
-        "Dárkové stránky před Dnem otců 20. 6. 2027",
-        "Videa Kanálu o autech posílají čtenáře na články",
-        "Prověrka ojetin má celoroční poptávku a 90denní atribuci"
+        "Dárkové stránky venku hned, aby se zaindexovaly do Dne otců 20. 6. 2027",
+        "Prověrka ojetin za 689–699 Kč má celoroční poptávku a 90denní atribuci",
+        "Videa Kanálu o autech posílají čtenáře na články"
       ],
       "claude": [
         "Vybere niku a partnerské programy",
@@ -992,7 +849,7 @@ const DATA = {
       "autonomy": 90,
       "build": {
         "weeks": 2,
-        "progress": 50
+        "progress": 100
       },
       "setup": 1,
       "sale": {
@@ -1011,7 +868,7 @@ const DATA = {
         "Odpovědi AI ve vyhledávání berou kliky",
         "Partnerské programy mohou provize snížit"
       ],
-      "next": "První 3 články: srovnání zážitkových jízd v supersportech, dárek pro milovníka aut, prověrka ojetiny podle VIN; s tabulkou cen a datem ověření.",
+      "next": "Další 3 články: dárek ke Dni otců, dárek k 18. narozeninám a jak poznat stočený tachometr; ověřit podmínky partnerských programů Cebia a carVertical.",
       "sources": [
         {
           "t": "CzechCrunch: síť Dognet",
@@ -1024,6 +881,14 @@ const DATA = {
         {
           "t": "carVertical: partnerský program",
           "u": "https://www.carvertical.com/cz/affiliate-program"
+        },
+        {
+          "t": "Slevomat: jízdy na okruhu, ceny",
+          "u": "https://www.slevomat.cz/praha/zabava-a-volny-cas/zazitkove-jizdy/jizda-na-okruhu"
+        },
+        {
+          "t": "Autohled.cz: carVertical a Cebia, ceny k 1. 12. 2026",
+          "u": "https://www.autohled.cz/magazin/recenze-carvertical-vs-cebia-autotracer-aby-nakup-ojetiny-nebyla-loterie/2495"
         }
       ],
       "work": [
@@ -1035,6 +900,11 @@ const DATA = {
           "w": 0,
           "text": "Vybraná nika zážitky s auty a výběr ojetiny (Zážitky.cz 6 %, průměrná objednávka 3 288 Kč), 30 klíčových slov s cílovými stránkami a struktura webu.",
           "file": "prace/affiliate/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "Tři celé články s tabulkami cen ověřenými 9. 12. 2026: srovnání jízd v supersportech (1 299–3 899 Kč), dárek pro milovníka aut, prověrka ojetiny podle VIN (Cebia 689 Kč, carVertical 699 Kč).",
+          "file": "prace/affiliate/tyden-02.html"
         }
       ],
       "real": {}
@@ -1054,9 +924,9 @@ const DATA = {
         "ekonomika": "Provize asi 156 Kč v modelu (Zážitky.cz průměrně 194 Kč za objednávku). Reklamy YouTube až po splnění prahu: 1 000 odběratelů a 8 000 hodin nebo 20 milionů zhlédnutí shorts."
       },
       "levers": [
-        "Zážitkové jízdy v supersportech jako hlavní partner: asi 194 Kč za objednávku",
-        "Delší videa (8+ minut) sbírají hodiny sledování pro reklamy YouTube",
-        "Vlastní záběry z burz veteránů místo typografie zvednou dosah"
+        "Odkaz v popisku na konkrétní zážitek k videu (Ferrari → kola na Masarykově okruhu); jízdy stojí 1 299–3 899 Kč",
+        "Videa o veteránech a ojetinách vedou na prověrku podle VIN s celoroční poptávkou",
+        "Delší videa (8+ minut) sbírají hodiny sledování pro reklamy YouTube"
       ],
       "claude": [
         "Píše scénáře a titulky",
@@ -1073,7 +943,7 @@ const DATA = {
       "autonomy": 50,
       "build": {
         "weeks": 2,
-        "progress": 60
+        "progress": 100
       },
       "setup": 1,
       "sale": {
@@ -1092,7 +962,7 @@ const DATA = {
         "YouTube nepeněží hromadně vyráběný obsah",
         "Video nesmí používat cizí záběry ani loga"
       ],
-      "next": "Shorts 02–04 jako hotová videa (Countach, F40, Tatra 603) s fakty ověřenými ve dvou zdrojích a popisky s partnerským odkazem.",
+      "next": "Shorts 05 (Škoda 110 R) a 06 (stočený tachometr) jako hotová videa a scénář delšího videa Proč Tatra dávala motor dozadu (8 minut) se zdroji.",
       "sources": [
         {
           "t": "YouTube: podmínky partnerského programu",
@@ -1105,6 +975,10 @@ const DATA = {
         {
           "t": "eHUB: partnerský program Zážitky.cz",
           "u": "https://ehub.cz/en/a97c245a-zazitky-cz"
+        },
+        {
+          "t": "Slevomat: jízdy na okruhu, ceny",
+          "u": "https://www.slevomat.cz/praha/zabava-a-volny-cas/zazitkove-jizdy/jizda-na-okruhu"
         }
       ],
       "work": [
@@ -1116,6 +990,11 @@ const DATA = {
           "w": 0,
           "text": "Plán kanálu na 6 týdnů, 5 scénářů shorts a první hotové video (35 s, 1080 × 1920) o Lamborghini Miura s popiskem a partnerským odkazem.",
           "file": "prace/video/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "Hotová videa Shorts 02–04 (Countach, F40, Tatra 603; 35 s, 1080 × 1920) s titulky, popisky s partnerským odkazem a fakty ověřenými ve dvou zdrojích.",
+          "file": "prace/video/tyden-02.html"
         }
       ],
       "real": {}
@@ -1233,8 +1112,8 @@ const DATA = {
         "ekonomika": "Asi 30 Kč za 1 000 zhlédnutí (vybrané kampaně 2–3 USD, medián všech 1,09 USD). 100 000 Kč tedy znamená zhruba 3,5 milionu zhlédnutí."
       },
       "levers": [
-        "Jen kampaně se sazbou 2 USD a víc a rozpočtem nad 5 000 USD",
-        "Účet AI a byznys: technologie a finance platí nejvíc",
+        "Technologické kampaně (medián 2,00 USD) a 1–2 vlastní UGC videa týdně (UGC 2,00 USD proti 1,40 u čistého clippingu)",
+        "Jen kampaně se sazbou 2 USD a víc a rozpočtem nad 5 000 USD; pozastavené hned vyřadit",
         "Dobré klipy použít i pro Kanál o autech"
       ],
       "claude": [
@@ -1265,13 +1144,13 @@ const DATA = {
       },
       "rec": null,
       "costWeek": 0,
-      "why": "Na Content Rewards měl k 10. 11. 2026 medián ze 707 kampaní sazbu 1,09 USD za 1 000 zhlédnutí, čtvrtina kampaní platí 2 USD a víc, technologie a zdraví mají medián 2 USD. Vybrané kampaně platí 2–3 USD, skutečně vyplácené sazby jsou ale nižší, proto model počítá s 30 Kč. Model počítá s 80 000 zhlédnutí týdně po třech měsících a 5 % na výplatu.",
+      "why": "K 30. 11. 2026 měl index 705 kampaní na Content Rewards medián 1,35 USD za 1 000 zhlédnutí (u kampaní běžících od 10. 11. beze změny 1,50 USD), technologie 2,00 USD, finance 1,50, hudba 1,00. Velké kampaně utratí asi o čtvrtinu méně než katalogová sazba a vzorek z 18. 11. ukázal 1,08 USD na 1 000 zhlédnutí, proto model počítá s 30 Kč. Model počítá s 80 000 zhlédnutí týdně po třech měsících a 5 % na výplatu.",
       "risks": [
         "Bez stříhání a nahrávání to nejde, Claude neumí sám nahrát video",
         "Kampaně schvalují jen klipy, které splní jejich pravidla",
         "Rozpočet kampaně může dojít dřív, než klip naběhne"
       ],
-      "next": "Aktualizovat výběr kampaní podle žebříčku z 26. 11., 10 dalších zadání klipů pro účet AI a byznys a tabulka pro sledování zhlédnutí a výplat.",
+      "next": "Čtvrteční kontrola katalogu (sazby, pauzy), 10 zadání pro účty Humor a Živá hudba podle aktivních kampaní a 2 scénáře vlastních UGC videí pro aplikace.",
       "sources": [
         {
           "t": "Content Rewards: sazby kampaní, listopad 2026",
@@ -1284,6 +1163,10 @@ const DATA = {
         {
           "t": "Content Rewards: nejlépe placené kampaně",
           "u": "https://contentrewards.com/articles/highest-paying-clipping-campaigns"
+        },
+        {
+          "t": "Content Rewards: sazby k 30. 11. 2026",
+          "u": "https://contentrewards.com/articles/clipping-cpm-rates-november-2026.md"
         }
       ],
       "work": [
@@ -1295,6 +1178,11 @@ const DATA = {
           "w": 0,
           "text": "Vybráno 5 kampaní se sazbou 2–3 USD a velkým zbývajícím rozpočtem, pravidla výběru, tři účty podle témat a tři zadání zkušebních klipů. Časy střihu se doplní z videí kampaní po připojení.",
           "file": "prace/clipping/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "Nový výběr kampaní k 8. 12. (Perplexity a Tim Chao pozastaveny; nově Samsung Galaxy Foldable a Reddit Reviews za 2 USD, Stylit UGC za 3 USD), 10 zadání klipů pro účet AI a byznys a tabulka zhlédnutí a výplat (CSV).",
+          "file": "prace/clipping/tyden-02.html"
         }
       ],
       "real": {}
@@ -1311,12 +1199,12 @@ const DATA = {
       "plan": {
         "zakaznik": "Místní podniky (kavárny, posilovny, kadeřnictví, autoservisy), které chtějí na TikTok a Reels, ale nemají na to čas. Sportovní kluby a spolky jako portfolio a cesta ke sponzorům.",
         "nabidka": "Podniky: 12 videí měsíčně (scénáře, střih, popisky, plán zveřejnění) za 4 900 Kč. Kluby: 8 videí za 2 900 Kč nebo zdarma, když službu zaplatí sponzor klubu.",
-        "kanal": "Vlastní ukázkový účet jedné komunity (např. amatérský hokej) jako portfolio a oslovení klubů v regionu.",
+        "kanal": "Vlastní ukázkový účet jedné komunity (amatérský hokej) jako portfolio a oslovení kaváren, restaurací a posiloven v Hradci Králové (Pardubice nechává Webové dílně).",
         "prvni": "Měsíc zdarma pro jeden klub výměnou za referenci a čísla dosahu.",
         "ekonomika": "4 900 Kč měsíčně za klienta, opakovaný příjem. Model počítá s odchodem 10 % klientů měsíčně."
       },
       "levers": [
-        "Prodávat místním podnikům za 4 900 Kč, kluby přes sponzora",
+        "Kavárny jako první segment: v Hradci Králové jich je 85 a většina z prvních výsledků nemá vlastní web",
         "Ukázkový účet z hokeje ukáže výsledky dřív než nabídka",
         "Opakovaný příjem: každý další klient zvyšuje měsíční výdělek"
       ],
@@ -1335,7 +1223,7 @@ const DATA = {
       "autonomy": 45,
       "build": {
         "weeks": 2,
-        "progress": 50
+        "progress": 100
       },
       "setup": 1,
       "sale": {
@@ -1359,7 +1247,7 @@ const DATA = {
         "Kluby mají malé rozpočty",
         "Kvalita stojí na záběrech, které klub dodá"
       ],
-      "next": "Stránka služby s ceníkem pro podniky, plán natáčení prvních 6 videí ukázkového účtu a přehled 20 místních podniků v jednom městě (obor, město, počet; bez kontaktů na osoby).",
+      "next": "Šablona měsíčního přehledu pro klienta (zhlédnutí, sledující, nejlepší video), nabídka pro sponzora klubu na 1 stranu a 6 scénářů pro kavárnu jako ukázka k prvnímu oslovení (neodesílat).",
       "sources": [
         {
           "t": "TikTok Creator Rewards: země k listopadu 2026",
@@ -1368,6 +1256,10 @@ const DATA = {
         {
           "t": "Kontentino: ceny balíčků správy sítí",
           "u": "https://www.kontentino.com/sk/blog/baliky-spravy-socialnych-sieti-pre-male-firmy/"
+        },
+        {
+          "t": "Firmy.cz: kavárny v Hradci Králové (85)",
+          "u": "https://www.firmy.cz/Restauracni-a-pohostinske-sluzby/Kavarny/kraj-kralovehradecky/hradec-kralove/"
         }
       ],
       "work": [
@@ -1379,6 +1271,11 @@ const DATA = {
           "w": 0,
           "text": "Ověřené ceny správy sítí (základní balíček 300–700 € měsíčně), nová cena 4 900 Kč pro místní podniky, plán ukázkového účtu o amatérském hokeji, 10 scénářů a dva texty oslovení (neodeslány).",
           "file": "prace/tiktok/tyden-00.html"
+        },
+        {
+          "w": 2,
+          "text": "Stránka služby s ceníkem (4 900 / 2 900 Kč, 2 videa zdarma), plán natáčení prvních 6 videí ukázkového účtu po záběrech a přehled cílových oborů v Hradci Králové (kavárny 85, restaurace 183, sportoviště 45).",
+          "file": "prace/tiktok/tyden-02.html"
         }
       ],
       "real": {}
@@ -1505,6 +1402,10 @@ const DATA = {
     {
       "date": "6. 12. 2026",
       "text": "Běh A (týden 01): odevzdali všichni. Webová dílna: seznam 20 firem v Pardubicích bez vlastního webu (ověřeno hodnocením na mapách a vyhledáním názvu), ukázka Autoservis U Lípy v balíčku Plus, veřejný ceník; výroba 30 → 80 %. Páka: Správa Plus 830 Kč měsíčně, průměrná správa 390 → 500 Kč. CV na klíč: profil na Fiverru (45 / 75 / 120 USD), německé CV, šablona dopisu; trh platí 100–250 USD. E-shopy do Německa: paušál se smlouvou, texty profilů, klíčová slova DE; cena 8 900 Kč potvrzena proti 0,05–0,15 USD za slovo. Kurz Excel + AI: lekce 2 a 3, prodejní stránka s licencí pro kanceláře 4 900 Kč; výroba 25 → 50 %. Průzkumy trhu: texty pro Fiverr a Upwork, ukázka monitoringu, report o gastru. AI workshopy: prezentace 20 snímků, záznamový list, pravidla AI, 3 oslovení; výroba 50 → 100 %; AI omnibus povinnost AI gramotnosti zmírňuje, nabídka proto stojí na doložitelném opatření. UGC videa: natáčecí listy, profil pro DE a AT (90 €, příplatky podle Influee), 5 oslovení. Pořadí: Webová dílna zkrátila odstup na 1 den (31. 5. → 29. 5. 2027), Kurz Excel + AI 10. → 9. před Hlídačem paušálu. Nový jezdec nepřibyl: příprava na přijímačky má silnou bezplatnou konkurenci (ČT, Deník) a placené kurzy jsou prezenční. Nikdo nevyřazen. SKUTECNOST.md nenačten, skutečné tržby žádné."
+    },
+    {
+      "date": "9. 12. 2026",
+      "text": "Běh B (týden 02): běh B týdne 01 (2. 12.) neproběhl, proto se plnily úkoly z týdne 00. Odevzdali všichni. Hlídač paušálu: verze Pro, část 1 (zápis příjmů, upozornění 80/90/100 %, export CSV) a veřejná kalkulačka; výroba 20 → 40 %; bezplatné kalkulačky 2027 už mají Fakturoid, Norman a E15, páka proto hlídání limitu během roku a licence pro účetní. Šablony: Rodinný rozpočet 2027 a Monthly Budget 2027 (xlsx, vzorce přepočtené); výroba 34 → 67 %; páka lednová sezóna na Etsy (+80–120 %), anglická verze za 12 USD. Investiční přehled: 2. číslo (ČNB 25. 11. pravidla beze změny, sazba 5,15 %, zlato 84 285 Kč) a vstupní stránka; odchody 6,5 → 8,45 % podle beehiiv (investiční newslettery 11,7 %), páka roční plán. Srovnávací web: 3 články s cenami ověřenými 9. 12.; výroba 50 → 100 %. Kanál o autech: hotové shorts Countach, F40, Tatra 603; výroba 60 → 100 %. Clipping: Perplexity a Tim Chao pozastaveny, nově Samsung a Reddit Reviews za 2 USD a Stylit UGC za 3 USD, 10 zadání, tabulka výplat. TikTok: stránka služby, plán 6 videí, cílové obory v Hradci Králové; výroba 50 → 100 %. Pořadí: Hlídač paušálu 10. → 9. před Kurzem Excel + AI, ostatní beze změny. Kanál o autech je počtvrté za sebou poslední a k 30. 6. má 12 % cíle, splňuje tedy podmínky vyřazení; zatím zůstává, protože jeho videa posílají čtenáře Srovnávacímu webu a jiný jezdec na jeho místo se nenašel. Nový jezdec nepřibyl: zpracování daňových přiznání OSVČ nemá zdroj pro cenu a sezónu nejde v modelu popsat. SKUTECNOST.md nenačten (GitHub bez přihlášení), skutečné tržby žádné."
     }
   ],
   "modelChanges": [
@@ -1619,144 +1520,18 @@ const DATA = {
       "what": "Průměrná správa 390 → 500 Kč měsíčně (+28 %): nová Správa Plus za 830 Kč s péčí o profil na mapách, model počítá se čtvrtinou klientů v ní; mikrofirmy platí za místní SEO a profil 100–500 USD měsíčně.",
       "src": "Beancount: rozpočty na místní SEO 2026",
       "u": "https://beancount.io/sk/blog/2026/07/26/local-seo-google-business-profile-budget-benchmarks-by-industry-guide"
+    },
+    {
+      "date": "9. 12. 2026",
+      "who": "Investiční přehled",
+      "what": "Odchod 6,5 → 8,45 % měsíčně (+30 %, strop týdenní změny): investiční newslettery mají podle beehiiv medián odchodů 11,72 % měsíčně.",
+      "src": "beehiiv: State of Paid Newsletters 2026",
+      "u": "https://www.beehiiv.com/blog/the-state-of-paid-newsletters-2026.md"
     }
   ]
 };
 /* ===== KONEC DAT ===== */
 </script>
-
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Soutěž až 15 způsobů online výdělku · autopilot: 2 běhy týdně, Claude pracuje, ty se díváš</p>
-    <h1>Souboj o <em>100 000</em></h1>
-    <div class="board" aria-label="Stav závodu">
-      <div>
-        <span class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="k">Vede</span>
-        <span class="v" id="b-leader">–</span>
-        <span class="s" id="b-leader-s"></span>
-      </div>
-      <div><span class="k">Cíl lídra</span><span class="v led" id="b-finish">–</span><span class="s" id="b-finish-s"></span></div>
-      <div><span class="k">Do prázdnin</span><span class="v led" id="b-days">–</span><span class="s" id="b-week"></span></div>
-      <div><span class="k">Aktualizace</span><span class="v led" id="b-upd">–</span><span class="s" id="b-next"></span></div>
-    </div>
-    <div class="lede">
-      <p class="big" id="status"></p>
-      <div class="truth">
-        <b>Model, ne výplata</b>
-        <span class="small">Částky v tabulce jsou odhady modelu. Skutečně se vydělává až po spuštění na tvých účtech.</span>
-        <span class="small muted">Skutečně vyděláno zatím:</span>
-        <span class="real" id="realsum">0 Kč</span>
-      </div>
-    </div>
-  </div>
-</header>
-
-<nav class="bar" aria-label="Sekce a scénář">
-  <div class="wrap">
-    <div class="links">
-      <a href="#poradi">Pořadí</a><a href="#graf">Graf</a><a href="#jezdci">Jezdci</a><a href="#pravidla">Pravidla</a><a href="#metodika">Jak se počítá</a><a href="#denik">Deník</a>
-    </div>
-    <div class="scen" role="group" aria-label="Scénář modelu" id="scen"></div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <section id="poradi">
-    <div class="head">
-      <h2>Pořadí</h2>
-      <p>Řazeno podle data, kdy jezdec dosáhne 100 000 Kč čistého. Kdo to do 30. 6. 2027 nestihne, řadí se podle částky k tomu dni. Klikni na řádek a uvidíš jeho křivku v grafu a kartu.</p>
-    </div>
-    <div class="scroll">
-      <table>
-        <thead><tr>
-          <th>Poz.</th><th>Jezdec</th><th>Stav</th><th>100 000 Kč</th><th class="n">Odstup</th><th class="n">K 30. 6.</th><th>Dráha k cíli</th><th class="n">Autonomie</th><th class="n">Tvůj čas</th>
-        </tr></thead>
-        <tbody id="tower"></tbody>
-      </table>
-    </div>
-    <p class="small muted" style="margin-top:8px">Autonomie: podíl práce, který Claude udělá sám. Tvůj čas: hodiny týdně po spuštění. Dráha: kolik z cíle jezdec ujede do 30. 6.</p>
-  </section>
-
-  <section id="graf">
-    <div class="head">
-      <h2>Cesta k cíli</h2>
-      <p>Kumulativní čistý výdělek podle modelu. Vybraný jezdec je modře, ostatní šedě. Přejeď grafem pro hodnoty v daném týdnu.</p>
-    </div>
-    <div class="chartbox" id="chartbox">
-      <div class="top">
-        <span class="sel-hint" id="sel-hint"></span>
-        <span class="legend"><span><i style="background:var(--sel)"></i>Vybraný jezdec</span><span><i style="background:var(--trace)"></i>Ostatní</span><span><i style="background:var(--accent)"></i>Cíl 100 000 Kč</span></span>
-      </div>
-      <svg id="chart" viewBox="0 0 1060 420" role="img" aria-label="Kumulativní výdělek jezdců v čase"></svg>
-      <div class="tip" id="tip"></div>
-    </div>
-  </section>
-
-  <section id="jezdci">
-    <div class="head">
-      <h2>Jezdci</h2>
-      <p>Každý jezdec: komu prodává, co nabízí, kudy najde zákazníky, kolik vydělá na jednom prodeji a čím může vydělat víc. Posuvníky „Co kdyby“ jen přepočítají odhad u tebe v prohlížeči, data nemění.</p>
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section id="pravidla">
-    <div class="head">
-      <h2>Pravidla</h2>
-      <p>Soutěž je nastavená jako profesionální práce: odevzdává se každý týden, model se mění jen s důkazem a skutečné tržby přebíjí odhad.</p>
-    </div>
-    <div class="rules">
-      <div><span class="no">01</span><b>Cíl</b><span>100 000 Kč čistého (po poplatcích platforem a přímých nákladech, před daní z příjmu). Co nejdřív, nejpozději 30. 6. 2027.</span></div>
-      <div><span class="no">02</span><b>Poctivě</b><span>Jen legální metody. Žádný spam, falešné recenze, kopírování cizího obsahu, obchodování s akciemi a kryptoměnami ani sázky. Nápad, který potřebuje tvoje peníze, smí mít vstupní vklad nejvýš 5 000 Kč a ten se odečte od výdělku.</span></div>
-      <div><span class="no">03</span><b>Práci dělá Claude</b><span>Ty jen to, co musí udělat člověk: účet, výplaty, odeslání zpráv pod tvým jménem, hovor s klientem. Tvůj čas je u každého vidět.</span></div>
-      <div><span class="no">04</span><b>Odevzdávka</b><span>Každý týden každý jezdec odevzdá konkrétní kus práce. Kdo neodevzdá, jeho start se posouvá o týden.</span></div>
-      <div><span class="no">05</span><b>Model s důkazem</b><span>Parametr se smí změnit jen se zdrojem a zápisem v deníku, nejvýš o 30 % za týden.</span></div>
-      <div><span class="no">06</span><b>Skutečnost vyhrává</b><span>Jakmile jezdec reálně prodává, počítají se skutečné tržby místo odhadu.</span></div>
-      <div><span class="no">07</span><b>Pořadí</b><span>Dřívější datum 100 000 Kč v realistickém scénáři. Při shodě vyhrává ten, kdo potřebuje méně tvého času.</span></div>
-      <div><span class="no">08</span><b>Vyhlášení</b><span>Vítěz se vyhlásí v neděli 4. 7. 2027 v deníku i na tabuli.</span></div>
-      <div><span class="no">09</span><b>Co nejvíc peněz</b><span>Každý jezdec každý týden hledá páku s největším dopadem na výdělek. Smí změnit cenu, obor nebo kanál, když to doloží zdrojem.</span></div>
-      <div><span class="no">10</span><b>Autopilot</b><span>Skupina B (#6–10) pracuje ve středu, skupina A (#1–5) v neděli. Na nic se tě neptá; co musí udělat člověk, model předpokládá.</span></div>
-      <div><span class="no">11</span><b>Nové nápady</b><span>Každý běh hledá lepší způsoby výdělku. Když Claude najde plán, který podle modelu vydělá víc než nejslabší jezdec, přidá ho jako nového jezdce, nejvýš do 15. Jezdce bez šance smí vyřadit.</span></div>
-    </div>
-  </section>
-
-  <section id="metodika">
-    <div class="head">
-      <h2>Jak se počítá</h2>
-      <p>Žádná náhoda: stejné vstupy dají vždy stejný výsledek. Mění se jen tím, co Claude reálně odvede a co zjistí.</p>
-    </div>
-    <div class="prose">
-      <p><b>Start prodeje.</b> Každý jezdec potřebuje určitý počet týdnů práce, než má co prodávat. Hotovost v procentech se zvedá s každou odevzdávkou. Po dokončení počítá model s týdnem na tvoje spuštění (účet, výplaty).</p>
-      <p><b>Náběh.</b> Prodeje nezačnou hned na maximu. Model je zvedá rovnoměrně od nuly po špičku za počet týdnů náběhu.</p>
-      <div class="formula" id="formula">čistý týden = prodeje × (cena × (1 − poplatek) − pevný poplatek)
-             + předplatitelé × měsíční cena × 12/52 × (1 − poplatek)
-             − náklady za týden
-
-prodeje(t)   = špička × scénář × min(1, (t + 1) / náběh)      t = týdny od spuštění
-předplatitelé = minulý týden × (1 − odchod/4,33) + noví za týden</div>
-      <p><b>Scénáře.</b> Opatrný: polovina prodejů a start o 2 týdny později. Realistický: parametry jak jsou. Optimistický: 1,6× prodejů. Pořadí se vyhlašuje podle realistického.</p>
-      <p><b>Odkud jsou čísla.</b> Poplatky platforem a podmínky YouTube jsou z ověřených zdrojů u každého jezdce. Počty prodejů jsou odhady Clauda podle benchmarků (míra odpovědí na e-maily, průměrný příjem prodejců na Etsy). Každý týden je Claude zpřesňuje podle průzkumu trhu, se zdrojem v deníku.</p>
-      <p><b>Co model neumí.</b> Neví, jestli konkrétní produkt lidi chtějí. To ukáže až skutečný prodej, proto je nejcennější krok spustit vedoucího jezdce naostro.</p>
-    </div>
-  </section>
-
-  <section id="denik">
-    <div class="head">
-      <h2>Deník závodu</h2>
-      <p>Každý týdenní běh sem zapíše, co se udělalo, co se změnilo v modelu a proč.</p>
-    </div>
-    <div class="log" id="log"></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Stránku dvakrát týdně (středa a neděle večer) aktualizuje Claude podle souboru AGENT.md. Částky jsou modelové odhady, ne skutečné příjmy, dokud je neuvidíš v řádku „Skutečně vyděláno“.</span>
-    <span>Nejde o finanční ani daňové poradenství. Skutečné podnikání v Česku vyžaduje živnostenský list a přiznání příjmů.</span>
-  </div>
-</footer>
-
 <script>
 /* ===== MODEL (čisté funkce, bez DOM) ===== */
 const DAY = 864e5;
@@ -1830,251 +1605,82 @@ function standings(scKey, now){
 
 if (typeof module !== "undefined") module.exports = { DATA, simulate, standings, launchWeek, DEADLINE_DAY, START };
 </script>
+<main>
 
-<script>
-/* ===== VYKRESLENÍ ===== */
-if (typeof document !== "undefined") (function(){
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-  const NOW = DATA.meta.week;
-  let scen = "real", selected = null, rows = [];
-  try { const s = localStorage.getItem("souboj-scen"); if (s && DATA.scenarios[s]) scen = s; } catch(e) {}
-  const dayDate = d => new Date(START.getTime() + d * DAY);
+<section class="hero" aria-labelledby="h1">
+  <canvas id="shader" aria-hidden="true"></canvas>
+  <span class="floaty" style="left:5%;top:16%" aria-hidden="true">🏁</span>
+  <span class="floaty" style="right:6%;top:20%;animation-delay:-2s" aria-hidden="true">💸</span>
+  <span class="floaty" style="right:12%;bottom:18%;animation-delay:-4s" aria-hidden="true">🏎️</span>
+  <span class="floaty" style="left:44%;top:8%;animation-delay:-1s" aria-hidden="true">⏱️</span>
+  <div class="wrap">
+    <span class="eyebrow"><i></i>Závod 14 způsobů online výdělku · sezóna 2026/27</span>
+    <h1 id="h1" class="split dash" data-auto>Kdo první <span class="k">100 000?</span></h1>
+    <p class="typer"><span class="sr">Na trati jsou weby, kurzy, videa, šablony a další.</span><span aria-hidden="true">Dnes jede: <b id="typed"></b><span class="cur"></span></span></p>
+    <p class="lead reveal">Přestaň hádat, co vydělá. Nech je závodit. Claude za každého jezdce každý týden odvede skutečnou práci, model přepočítá pořadí a ty jen sleduješ, kdo první protne cíl.</p>
+    <div class="cta reveal">
+      <a class="btn primary mag" href="poradi/index.html">Kdo teď vede? <span aria-hidden="true">→</span></a>
+      <a class="btn ghost mag" href="simulator/index.html">Postav vlastního jezdce</a>
+      <a class="ring-badge" href="simulator/index.html" aria-label="Postav vlastního jezdce v simulátoru">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="rb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#rb" textLength="286" lengthAdjust="spacing">ZKUS SI TO · SOUBOJ O 100 000 ·</textPath></text></svg>
+        <span aria-hidden="true">🎛️</span>
+      </a>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
 
-  // přepínač scénářů
-  $("scen").innerHTML = Object.entries(DATA.scenarios).map(([k, s]) => `<button type="button" data-k="${k}" aria-pressed="${k===scen}">${s.name}</button>`).join("");
-  $("scen").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    scen = b.dataset.k; try { localStorage.setItem("souboj-scen", scen); } catch(e) {}
-    $("scen").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === scen));
-    render();
-  });
+<div class="mqwrap">
+  <div class="marquee a" aria-hidden="true"><div class="track" id="mq1"></div></div>
+  <div class="marquee b" aria-hidden="true"><div class="track" id="mq2"></div></div>
+</div>
 
-  function status(c, r){
-    if (c.status === "retired") return '<span class="pill wait">✕ Vyřazen</span>';
-    const fresh = c.added != null && NOW - c.added < 3 ? '<span class="pill sell" style="margin-right:4px">Nový</span>' : "";
-    return fresh + basicStatus(c, r);
-  }
-  function basicStatus(c, r){
-    const hasReal = c.real && Object.keys(c.real).length;
-    if (hasReal) return '<span class="pill real">● Prodává naostro</span>';
-    if (c.build.progress < 100) return `<span class="pill build">◐ Staví ${c.build.progress} %</span>`;
-    if (NOW < r.L) return '<span class="pill wait">○ Čeká na spuštění</span>';
-    return '<span class="pill sell">● Prodává (model)</span>';
-  }
+<section class="s-navy">
+  <div class="blob" data-speed=".12" style="width:420px;height:420px;background:var(--orange);right:-140px;top:-60px"></div>
+  <div class="blob" data-speed="-.1" style="width:360px;height:360px;background:var(--cobalt);left:-140px;bottom:-60px"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" style="color:var(--lime)"><i></i>Přehraj si sezónu</span><h2 class="split">Start · cíl · prázdniny</h2></div>
+      <p>Šest nejrychlejších jezdců na jedné dráze. Klikni na start a uvidíš, jak se podle modelu přetahují o 100 000 Kč až do 30. 6. 2027.</p>
+    </div>
+    <div class="track-box reveal">
+      <canvas id="homeRace" style="height:380px" aria-label="Animovaný závod šesti nejrychlejších jezdců k 100 000 Kč"></canvas>
+      <div class="scrub"><button type="button" class="btn lime mag" id="homePlay">🚦 Start závodu</button><output id="homeWk" aria-live="polite"></output><span id="homeMsg" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
 
-  function renderBoard(){
-    const lead = rows[0];
-    $("b-leader").textContent = lead.c.name;
-    const active = DATA.contestants.filter(c => c.status !== "retired").length;
-    $("b-leader-s").textContent = "Startovní číslo " + lead.c.bib + " · " + active + " jezdců na trati · scénář " + DATA.scenarios[scen].name.toLowerCase();
-    if (lead.r.hit){ $("b-finish").textContent = fmtD(dayDate(lead.r.hitDay)); $("b-finish-s").textContent = "kdy by měl 100 000 Kč"; }
-    else { $("b-finish").textContent = kcs(lead.r.atDeadline); $("b-finish-s").textContent = "k 30. 6. 2027, cíl nestihne"; }
-    const today = new Date(); const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    const days = Math.max(0, Math.round((DEADLINE - t) / DAY));
-    $("b-days").textContent = days + " dní";
-    $("b-week").textContent = "Týden " + NOW + " z " + Math.floor(DEADLINE_DAY / 7);
-    $("b-upd").textContent = DATA.meta.updated;
-    $("b-next").textContent = "Další běh: B " + DATA.meta.nextB.replace(" večer","") + " · A " + DATA.meta.nextA.replace(" večer","");
-    const lit = Math.min(5, Math.round(NOW / Math.floor(DEADLINE_DAY / 7) * 5));
-    $("lights").querySelectorAll("i").forEach((i, k) => i.classList.toggle("on", k < Math.max(1, lit)));
-    $("status").textContent = DATA.meta.status;
-    const realSum = DATA.contestants.reduce((s, c) => s + Object.values(c.real || {}).reduce((a, b) => a + Number(b), 0), 0);
-    $("realsum").textContent = kc(realSum);
-  }
+<section>
+  <div class="wrap">
+    <p class="caption reveal"><span class="g">Žádné sliby ze sociálních sítí.</span> Každý týden skutečná práce a pořadí, které se <span class="hl">dá ověřit</span>.</p>
+    <p class="lead reveal" id="status" style="margin-top:28px"></p>
+    <p class="small muted" id="upd"></p>
+  </div>
+</section>
 
-  function renderTower(){
-    const lead = rows[0].r;
-    $("tower").innerHTML = rows.map((x, i) => {
-      const { c, r } = x;
-      let finish, gap = "–";
-      if (r.hit) finish = `<span class="finish ok">${fmtD(dayDate(r.hitDay))}</span>`;
-      else if (r.hitDay != null) finish = `<span class="finish no">až ${fmtD(dayDate(r.hitDay))}</span>`;
-      else finish = `<span class="finish no">ani do 3 let</span>`;
-      const out = c.status === "retired";
-      if (i > 0 && !out){
-        if (lead.hitDay != null && r.hitDay != null) gap = "+" + Math.round((r.hitDay - lead.hitDay) / 7) + " týd.";
-        else gap = "−" + kcs(lead.atDeadline - r.atDeadline);
-      }
-      const pct = Math.max(0, Math.min(100, r.atDeadline / DATA.meta.target * 100));
-      return `<tr style="${out?'opacity:.55':''}" class="${i===0?'p1':''} ${selected===c.id?'is-sel':''}" data-id="${c.id}" tabindex="0" aria-label="${esc(c.name)}, pozice ${i+1}">
-        <td class="pos">${out ? "–" : i+1}</td>
-        <td><div class="who"><span class="bib">#${c.bib}</span><div><b>${esc(c.name)}</b><span>${esc(c.short)}</span></div></div></td>
-        <td>${status(c, r)}</td>
-        <td>${finish}</td>
-        <td class="n">${gap}</td>
-        <td class="n">${kc(r.atDeadline)}</td>
-        <td><div class="lane" title="${Math.round(pct)} % cíle k 30. 6."><span class="fill" style="width:${pct}%"></span><span class="flag"></span></div></td>
-        <td class="n">${c.autonomy} %</td>
-        <td class="n">${c.youWeek.toLocaleString("cs-CZ")} h</td>
-      </tr>`;
-    }).join("");
-  }
+<section class="s-orange" id="kapitoly">
+  <div class="wrap">
+    <div class="head"><h2 class="split">Vyber si zastávku</h2><p>Každé téma má vlastní stránku. Šipkami ← → na klávesnici přejdeš na další.</p></div>
+    <div class="bento">
+      <a class="card c-navy tilt span3" href="poradi/index.html"><span class="emoji" aria-hidden="true">🏁</span><span class="no">01</span><h3>Pořadí</h3><p>Věž pořadí, graf cesty k cíli a noční okruh, který přehraješ týden po týdnu.</p><span class="go">Kdo vede <span>→</span></span></a>
+      <a class="card c-lime tilt span3" href="jezdci/index.html"><span class="emoji" aria-hidden="true">🏎️</span><span class="no">02</span><h3>Jezdci</h3><p>Komu prodávají, za kolik, co odevzdali. U každého posuvníky „Co kdyby“.</p><span class="go">Poznej jezdce <span>→</span></span></a>
+      <a class="card c-cobalt tilt span2" href="simulator/index.html"><span class="emoji" aria-hidden="true">🎛️</span><span class="no">03</span><h3>Tvůj jezdec</h3><p>Nastav cenu a prodeje a zjisti, kdy bys měl 100 000 Kč.</p><span class="go">Spočítej si <span>→</span></span></a>
+      <a class="card c-pink tilt span2" href="pravidla/index.html"><span class="emoji" aria-hidden="true">📜</span><span class="no">04</span><h3>Pravidla</h3><p>11 pravidel na otočných kartách a vzorec rozebraný krok za krokem.</p><span class="go">Jak se hraje <span>→</span></span></a>
+      <a class="card c-sky tilt span2" href="denik/index.html"><span class="emoji" aria-hidden="true">📓</span><span class="no">05</span><h3>Deník</h3><p>Co Claude odevzdal, živý feed a každá změna modelu se zdrojem.</p><span class="go">Číst deník <span>→</span></span></a>
+    </div>
+  </div>
+</section>
 
-  // graf
-  const W = 1060, H = 420, M = { l: 64, r: 150, t: 16, b: 34 };
-  const weeksShown = Math.floor(DEADLINE_DAY / 7) + 1;   // 32 týdnů do 4. 7.
-  function niceMax(v){ const steps = [50000,100000,150000,200000,250000,300000,400000,500000,750000,1e6]; return steps.find(s => s >= v) || Math.ceil(v/1e5)*1e5; }
-  function renderChart(){
-    const svg = $("chart");
-    const maxV = niceMax(Math.max(DATA.meta.target * 1.2, ...rows.map(x => x.r.cum[weeksShown-1])));
-    const x = d => M.l + d / (weeksShown * 7) * (W - M.l - M.r);
-    const y = v => M.t + (1 - Math.max(0, v) / maxV) * (H - M.t - M.b);
-    let g = "";
-    // mřížka a osa y
-    const yStep = maxV <= 150000 ? 25000 : maxV <= 300000 ? 50000 : 100000;
-    for (let v = 0; v <= maxV; v += yStep){
-      g += `<line x1="${M.l}" x2="${W-M.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
-      g += `<text x="${M.l-8}" y="${y(v)+4}" text-anchor="end">${v ? (v/1000)+" tis." : "0"}</text>`;
-    }
-    // osa x: první den každého měsíce
-    for (let m = 0; m < 9; m++){
-      const dt = new Date(Date.UTC(2026, 11 + m, 1)); const d = Math.round((dt - START) / DAY);
-      if (d < 0 || d > weeksShown * 7) continue;
-      g += `<line x1="${x(d)}" x2="${x(d)}" y1="${H-M.b}" y2="${H-M.b+5}" stroke="var(--muted)"/>`;
-      g += `<text x="${x(d)}" y="${H-M.b+18}" text-anchor="middle">${["led","úno","bře","dub","kvě","čvn","čvc","srp","zář","říj","lis","pro"][dt.getUTCMonth()]}</text>`;
-    }
-    // cíl a termín
-    g += `<line x1="${M.l}" x2="${W-M.r}" y1="${y(DATA.meta.target)}" y2="${y(DATA.meta.target)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-    g += `<text x="${W-M.r+6}" y="${y(DATA.meta.target)+4}" style="fill:var(--accent)">cíl 100 tis.</text>`;
-    g += `<line x1="${x(DEADLINE_DAY+1)}" x2="${x(DEADLINE_DAY+1)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"/>`;
-    g += `<text x="${x(DEADLINE_DAY+1)-4}" y="${M.t+10}" text-anchor="end">prázdniny</text>`;
-    if (NOW > 0){ g += `<line x1="${x(NOW*7)}" x2="${x(NOW*7)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--muted)" stroke-width="1"/><text x="${x(NOW*7)+4}" y="${H-M.b-6}">dnes</text>`; }
-    // čáry
-    const path = r => { let p = `M${x(0)},${y(0)}`; for (let w = 0; w < weeksShown; w++) p += ` L${x((w+1)*7)},${y(r.cum[w])}`; return p; };
-    const sel = rows.find(z => z.c.id === selected) || rows[0];
-    rows.forEach(z => { if (z !== sel) g += `<path d="${path(z.r)}" fill="none" stroke="var(--trace)" stroke-width="1.5" stroke-linejoin="round"/>`; });
-    g += `<path d="${path(sel.r)}" fill="none" stroke="var(--surface)" stroke-width="6" stroke-linejoin="round"/>`;
-    g += `<path d="${path(sel.r)}" fill="none" stroke="var(--sel)" stroke-width="2.5" stroke-linejoin="round"/>`;
-    const endV = sel.r.cum[weeksShown-1];
-    g += `<circle cx="${x(weeksShown*7)}" cy="${y(endV)}" r="4.5" fill="var(--sel)" stroke="var(--surface)" stroke-width="2"/>`;
-    g += `<text class="lbl" x="${x(weeksShown*7)+8}" y="${Math.max(M.t+12, Math.min(H-M.b-4, y(endV)+4 + (Math.abs(y(endV)-y(DATA.meta.target))<16 ? 16 : 0)))}">${esc(sel.c.name)}</text>`;
-    if (sel.r.hit){ const d = sel.r.hitDay + 1; g += `<circle cx="${x(d)}" cy="${y(DATA.meta.target)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`; }
-    g += `<line id="cross" x1="0" x2="0" y1="${M.t}" y2="${H-M.b}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
-    g += `<rect id="hit" x="${M.l}" y="${M.t}" width="${W-M.l-M.r}" height="${H-M.t-M.b}" fill="transparent"/>`;
-    svg.innerHTML = g;
-    $("sel-hint").innerHTML = `Vybráno: <b>${esc(sel.c.name)}</b>, k 30. 6. ${kc(sel.r.atDeadline)}`;
+<section class="s-lime final">
+  <div class="wrap">
+    <h2 class="pop">Fandíš někomu?</h2>
+    <p>Pošli závod kamarádovi a vsaď se o pivo, kdo vyhraje. Vítěze vyhlásíme v neděli 4. 7. 2027.</p>
+    <button type="button" class="btn primary mag" id="share">🎉 Sdílet závod</button>
+    <p id="shared" aria-live="polite" style="font-weight:800;min-height:1.6em"></p>
+  </div>
+</section>
 
-    const tip = $("tip"), box = $("chartbox"), cross = svg.querySelector("#cross");
-    const hit = svg.querySelector("#hit");
-    const move = ev => {
-      const rect = svg.getBoundingClientRect();
-      const px = (ev.clientX - rect.left) / rect.width * W;
-      let w = Math.round((px - M.l) / (W - M.l - M.r) * weeksShown) - 1;
-      w = Math.max(0, Math.min(weeksShown - 1, w));
-      const cx = x((w+1)*7);
-      cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
-      const list = rows.map(z => ({ n: z.c.name, v: z.r.cum[w], s: z === sel })).sort((a, b) => b.v - a.v);
-      tip.innerHTML = `<div class="d">Týden ${w} · do ${fmtD(new Date(START.getTime() + (w*7+6)*DAY))}</div>` +
-        list.map(l => `<div class="r ${l.s?'s':''}"><span>${esc(l.n)}</span><span>${kcs(l.v)}</span></div>`).join("");
-      tip.style.display = "block";
-      const bx = box.getBoundingClientRect();
-      let left = ev.clientX - bx.left + 14; if (left + 240 > bx.width) left = ev.clientX - bx.left - 254;
-      tip.style.left = Math.max(4, left) + "px"; tip.style.top = Math.max(4, ev.clientY - bx.top - 60) + "px";
-    };
-    hit.addEventListener("pointermove", move);
-    hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
-  }
-
-  function renderCards(){
-    const sc = DATA.scenarios[scen];
-    const order = DATA.contestants.slice().sort((a, b) => ((a.status==="retired") - (b.status==="retired")) || a.bib - b.bib);
-    $("cards").innerHTML = order.map(c => {
-      const r = rows.find(z => z.c.id === c.id).r;
-      const pos = rows.findIndex(z => z.c.id === c.id) + 1;
-      const last = c.work[c.work.length - 1];
-      const s = c.sale;
-      const params = [];
-      if (s.peak) params.push(["Cena za " + s.unit, kc(s.price)], ["Poplatky platformy", Math.round(s.fee*100) + " %" + (s.fix ? " + " + s.fix + " Kč" : "")], ["Špička (" + s.unit + " / týden)", s.peak.toLocaleString("cs-CZ")]);
-      if (c.rec) params.push(["Předplatné " + c.rec.label, kc(c.rec.price)], ["Odchod za měsíc", Math.round(c.rec.churn*100) + " %"]);
-      if (c.rec && c.rec.peak) params.push(["Noví předplatitelé / týden", c.rec.peak.toLocaleString("cs-CZ")]);
-      params.push(["Náběh", s.ramp + " týdnů"], ["Výroba", c.build.weeks + " týd., hotovo " + c.build.progress + " %"], ["Náklady / týden", kc(c.costWeek || 0)], ["Vstupní vklad", kc(c.startCost || 0)], ["Spuštění (model)", fmtD(new Date(START.getTime() + r.L*7*DAY))]);
-      const priceMax = c.rec && !s.peak ? Math.round(c.rec.price * 3) : Math.round(s.price * 2.5);
-      const peakVal = c.rec && !s.peak ? c.rec.peak : s.peak;
-      const peakMax = Math.max(1, Math.round(peakVal * 3 * 10) / 10);
-      return `<article class="card ${selected===c.id?'is-sel':''}" id="c-${c.id}">
-        <div class="t"><div style="display:flex;gap:6px;align-items:center"><span class="bib">#${c.bib}</span><span class="pill wait">Běh ${c.group} · ${c.group==='A'?'neděle':'středa'}</span></div><span class="pill ${r.hit?'sell':'wait'}">${c.status==="retired" ? "mimo soutěž" : pos + ". místo"}</span></div>
-        <div><h3>${esc(c.name)}</h3><p class="tag">${esc(c.tag)}</p></div>
-        ${c.status === "retired" ? `<p class="work" style="border-color:var(--accent)"><b>Vyřazen:</b> ${esc(c.retiredWhy || "")}</p>` : ""}
-        ${c.idea ? `<p class="src">Nápad přidán v týdnu ${c.added}: ${c.ideaUrl ? `<a href="${esc(c.ideaUrl)}" target="_blank" rel="noopener">${esc(c.idea)}</a>` : esc(c.idea)}</p>` : ""}
-        <div class="mini">
-          <div><span>100 000 Kč</span><b>${r.hit ? fmtDs(new Date(START.getTime()+r.hitDay*DAY)) : "nestihne"}</b></div>
-          <div><span>K 30. 6.</span><b>${kcs(r.atDeadline)}</b></div>
-          <div><span>Autonomie</span><b>${c.autonomy} %</b></div>
-        </div>
-        <div><div class="lab">Výroba ${c.build.progress} %</div><div class="bar ${c.build.progress>=100?'done':''}"><i style="width:${c.build.progress}%"></i></div></div>
-        <dl class="plan">
-          <dt>Zákazník</dt><dd>${esc(c.plan.zakaznik)}</dd>
-          <dt>Nabídka</dt><dd>${esc(c.plan.nabidka)}</dd>
-          <dt>Kanál</dt><dd>${esc(c.plan.kanal)}</dd>
-          <dt>První platící</dt><dd>${esc(c.plan.prvni)}</dd>
-          <dt>Zisk z prodeje</dt><dd>${esc(c.plan.ekonomika)}</dd>
-        </dl>
-        <div><div class="lab">Páky k vyššímu výdělku</div><ul class="tight levers">${c.levers.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
-        <div class="two">
-          <div><div class="lab">Dělá Claude</div><ul class="tight">${c.claude.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
-          <div><div class="lab">Děláš ty (${c.youOnce.toLocaleString("cs-CZ")} h jednou, ${c.youWeek.toLocaleString("cs-CZ")} h týdně)</div><ul class="tight">${c.you.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
-        </div>
-        <div><div class="lab">Poslední odevzdávka · týden ${last.w}</div><p class="work">${esc(last.text)}${last.file ? ` <a href="${esc(last.file)}">Otevřít práci</a>` : ""}</p></div>
-        <div><div class="lab">Příští týden odevzdá</div><p class="small">${esc(c.next)}</p></div>
-        <details><summary>Model, rizika a zdroje</summary>
-          <table class="params"><tbody>${params.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("")}</tbody></table>
-          <p class="small" style="margin-top:10px"><b>Proč tato čísla:</b> ${esc(c.why)}</p>
-          <div style="margin-top:10px"><div class="lab">Rizika</div><ul class="tight">${c.risks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
-          ${c.sources.length ? `<p class="src" style="margin-top:10px">Zdroje: ${c.sources.map(z => `<a href="${esc(z.u)}" target="_blank" rel="noopener">${esc(z.t)}</a>`).join(" · ")}</p>` : `<p class="src" style="margin-top:10px">Prodeje jsou odhad Clauda, zatím bez měřeného zdroje.</p>`}
-        </details>
-        <details><summary>Co kdyby…</summary>
-          <div class="whatif" data-id="${c.id}">
-            <div class="ctl"><label for="wp-${c.id}">${c.rec && !s.peak ? "Předplatné / měs." : "Cena za " + esc(s.unit)}</label><output id="wpo-${c.id}"></output>
-              <input type="range" id="wp-${c.id}" min="${Math.max(1, Math.round(priceMax/25))}" max="${priceMax}" step="${priceMax > 5000 ? 100 : priceMax > 1000 ? 10 : 1}" value="${c.rec && !s.peak ? c.rec.price : s.price}"></div>
-            <div class="ctl"><label for="wk-${c.id}">${c.rec && !s.peak ? "Noví předplatitelé / týden" : "Špička: " + esc(s.unit) + " / týden"}</label><output id="wko-${c.id}"></output>
-              <input type="range" id="wk-${c.id}" min="0.1" max="${peakMax}" step="0.1" value="${peakVal}"></div>
-            <div class="res" id="wr-${c.id}"></div>
-            <p class="small muted">Přepočet jen u tebe v prohlížeči, scénář ${esc(sc.name.toLowerCase())}.</p>
-          </div>
-        </details>
-      </article>`;
-    }).join("");
-    document.querySelectorAll(".whatif").forEach(el => {
-      const c = DATA.contestants.find(z => z.id === el.dataset.id);
-      const pr = el.querySelector('input[id^="wp-"]'), pk = el.querySelector('input[id^="wk-"]');
-      const upd = () => {
-        const subsOnly = c.rec && !c.sale.peak;
-        const copy = JSON.parse(JSON.stringify(c));
-        if (subsOnly){ copy.rec.price = +pr.value; copy.rec.peak = +pk.value; } else { copy.sale.price = +pr.value; copy.sale.peak = +pk.value; }
-        const r = simulate(copy, DATA.scenarios[scen], NOW);
-        $("wpo-" + c.id).textContent = kc(+pr.value);
-        $("wko-" + c.id).textContent = (+pk.value).toLocaleString("cs-CZ");
-        $("wr-" + c.id).textContent = r.hit ? "100 000 Kč dne " + fmtD(new Date(START.getTime()+r.hitDay*DAY)) : "K 30. 6.: " + kc(r.atDeadline) + (r.hitDay != null ? " · cíl až " + fmtD(new Date(START.getTime()+r.hitDay*DAY)) : "");
-      };
-      pr.addEventListener("input", upd); pk.addEventListener("input", upd); upd();
-    });
-  }
-
-  function renderLog(){
-    const items = DATA.log.slice().reverse();
-    $("log").innerHTML = items.map(l => `<div><time>${esc(l.date)}</time><p>${esc(l.text)}</p></div>`).join("") +
-      (DATA.modelChanges.length ? DATA.modelChanges.slice().reverse().map(m => `<div><time>${esc(m.date)}</time><p><b>Změna modelu · ${esc(m.who)}:</b> ${esc(m.what)} <span class="src">${m.u ? `<a href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.src||"zdroj")}</a>` : esc(m.src||"")}</span></p></div>`).join("") : "");
-  }
-
-  function select(id){
-    selected = id;
-    document.querySelectorAll("#tower tr").forEach(tr => tr.classList.toggle("is-sel", tr.dataset.id === id));
-    document.querySelectorAll(".card").forEach(cd => cd.classList.toggle("is-sel", cd.id === "c-" + id));
-    renderChart();
-  }
-  $("tower").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(tr.dataset.id); });
-  $("tower").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ const tr = e.target.closest("tr"); if (tr){ e.preventDefault(); select(tr.dataset.id); } } });
-
-  function render(){
-    rows = standings(scen, NOW);
-    if (!selected) selected = rows[0].c.id;
-    renderBoard(); renderTower(); renderChart(); renderCards(); renderLog();
-  }
-  render();
-})();
-</script>
+</main>
+<script src="app.js?v=3"></script>
 </body>
 </html>
-
-</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deník · Souboj o 100 000</title>
+<meta name="description" content="Deník závodu: co Claude v každém běhu odevzdal, živý feed práce a každá změna modelu se zdrojem.">
+<meta name="theme-color" content="#ff5b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deník · Souboj o 100 000">
+<meta property="og:description" content="Deník závodu: co Claude v každém běhu odevzdal, živý feed práce a každá změna modelu se zdrojem.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/souboj-100k/denik/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/souboj-100k/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-boot>try{var t=localStorage.getItem('souboj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body data-page="denik" data-root="../">
+<main>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <span class="ptitle split" data-auto><b>5.</b> Deník</span><span class="sub track-in">ODEVZDÁVKY · ZMĚNY MODELU · BĚHY</span>
+    <div class="board" style="grid-template-columns:repeat(3,1fr)">
+      <div class="tile tilt reveal"><span class="k">Odevzdaných prací</span><span class="v num" id="nWork">0</span><span class="s">od startu 23. 11. 2026</span></div>
+      <div class="tile tilt reveal"><span class="k">Změn modelu se zdrojem</span><span class="v num" id="nModel">0</span><span class="s">každá doložená</span></div>
+      <div class="tile lead1 tilt reveal"><span class="k">Zápisů v deníku</span><span class="v num" id="nLog">0</span><span class="s">dva běhy týdně</span></div>
+    </div>
+  </div>
+</section>
+<section class="s-navy">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" style="color:var(--lime)"><i></i>Poslední běh</span><h2 class="split">Claude u práce</h2></div><p>Takhle vypadal poslední běh: příkaz, kroky a hotovo. Robota můžeš pozdravit kliknutím.</p></div>
+    <div class="win reveal" id="agent">
+      <div class="tb"><i></i><i></i><i></i><span>souboj-100k — běh</span></div>
+      <div class="body">
+        <div class="welcome"><div id="robotBox"></div><div><h4>Vítej zpět!</h4><div style="color:#b9b6e8">Poslední běh <span id="wDate"></span></div><div class="lab" style="margin-top:10px">Nedávná aktivita</div><ul id="wRecent"></ul></div><div><div class="lab">Sleduju</div><ul id="wWatch"></ul></div></div>
+        <div class="cmd" id="cmd"></div>
+        <div class="pbar"><i id="runBar"></i></div>
+        <ul class="steps" id="runSteps"></ul>
+        <p id="runDone" style="color:#3ee08f;margin:10px 0 0;min-height:1.7em"></p>
+        <button type="button" class="chip" id="replay" style="color:#e9e6ff;margin-top:6px">↻ Přehrát znovu</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="s-cobalt">
+  <div class="wrap">
+    <div class="head"><h2 class="split">Živý feed</h2><p>Odevzdávky, změny modelu a zápisy deníku naskakují jeden po druhém.</p></div>
+    <div class="win reveal"><div class="tb"><i></i><i></i><i></i><span>radar — odevzdávky</span></div><div class="body"><ul class="feed" id="feed" aria-live="off"></ul></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap" style="max-width:900px">
+    <div class="head"><h2 class="split">Celý deník</h2><p>Od nejnovějšího. Zelená tečka je změna modelu se zdrojem.</p></div>
+    <div class="timeline" id="tl"></div>
+  </div>
+</section>
+
+</main>
+<script src="../app.js?v=3"></script>
+</body>
+</html>
